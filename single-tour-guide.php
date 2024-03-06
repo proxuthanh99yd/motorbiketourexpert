@@ -20,36 +20,43 @@ global $all_categories;
 
 <!-- banner -->
 <style>
-	.tour-infomation>.infomation-left>.info-date{
-		display: none !important;
-	}
-	.youtube-video,.youtube-video iframe{
-		width: 100%;
-		height: 100%;
-	}
-	.youtube-video{
-		width: 100%;
-		height: 100%;
-		position: relative;
-	}
-	.youtube-video img {
-		width: 100%;
-		height: 100%;
-	}
-	.youtube-video svg {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%,-50%);
-		cursor: pointer;
-	}
-	#tour_Details .expand-all2>span{
-		color: #262626;
-		text-align: right;
-		font-size: 1rem;
-		font-weight: 800;
-		line-height: 120%;
-	}
+    .tour-infomation>.infomation-left>.info-date {
+        display: none !important;
+    }
+
+    .youtube-video,
+    .youtube-video iframe {
+        width: 100%;
+        height: 100%;
+    }
+
+    .youtube-video {
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    .youtube-video img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .youtube-video svg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+    }
+
+    #tour_Details .expand-all2>span {
+        color: #262626;
+        text-align: right;
+        font-size: 1rem;
+        font-weight: 800;
+        line-height: 120%;
+    }
+
     #about-tour-detail .text-center-item>div>span,
     #about-tour-detail .text-content-left>.title>span {
         color: #262626;
@@ -129,9 +136,10 @@ global $all_categories;
     }
 
     @media screen and (max-width: 767px) {
-		#tour_Details .expand-all2>span{
-			font-size: 3.2rem;
-		}
+        #tour_Details .expand-all2>span {
+            font-size: 3.2rem;
+        }
+
         #about-tour-detail .tour-price .title>span,
         #about-tour-detail .important-notes .title>span,
         #about-tour-detail .what-include .title>span,
@@ -375,24 +383,29 @@ global $all_categories;
         color: #fff;
         font-weight: 700;
     }
-	.call-now span {
-		position: absolute;
-		left: 50%;
-		top: 50%;
-		transform: translate(-50%, 50%);
-		color: #262626;
-		font-weight: 700;
-	}
-	.call-now img {
-		width: 100%;
-		height: 100%;
-	}
+
+    .call-now span {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, 50%);
+        color: #262626;
+        font-weight: 700;
+    }
+
+    .call-now img {
+        width: 100%;
+        height: 100%;
+    }
+
     @media screen and (min-width: 768px) {
-		.swiper-button-next-custom svg,
-		.swiper-button-prev-custom svg{
-			width: 1.5rem;
-			height: 1.5rem;
-		}
+
+        .swiper-button-next-custom svg,
+        .swiper-button-prev-custom svg {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
         #videoInfo .call-now {
             top: 19rem;
             left: 6.25rem;
@@ -416,14 +429,17 @@ global $all_categories;
     }
 
     @media only screen and (max-width: 767px) {
-		.swiper-button-next-custom svg,
-		.swiper-button-prev-custom svg{
-			width: 4rem;
-			height: 4rem;
-		}
-		.call-now span{
-			font-size: 3.73333rem;
-		}
+
+        .swiper-button-next-custom svg,
+        .swiper-button-prev-custom svg {
+            width: 4rem;
+            height: 4rem;
+        }
+
+        .call-now span {
+            font-size: 3.73333rem;
+        }
+
         .info-img-hover-main-highlight p {
             font-size: 3.7333rem;
             color: #262626;
@@ -1091,58 +1107,77 @@ global $all_categories;
     .bikes-specifications-title {
         display: none;
     }
-	.date_info_left{
-		display: flex;
-		margin-top: 0.5rem;
-	}
-	.date_info_left > div{
-		width: 50%;
-	}
-	.date_info_left > div > div {
-		display: flex;
-		align-items: center;
-		margin-bottom: 0.5rem;
-	}
-/* 	.date_info_left > div:first-child{
+
+    .date_info_left {
+        display: flex;
+        margin-top: 0.5rem;
+    }
+
+    .date_info_left>div {
+        width: 50%;
+    }
+
+    .date_info_left>div>div {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+    /* 	.date_info_left > div:first-child{
 		margin-right: 1.8rem;
 	} */
-	.date_info_left > div > div > img {
-		margin-right: 0.5rem;
-	}
-	.date_info_left > div > span{
-		color: #262626;
-		font-weight: 700;
-		padding-left: 1.8rem;
-	}
-	.overview-left>div:first-child > span,
-	.overview-right .overview-right-top>div > span,
-	#overview .overview-bot-item > div > span,
-	.date_info_left > div > div > span{
-		color: #6A6A6A;
-		font-size: 0.875rem;
-		line-height: 120%;
-		letter-spacing: 0.00875rem;
-	}
+    .date_info_left>div>div>img {
+        margin-right: 0.5rem;
+    }
+
+    .date_info_left>div>span {
+        color: #262626;
+        font-weight: 700;
+        padding-left: 1.8rem;
+    }
+
+    .overview-left>div:first-child>span,
+    .overview-right .overview-right-top>div>span,
+    #overview .overview-bot-item>div>span,
+    .date_info_left>div>div>span {
+        color: #6A6A6A;
+        font-size: 0.875rem;
+        line-height: 120%;
+        letter-spacing: 0.00875rem;
+    }
+
     @media only screen and (max-width: 767px) {
-		#tour_Details .title-tour-detail .collapseAll2>svg, #tour_Details .expand-all>svg, #tour_Details .collapseAll>svg, #tour_Details .expand-all2>svg{
-			width: 5rem;
-			height: 5rem;
-		}
-		.date_info_left{
-			margin-top: 4.27rem;
-		}
-		.date_info_left > div > div{
-			margin-bottom: 1.5rem;
-		}
-		.date_info_left > div > div > img{
-			width: 4.26667rem;
-    		height: 4.26667rem;
-			margin-right: 2.13rem;
-		}
-		.overview-left>div:first-child > span, .overview-right .overview-right-top>div > span, #overview .overview-bot-item > div > span, .date_info_left > div > div > span{
-			font-size: 3.73333rem;
-			letter-spacing: 0.03733rem;
-		}
+
+        #tour_Details .title-tour-detail .collapseAll2>svg,
+        #tour_Details .expand-all>svg,
+        #tour_Details .collapseAll>svg,
+        #tour_Details .expand-all2>svg {
+            width: 5rem;
+            height: 5rem;
+        }
+
+        .date_info_left {
+            margin-top: 4.27rem;
+        }
+
+        .date_info_left>div>div {
+            margin-bottom: 1.5rem;
+        }
+
+        .date_info_left>div>div>img {
+            width: 4.26667rem;
+            height: 4.26667rem;
+            margin-right: 2.13rem;
+        }
+
+        .overview-left>div:first-child>span,
+        .overview-right .overview-right-top>div>span,
+        #overview .overview-bot-item>div>span,
+        .date_info_left>div>div>span {
+            font-size: 3.73333rem;
+            letter-spacing: 0.03733rem;
+        }
+
         .tour-prices-bikes-table-heading {
             display: none;
         }
@@ -1444,25 +1479,28 @@ global $all_categories;
 
         }
     }
-	
-	#video-banner > div {
-		width: 80vw;
-		height: 80vh;
-	}
-	@media screen and (max-width: 767px){
-		#video-banner > div{
-			height: 26vh;
-		}
-		#video-banner > div .close{
-			width: 4.5rem;
-			height: 4.5rem;
-			right: 5.5rem;
-		}
-		#video-banner > div > .close > img{
-			width: 2.5rem;
-			height: 2.5rem
-		}
-	}
+
+    #video-banner>div {
+        width: 80vw;
+        height: 80vh;
+    }
+
+    @media screen and (max-width: 767px) {
+        #video-banner>div {
+            height: 26vh;
+        }
+
+        #video-banner>div .close {
+            width: 4.5rem;
+            height: 4.5rem;
+            right: 5.5rem;
+        }
+
+        #video-banner>div>.close>img {
+            width: 2.5rem;
+            height: 2.5rem
+        }
+    }
 </style>
 <section id="tourDetail_banner" class="banner-trigger">
     <div class="tour-infomation">
@@ -1486,17 +1524,17 @@ global $all_categories;
                 </div>
             <?php } ?>
             <h2><?php the_title(); ?></h2>
-<!--             <div class="info-detail">
+            <!--             <div class="info-detail">
                 <img src="/wp-content/uploads/2024/01/icon3.svg" alt="icon">
                 <span>Duration:</span>
                 <span><?php echo esc_html(get_field('duration')); ?></span>
             </div> -->
-<!--             <div class="info-detail">
+            <!--             <div class="info-detail">
                 <img src="/wp-content/uploads/2024/01/icon2.svg" alt="icon">
                 <span>Tour Level:</span>
                 <span><?php echo esc_html(get_field('tour_level')); ?></span>
             </div> -->
-<!--             <div class="info-detail">
+            <!--             <div class="info-detail">
                 <img src="/wp-content/uploads/2024/01/icon1.svg" alt="icon">
                 <span>Destination:</span>
                 <span><?php echo esc_html(get_field('short_destination')); ?></span>
@@ -1589,17 +1627,15 @@ global $all_categories;
                 <?php }
                 } ?>
             </div>
-			
-			<div class="swiper-button-next-custom">
+
+            <div class="swiper-button-next-custom">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M21 12L16 7M21 12L16 17M21 12H3" stroke="white" stroke-width="1.6" stroke-linecap="round"
-                        stroke-linejoin="round" />
+                    <path d="M21 12L16 7M21 12L16 17M21 12H3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </div>
             <div class="swiper-button-prev-custom">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                    <path d="M3 12L8 7M3 12L8 17M3 12H21" stroke="white" stroke-width="1.6" stroke-linecap="round"
-                        stroke-linejoin="round" />
+                    <path d="M3 12L8 7M3 12L8 17M3 12H21" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </div>
         </div>
@@ -1639,14 +1675,14 @@ global $all_categories;
 
 <!-- Popup Video -->
 <div id="video-banner">
-<!--     <iframe src="https://www.youtube.com/embed/<?php echo get_field('videoid'); ?>?showinfo=0&autohide=1&modestbranding=1&frameborder=0&autoplay=1&mute=1&enablejsapi=1&listType=playlist&rel=0" allow="encrypted-media;"></iframe> -->
-	<div>
-		<div class="youtube-video" data-video-id="<?php echo get_field('videoid'); ?>" data-src="https://www.youtube.com/embed/<?php echo get_field('videoid'); ?>?autoplay=1&loop=1&playlist=<?php echo get_field('videoid'); ?>">
-		</div>
-		<div class="close">
-			<img src="/wp-content/uploads/2024/01/Close_btn.svg" alt="close">
-		</div>
-	</div>
+    <!--     <iframe src="https://www.youtube.com/embed/<?php echo get_field('videoid'); ?>?showinfo=0&autohide=1&modestbranding=1&frameborder=0&autoplay=1&mute=1&enablejsapi=1&listType=playlist&rel=0" allow="encrypted-media;"></iframe> -->
+    <div>
+        <div class="youtube-video" data-video-id="<?php echo get_field('videoid'); ?>" data-src="https://www.youtube.com/embed/<?php echo get_field('videoid'); ?>?autoplay=1&loop=1&playlist=<?php echo get_field('videoid'); ?>">
+        </div>
+        <div class="close">
+            <img src="/wp-content/uploads/2024/01/Close_btn.svg" alt="close">
+        </div>
+    </div>
 </div>
 
 <!-- ----Overview -- -->
@@ -1772,34 +1808,34 @@ global $all_categories;
                     <?php
                     } ?>
                 </div>
-				<?php
-					$taxonomy = "callendar";
-					$term = "yes";
+                <?php
+                $taxonomy = "callendar";
+                $term = "yes";
 
-					if (has_term($term, $taxonomy)) {
-				?>
-				<div class="date_info_left">
-                    <div>
-						<div>
-							<img src="/wp-content/uploads/2024/01/bike.svg" alt="">
-                   	 		<span>Departure date:</span>
-						</div>
-						<span><?php echo get_field('time'); ?></span>
-					</div>
-					<div>
-						<div>
-							<img src="/wp-content/uploads/2024/01/bike.svg" alt="">
-                   	 		<span>End date:</span>
-						</div>
-						<span><?php echo get_field('time_back'); ?></span>
-					</div>
-                </div>
-				<?php
-            } else {
-            ?>
-            <?php
-            }
-            ?>
+                if (has_term($term, $taxonomy)) {
+                ?>
+                    <div class="date_info_left">
+                        <div>
+                            <div>
+                                <img src="/wp-content/uploads/2024/01/bike.svg" alt="">
+                                <span>Departure date:</span>
+                            </div>
+                            <span><?php echo get_field('time'); ?></span>
+                        </div>
+                        <div>
+                            <div>
+                                <img src="/wp-content/uploads/2024/01/bike.svg" alt="">
+                                <span>End date:</span>
+                            </div>
+                            <span><?php echo get_field('time_back'); ?></span>
+                        </div>
+                    </div>
+                <?php
+                } else {
+                ?>
+                <?php
+                }
+                ?>
             </div>
 
             <div class="seperate"></div>
@@ -2133,15 +2169,15 @@ global $all_categories;
                             <h2 class="section-title"> <?php the_title() ?> </h2>
                             <div class="bike-info-gallery">
                                 <div class="bike-info-gallery-vid">
-<!--                                     <iframe width="560" height="315" src="<?php echo get_field('link'); ?>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe> -->
-									<div class="youtube-video" data-video-id="<?php echo get_field('videoid'); ?>" data-src="https://www.youtube.com/embed/<?php echo get_field('videoid'); ?>?autoplay=1&loop=1&playlist=<?php echo get_field('videoid'); ?>">
-							  <!-- Placeholder content or thumbnail image -->
-							  <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Rectangle-34625053.png" alt="Video Thumbnail">
-							                            <svg xmlns="http://www.w3.org/2000/svg" width="61" height="43" viewBox="0 0 61 43" fill="none">
-                                <rect x="19.4062" y="11.2148" width="21.5991" height="21.5991" fill="white"/>
-                                <path fill-rule="evenodd" clip-rule="evenodd" d="M50.844 42.4282H9.69809C4.42 42.4282 0.101562 38.0925 0.101562 32.7932V10.3352C0.101562 5.03594 4.42 0.700195 9.69809 0.700195H50.844C56.1221 0.700195 60.4405 5.03594 60.4405 10.3352V32.7932C60.4405 38.0925 56.1221 42.4282 50.844 42.4282ZM23.388 13.3537V31.1748L38.9864 22.1146L23.388 13.3537Z" fill="#E43535"/>
-                            </svg>
-							</div>
+                                    <!--                                     <iframe width="560" height="315" src="<?php echo get_field('link'); ?>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe> -->
+                                    <div class="youtube-video" data-video-id="<?php echo get_field('videoid'); ?>" data-src="https://www.youtube.com/embed/<?php echo get_field('videoid'); ?>?autoplay=1&loop=1&playlist=<?php echo get_field('videoid'); ?>">
+                                        <!-- Placeholder content or thumbnail image -->
+                                        <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Rectangle-34625053.png" alt="Video Thumbnail">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="61" height="43" viewBox="0 0 61 43" fill="none">
+                                            <rect x="19.4062" y="11.2148" width="21.5991" height="21.5991" fill="white" />
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M50.844 42.4282H9.69809C4.42 42.4282 0.101562 38.0925 0.101562 32.7932V10.3352C0.101562 5.03594 4.42 0.700195 9.69809 0.700195H50.844C56.1221 0.700195 60.4405 5.03594 60.4405 10.3352V32.7932C60.4405 38.0925 56.1221 42.4282 50.844 42.4282ZM23.388 13.3537V31.1748L38.9864 22.1146L23.388 13.3537Z" fill="#E43535" />
+                                        </svg>
+                                    </div>
                                 </div>
                                 <div class="bike-info-gallery-pictures">
                                     <div class="swiper bikeGallerySwiper swiper-initialized swiper-horizontal swiper-backface-hidden">
@@ -2399,25 +2435,25 @@ global $all_categories;
     </video>
   </div> -->
     <div class="video">
-<!--         <iframe src="<?php echo get_field('videoid'); ?>?showinfo=0&autohide=1&modestbranding=1&frameborder=0&mute=1&enablejsapi=1&listType=playlist&rel=0" allow="encrypted-media;"></iframe> -->
-		<div class="youtube-video" data-video-id="<?php echo get_field('videoid'); ?>" data-src="https://www.youtube.com/embed/<?php echo get_field('videoid'); ?>?autoplay=1&loop=1&playlist=<?php echo get_field('videoid'); ?>">
-							  <!-- Placeholder content or thumbnail image -->
-							  <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Rectangle-34625053.png" alt="Video Thumbnail">
-							                            <svg xmlns="http://www.w3.org/2000/svg" width="61" height="43" viewBox="0 0 61 43" fill="none">
-                                <rect x="19.4062" y="11.2148" width="21.5991" height="21.5991" fill="white"/>
-                                <path fill-rule="evenodd" clip-rule="evenodd" d="M50.844 42.4282H9.69809C4.42 42.4282 0.101562 38.0925 0.101562 32.7932V10.3352C0.101562 5.03594 4.42 0.700195 9.69809 0.700195H50.844C56.1221 0.700195 60.4405 5.03594 60.4405 10.3352V32.7932C60.4405 38.0925 56.1221 42.4282 50.844 42.4282ZM23.388 13.3537V31.1748L38.9864 22.1146L23.388 13.3537Z" fill="#E43535"/>
-                            </svg>
-							</div>
+        <!--         <iframe src="<?php echo get_field('videoid'); ?>?showinfo=0&autohide=1&modestbranding=1&frameborder=0&mute=1&enablejsapi=1&listType=playlist&rel=0" allow="encrypted-media;"></iframe> -->
+        <div class="youtube-video" data-video-id="<?php echo get_field('videoid'); ?>" data-src="https://www.youtube.com/embed/<?php echo get_field('videoid'); ?>?autoplay=1&loop=1&playlist=<?php echo get_field('videoid'); ?>">
+            <!-- Placeholder content or thumbnail image -->
+            <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Rectangle-34625053.png" alt="Video Thumbnail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="61" height="43" viewBox="0 0 61 43" fill="none">
+                <rect x="19.4062" y="11.2148" width="21.5991" height="21.5991" fill="white" />
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M50.844 42.4282H9.69809C4.42 42.4282 0.101562 38.0925 0.101562 32.7932V10.3352C0.101562 5.03594 4.42 0.700195 9.69809 0.700195H50.844C56.1221 0.700195 60.4405 5.03594 60.4405 10.3352V32.7932C60.4405 38.0925 56.1221 42.4282 50.844 42.4282ZM23.388 13.3537V31.1748L38.9864 22.1146L23.388 13.3537Z" fill="#E43535" />
+            </svg>
+        </div>
     </div>
     <div class="book-now book-with-tour-detail">
         <span>BOOK NOW</span>
     </div>
     <div class="call-now">
-		<a href="https://api.whatsapp.com/send?phone=84979884588" target="_blank" rel="nofollow">
-			<img  src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/02/Frame-1000006709-1.svg" alt="call">
-			<span>+84.979884588</span>
-		</a>
-	</div>
+        <a href="https://api.whatsapp.com/send?phone=84979884588" target="_blank" rel="nofollow">
+            <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/02/Frame-1000006709-1.svg" alt="call">
+            <span>+84.979884588</span>
+        </a>
+    </div>
 </section>
 <!-- Video, book  End -->
 
@@ -2577,57 +2613,56 @@ global $all_categories;
 <script src="<?php echo get_theme_file_uri() . '/assets/js/tourPrices.js'; ?>"> </script>
 
 <script>
-	
-// handle iframe
-	window.addEventListener("DOMContentLoaded",() => {
-		var youtubeVideos = document.querySelectorAll('.youtube-video');
-				const btnPlayIf = document.querySelectorAll('.youtube-video svg')
-				const close_btn1 = document.querySelector('.infomation-right > div > .play-icon')
-				const elementsArray = Array.from(btnPlayIf);
-				const close_btn1mb = document.querySelector("#tourDetail_banner .slide-banner .play-icon")
-				if(window.innerWidth < 768){
-					elementsArray.unshift(close_btn1mb);
-				}else{
-					elementsArray.unshift(close_btn1);
-				}
-				youtubeVideos.forEach(function (video,index) {
-					if(elementsArray[index]){
-						elementsArray[index].addEventListener('click', function () {
-						var videoId = video.dataset.videoId;
-						var iframe = createYouTubePlayer(videoId);
+    // handle iframe
+    window.addEventListener("DOMContentLoaded", () => {
+        var youtubeVideos = document.querySelectorAll('.youtube-video');
+        const btnPlayIf = document.querySelectorAll('.youtube-video svg')
+        const close_btn1 = document.querySelector('.infomation-right > div > .play-icon')
+        const elementsArray = Array.from(btnPlayIf);
+        const close_btn1mb = document.querySelector("#tourDetail_banner .slide-banner .play-icon")
+        if (window.innerWidth < 768) {
+            elementsArray.unshift(close_btn1mb);
+        } else {
+            elementsArray.unshift(close_btn1);
+        }
+        youtubeVideos.forEach(function(video, index) {
+            if (elementsArray[index]) {
+                elementsArray[index].addEventListener('click', function() {
+                    var videoId = video.dataset.videoId;
+                    var iframe = createYouTubePlayer(videoId);
 
-						video.innerHTML = ''; // Remove placeholder content
-						video.appendChild(iframe);
-					  });
-					}
-				});
+                    video.innerHTML = ''; // Remove placeholder content
+                    video.appendChild(iframe);
+                });
+            }
+        });
 
-			  function createYouTubePlayer(videoId) {
-				var iframe = document.createElement('iframe');
-				iframe.setAttribute('src', 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&loop=1&playlist=' + videoId);
-				iframe.setAttribute('frameborder', '0');
-				iframe.setAttribute('allow', 'autoplay; encrypted-media');
-				iframe.setAttribute('allowfullscreen', '');
+        function createYouTubePlayer(videoId) {
+            var iframe = document.createElement('iframe');
+            iframe.setAttribute('src', 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&loop=1&playlist=' + videoId);
+            iframe.setAttribute('frameborder', '0');
+            iframe.setAttribute('allow', 'autoplay; encrypted-media');
+            iframe.setAttribute('allowfullscreen', '');
 
-				return iframe;
-			  }
+            return iframe;
+        }
 
-			  // Asynchronously load the YouTube Player API script
-			  var tag = document.createElement('script');
-			  tag.src = 'https://www.youtube.com/iframe_api';
-			  var firstScriptTag = document.getElementsByTagName('script')[0];
-			  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-	})
-	
-	
-	const imageNumberLeft = document.querySelector(".other-image-overlay span");
-	const bannerSlides = document.querySelectorAll(
-	  ".banner-swiper-slide .swiper-slide"
-	);
-	if (bannerSlides.length - 10 >= 0) {
-	  imageNumberLeft.innerText = `+${bannerSlides.length - 10}`;
-	}
-	
+        // Asynchronously load the YouTube Player API script
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    })
+
+
+    const imageNumberLeft = document.querySelector(".other-image-overlay span");
+    const bannerSlides = document.querySelectorAll(
+        ".banner-swiper-slide .swiper-slide"
+    );
+    if (bannerSlides.length - 10 >= 0) {
+        imageNumberLeft.innerText = `+${bannerSlides.length - 10}`;
+    }
+
     // slide banner js
     const overlay_thumb = document.querySelector('.overlay-change-thumb')
     const listSlideThumb = document.querySelectorAll(".swiperThumb .swiper-wrapper > .swiper-slide")
@@ -2800,18 +2835,20 @@ global $all_categories;
         "https://motorbiketourexpert.com/demo/wp-content/uploads/2024/01/mekongMap.svg",
         "https://motorbiketourexpert.com/demo/wp-content/uploads/2024/01/hcmTrailMap.svg"
     ]
-	
+
 
     // list map iframe
 
-	const nodeListMap = document.querySelectorAll("#intinery .swiper-slide");
+    const nodeListMap = document.querySelectorAll("#intinery .swiper-slide");
 
-	// Chuyển đổi NodeList thành mảng
-	const listMapDay = Array.from(nodeListMap);
-	// Lấy danh sách src từ mảng
-	const srcList = listMapDay.map((item) => item.getAttribute("data-map"));
-	// Chuyển đổi thành định dạng mong muốn
-	const listLocation = srcList.map((src) => ({ item: src }));
+    // Chuyển đổi NodeList thành mảng
+    const listMapDay = Array.from(nodeListMap);
+    // Lấy danh sách src từ mảng
+    const srcList = listMapDay.map((item) => item.getAttribute("data-map"));
+    // Chuyển đổi thành định dạng mong muốn
+    const listLocation = srcList.map((src) => ({
+        item: src
+    }));
 
     // handle expand, collapse
 
@@ -2905,13 +2942,13 @@ global $all_categories;
             listTourDetailDay[index].style.height = 'fit-content'
             listTourDetailDay[index].style.overflow = 'hidden'
             listTourDetailDay[index].style.borderBottom = '1px solid #EAEAEA'
-			if(window.innerWidth < 768){
-				listTourDetailDay[index].style.padding = '6.4rem 0'
-			}else{
-				listTourDetailDay[index].style.padding = '2rem 0'
-			}
+            if (window.innerWidth < 768) {
+                listTourDetailDay[index].style.padding = '6.4rem 0'
+            } else {
+                listTourDetailDay[index].style.padding = '2rem 0'
+            }
         })
-       
+
         document.querySelector("#tour_Details").scrollIntoView({
             // 			behavior: 'smooth'
         })
@@ -3039,80 +3076,78 @@ global $all_categories;
         myViewFunction(x);
     });
 
-	
+
     const bookTourDetail = () => {
 
         document.querySelector(".popup-booktour-with-tour").style.visibility = 'visible'
         document.querySelector(".popup-booktour-with-tour").style.opacity = '1'
-		
-		let bikeArray = []
-		<?php
-		$arraySlug = [];
-		$dataMotoSlug = array("honda-crf-300l", "honda-xr150l", "honda-crf300l");
 
-		for ($i = 0; $i <= 2; $i++) {
-			$postMoto = get_page_by_path($dataMotoSlug[$i], OBJECT, 'motor');
-			$postId = $postMoto->ID;
+        let bikeArray = []
+        <?php
+        $arraySlug = [];
+        $dataMotoSlug = array("honda-crf-300l", "honda-xr150l", "honda-crf300l");
 
-			$price =  get_field('price', $postMoto->ID);
-			$string = implode(', ', $price);
-		?>
-			bikeArray.push({
-				"one": <?php echo $price['one_rider'] ?>,
-				"two": <?php echo $price['two_rider'] ?>,
-				"three": <?php echo $price['three_rider'] ?>,
-				"morethanthree": <?php echo $price['more_than_three_rider'] ?>
-			})
+        for ($i = 0; $i <= 2; $i++) {
+            $postMoto = get_page_by_path($dataMotoSlug[$i], OBJECT, 'motor');
+            $postId = $postMoto->ID;
 
-		<?php } ?>
+            $price =  get_field('price', $postMoto->ID);
+            $string = implode(', ', $price);
+        ?>
+            bikeArray.push({
+                "one": <?php echo $price['one_rider'] ?>,
+                "two": <?php echo $price['two_rider'] ?>,
+                "three": <?php echo $price['three_rider'] ?>,
+                "morethanthree": <?php echo $price['more_than_three_rider'] ?>
+            })
+
+        <?php } ?>
 
 
-		const bookFormWithTourThumbnail = document.querySelector(".book-form-with-tour .tourList-slide-info-img img")
-		const bookFormWithTourPrice = document.querySelector(".book-form-with-tour .tour-item-price span")
-		const bookFormWithTourTitle = document.querySelector(".book-form-with-tour .tourList-slide-info .tour-item-title a")
-		const bookFormWithTourDuration = document.querySelector(
-			".book-form-with-tour .tour-info-detail-item:nth-child(1) p span:last-child")
-		const bookFormWithTourDestination = document.querySelector(
-			".book-form-with-tour .tour-info-detail-item:nth-child(2) p span:last-child")
-		const bookFormWithTourTourLevel = document.querySelector(
-			".book-form-with-tour .tour-info-detail-item:nth-child(3) p span:last-child")
-		const bookFormWithTourHighlight = document.querySelector(".book-form-with-tour .tour-booking-info-detail-item ul")
-		const bookFormWithTourDestinationList = document.querySelector(".book-form-with-tour .tour-booking-info-detail-item ol")
-		const bookFormWithTourPickup = document.querySelector(
-			".book-form-with-tour .tour-booking-info-detail-item.pickup>p span")
-		const bookFormWithTourSuitableBikes = document.querySelector(
-			".book-form-with-tour .tour-booking-info-detail-item.suitable-bikes>p span")
-		
-		const contactFormWithTourThumbnail = document.querySelector(".contact-in-detail .tourList-slide-info-img img")
-		const contactFormWithTourPrice = document.querySelector(".contact-in-detail .tour-item-price span")
-		const contactFormWithTourTitle = document.querySelector(".contact-in-detail .tourList-slide-info .tour-item-title a")
-		const contactFormWithTourDuration = document.querySelector(
-			".contact-in-detail .tour-info-detail-item:nth-child(1) p span:last-child")
-		const contactFormWithTourDestination = document.querySelector(
-			".contact-in-detail .tour-info-detail-item:nth-child(2) p span:last-child")
-		const contactFormWithTourTourLevel = document.querySelector(
-			".contact-in-detail .tour-info-detail-item:nth-child(3) p span:last-child")
-		const contactFormWithTourHighlight = document.querySelector(".contact-in-detail .tour-booking-info-detail-item ul")
-		const contactFormWithTourDestinationList = document.querySelector(".contact-in-detail .tour-booking-info-detail-item ol")
-		const contactFormWithTourPickup = document.querySelector(
-			".contact-in-detail .tour-booking-info-detail-item.pickup>p span")
-		const contactFormWithTourSuitableBikes = document.querySelector(
-			".contact-in-detail .tour-booking-info-detail-item.suitable-bikes>p span")
-		
-		const provisionalRight = document.querySelectorAll(".provisional .provisional-right")
-		const bankServiceCharge = document.querySelectorAll(".bank-service-charge .provisional-right")
-		const durationDetail = "<?php if (get_field('duration')) {
-									echo esc_html(get_field('duration'));
-								} ?>"
-		const durationDetailDayArray = durationDetail.split(" ");
-		let dayDetail = 0
-		if (durationDetailDayArray[0])
-			dayDetail = parseInt(durationDetailDayArray[0])
+        const bookFormWithTourThumbnail = document.querySelector(".book-form-with-tour .tourList-slide-info-img img")
+        const bookFormWithTourPrice = document.querySelector(".book-form-with-tour .tour-item-price span")
+        const bookFormWithTourTitle = document.querySelector(".book-form-with-tour .tourList-slide-info .tour-item-title a")
+        const bookFormWithTourDuration = document.querySelector(
+            ".book-form-with-tour .tour-info-detail-item:nth-child(1) p span:last-child")
+        const bookFormWithTourDestination = document.querySelector(
+            ".book-form-with-tour .tour-info-detail-item:nth-child(2) p span:last-child")
+        const bookFormWithTourTourLevel = document.querySelector(
+            ".book-form-with-tour .tour-info-detail-item:nth-child(3) p span:last-child")
+        const bookFormWithTourHighlight = document.querySelector(".book-form-with-tour .tour-booking-info-detail-item ul")
+        const bookFormWithTourDestinationList = document.querySelector(".book-form-with-tour .tour-booking-info-detail-item ol")
+        const bookFormWithTourPickup = document.querySelector(
+            ".book-form-with-tour .tour-booking-info-detail-item.pickup>p span")
+        const bookFormWithTourSuitableBikes = document.querySelector(
+            ".book-form-with-tour .tour-booking-info-detail-item.suitable-bikes>p span")
+
+        const contactFormWithTourThumbnail = document.querySelector(".contact-in-detail .tourList-slide-info-img img")
+        const contactFormWithTourPrice = document.querySelector(".contact-in-detail .tour-item-price span")
+        const contactFormWithTourTitle = document.querySelector(".contact-in-detail .tourList-slide-info .tour-item-title a")
+        const contactFormWithTourDuration = document.querySelector(
+            ".contact-in-detail .tour-info-detail-item:nth-child(1) p span:last-child")
+        const contactFormWithTourDestination = document.querySelector(
+            ".contact-in-detail .tour-info-detail-item:nth-child(2) p span:last-child")
+        const contactFormWithTourTourLevel = document.querySelector(
+            ".contact-in-detail .tour-info-detail-item:nth-child(3) p span:last-child")
+        const contactFormWithTourHighlight = document.querySelector(".contact-in-detail .tour-booking-info-detail-item ul")
+        const contactFormWithTourDestinationList = document.querySelector(".contact-in-detail .tour-booking-info-detail-item ol")
+        const contactFormWithTourPickup = document.querySelector(
+            ".contact-in-detail .tour-booking-info-detail-item.pickup>p span")
+        const contactFormWithTourSuitableBikes = document.querySelector(
+            ".contact-in-detail .tour-booking-info-detail-item.suitable-bikes>p span")
+
+        const provisionalRight = document.querySelectorAll(".provisional .provisional-right")
+        const bankServiceCharge = document.querySelectorAll(".bank-service-charge .provisional-right")
+        const durationDetail = "<?php if (get_field('duration')) {
+                                    echo esc_html(get_field('duration'));
+                                } ?>"
+        const durationDetailDayArray = durationDetail.split(" ");
+        let dayDetail = 0
+        if (durationDetailDayArray[0])
+            dayDetail = parseInt(durationDetailDayArray[0])
         bookFormWithTourThumbnail.src = "<?php the_post_thumbnail_url() ?>"
         bookFormWithTourPrice.innerText =
-            "$<?php if (get_field('tour_price')) {
-                    echo esc_html(get_field('tour_price'));
-                } ?> / Day"
+            "$<?php echo esc_html(get_field('tour_price') ?: '1000'); ?> / Day"
         bookFormWithTourTitle.innerHTML = "<?php the_title() ?>"
         bookFormWithTourTitle.href = "<?php the_permalink() ?>"
         bookFormWithTourDuration.innerText =
@@ -3155,12 +3190,10 @@ global $all_categories;
                 bookFormWithTourSuitableBikes.innerHTML += "<?php echo $featured_post->post_title; ?>,&nbsp;"
         <?php }
         } ?>
-		
-		contactFormWithTourThumbnail.src = "<?php the_post_thumbnail_url() ?>"
+
+        contactFormWithTourThumbnail.src = "<?php the_post_thumbnail_url() ?>"
         contactFormWithTourPrice.innerText =
-            "$<?php if (get_field('tour_price')) {
-                    echo esc_html(get_field('tour_price'));
-                } ?> / Day"
+            "$<?php echo esc_html(get_field('tour_price') ?: '1000'); ?> / Day"
         contactFormWithTourTitle.innerHTML = "<?php the_title() ?>"
         contactFormWithTourTitle.href = "<?php the_permalink() ?>"
         contactFormWithTourDuration.innerText =
@@ -3212,232 +3245,232 @@ global $all_categories;
             .innerText = "<?php if (get_field('tour_level')) {
                                 echo esc_html(get_field('tour_level'));
                             } ?>"
-		const destinationFromTo = "<?php if (get_field('short_destination')) {
-                    echo esc_html(get_field('short_destination'));
-                } ?>"
-		const desSplit = destinationFromTo.split("-")
-		document.querySelector(".book-form-with-tour select[name='start-city']").options[0].text = desSplit[0];
-		document.querySelector(".book-form-with-tour select[name='end-city']").options[0].text = desSplit[1];
-		document.querySelector(".book-form-with-tour tr:nth-child(4) td span:nth-child(1)").innerText = desSplit[0];
-		document.querySelector(".book-form-with-tour tr:nth-child(4) td span:nth-child(2)").innerText = desSplit[1];
-		
-		const provisional = document.querySelector(".book-form-with-tour .provisional .provisional-right>p .dollar-price")
-		const bankCharge = document.querySelector(
-			".book-form-with-tour .bank-service-charge .provisional-right>p .dollar-price")
-		const totalAmount = document.querySelector(".book-form-with-tour .total-amount-result-right .dollar-price")
-		const groupRider1 = document.querySelector(".popup-booktour-with-tour .group-riders-input-number:first-child")
-		let totalPrice = 0;
-		let minPrice = 0;
-		if (bikeArray[0].one) {
-			minPrice = bikeArray[0].one
-		}
-		for (let i = 0; i < bikeArray.length; i++) {
-			if (minPrice > bikeArray[i].one) {
-				minPrice = bikeArray[i].one
-			}
-		}
-		const rider1 = document.querySelector(".popup-booktour-with-tour .group-riders-input-number:first-child")
-		const rider2 = document.querySelector(".popup-booktour-with-tour .group-riders-input-number:nth-child(2)")
-		const rider3 = document.querySelector(".popup-booktour-with-tour .group-riders-input-number:nth-child(3)")
-		const rider4 = document.querySelector(".popup-booktour-with-tour .group-riders-input-number:nth-child(6)")
-		rider1.dataset.priceonerider = bikeArray[0].one
-		rider1.dataset.pricetworiders = bikeArray[0].two
-		rider1.dataset.pricethreeriders = bikeArray[0].three
-		rider1.dataset.pricemorethanthreeriders = bikeArray[0].morethanthree
-		rider2.dataset.priceonerider = bikeArray[1].one
-		rider2.dataset.pricetworiders = bikeArray[1].two
-		rider2.dataset.pricethreeriders = bikeArray[1].three
-		rider2.dataset.pricemorethanthreeriders = bikeArray[1].morethanthree
-		rider3.dataset.priceonerider = bikeArray[2].one
-		rider3.dataset.pricetworiders = bikeArray[2].two
-		rider3.dataset.pricethreeriders = bikeArray[2].three
-		rider3.dataset.pricemorethanthreeriders = bikeArray[2].morethanthree
-		const ridersAll = document.querySelectorAll(".popup-booktour-with-tour .group-riders-input-number")
-		for (let i = 0; i <= 2; i++) {
-			if (minPrice == ridersAll[i].dataset.priceonerider) {
-				ridersAll[i].querySelector('input').value="1";
-				totalPrice = parseInt(ridersAll[i].dataset.priceonerider)
-				const proVnd = totalPrice * dayDetail
-				const bankVnd = (totalPrice * 0.035 * dayDetail).toFixed(2)
-				const totalVnd = ((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2)
-				provisional.innerText = String(totalPrice * dayDetail)
-				bankCharge.innerText = String((totalPrice * 0.035 * dayDetail).toFixed(2))
-				totalAmount.innerText = String(((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2))
-				document.querySelector(`.book-form-tour-confirm tr:nth-child(9) span:nth-child(${2*i+1})`).innerText = '(x1)'
-				document.querySelector('.popup-booktour-with-tour input[name="group-riders4"]').max = 1
-				document.querySelector("input[name='usd-hidden']").value = ((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2)
-				document.querySelector("input[name='usd-deposit-hidden']").value = '200'
-				convertCurrency(proVnd, bankVnd, totalVnd)
+        const destinationFromTo = "<?php if (get_field('short_destination')) {
+                                        echo esc_html(get_field('short_destination'));
+                                    } ?>"
+        const desSplit = destinationFromTo.split("-")
+        document.querySelector(".book-form-with-tour select[name='start-city']").options[0].text = desSplit[0];
+        document.querySelector(".book-form-with-tour select[name='end-city']").options[0].text = desSplit[1];
+        document.querySelector(".book-form-with-tour tr:nth-child(4) td span:nth-child(1)").innerText = desSplit[0];
+        document.querySelector(".book-form-with-tour tr:nth-child(4) td span:nth-child(2)").innerText = desSplit[1];
 
-				break;
-			}
-		}
+        const provisional = document.querySelector(".book-form-with-tour .provisional .provisional-right>p .dollar-price")
+        const bankCharge = document.querySelector(
+            ".book-form-with-tour .bank-service-charge .provisional-right>p .dollar-price")
+        const totalAmount = document.querySelector(".book-form-with-tour .total-amount-result-right .dollar-price")
+        const groupRider1 = document.querySelector(".popup-booktour-with-tour .group-riders-input-number:first-child")
+        let totalPrice = 0;
+        let minPrice = 0;
+        if (bikeArray[0].one) {
+            minPrice = bikeArray[0].one
+        }
+        for (let i = 0; i < bikeArray.length; i++) {
+            if (minPrice > bikeArray[i].one) {
+                minPrice = bikeArray[i].one
+            }
+        }
+        const rider1 = document.querySelector(".popup-booktour-with-tour .group-riders-input-number:first-child")
+        const rider2 = document.querySelector(".popup-booktour-with-tour .group-riders-input-number:nth-child(2)")
+        const rider3 = document.querySelector(".popup-booktour-with-tour .group-riders-input-number:nth-child(3)")
+        const rider4 = document.querySelector(".popup-booktour-with-tour .group-riders-input-number:nth-child(6)")
+        rider1.dataset.priceonerider = bikeArray[0].one
+        rider1.dataset.pricetworiders = bikeArray[0].two
+        rider1.dataset.pricethreeriders = bikeArray[0].three
+        rider1.dataset.pricemorethanthreeriders = bikeArray[0].morethanthree
+        rider2.dataset.priceonerider = bikeArray[1].one
+        rider2.dataset.pricetworiders = bikeArray[1].two
+        rider2.dataset.pricethreeriders = bikeArray[1].three
+        rider2.dataset.pricemorethanthreeriders = bikeArray[1].morethanthree
+        rider3.dataset.priceonerider = bikeArray[2].one
+        rider3.dataset.pricetworiders = bikeArray[2].two
+        rider3.dataset.pricethreeriders = bikeArray[2].three
+        rider3.dataset.pricemorethanthreeriders = bikeArray[2].morethanthree
+        const ridersAll = document.querySelectorAll(".popup-booktour-with-tour .group-riders-input-number")
+        for (let i = 0; i <= 2; i++) {
+            if (minPrice == ridersAll[i].dataset.priceonerider) {
+                ridersAll[i].querySelector('input').value = "1";
+                totalPrice = parseInt(ridersAll[i].dataset.priceonerider)
+                const proVnd = totalPrice * dayDetail
+                const bankVnd = (totalPrice * 0.035 * dayDetail).toFixed(2)
+                const totalVnd = ((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2)
+                provisional.innerText = String(totalPrice * dayDetail)
+                bankCharge.innerText = String((totalPrice * 0.035 * dayDetail).toFixed(2))
+                totalAmount.innerText = String(((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2))
+                document.querySelector(`.book-form-tour-confirm tr:nth-child(9) span:nth-child(${2*i+1})`).innerText = '(x1)'
+                document.querySelector('.popup-booktour-with-tour input[name="group-riders4"]').max = 1
+                document.querySelector("input[name='usd-hidden']").value = ((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2)
+                document.querySelector("input[name='usd-deposit-hidden']").value = '200'
+                convertCurrency(proVnd, bankVnd, totalVnd)
 
-		function convertCurrency(p, b, t) {
-			const usdProviAmount = p;
-			const usdBankAmount = b;
-			const usdTotalAmount = t;
-			const apiKey = "9e03d394811f9fdec0f34fe8";
-			const apiUrl = `https://open.er-api.com/v6/latest/USD?app_id=${apiKey}`;
+                break;
+            }
+        }
 
-			fetch(apiUrl)
-				.then(response => response.json())
-				.then(data => {
-					const vndRate = data.rates.VND;
-					const convertedProviAmount = (usdProviAmount * vndRate).toFixed(0);
-					const convertedBankAmount = (usdBankAmount * vndRate).toFixed(0);
-					const convertedTotalAmount = (usdTotalAmount * vndRate).toFixed(0);
-					document.querySelector(".provisional .vietnammese-price").innerText = `${convertedProviAmount}`;
-					document.querySelector(".bank-service-charge .vietnammese-price").innerText = `${convertedBankAmount}`;
-					document.querySelector(".total-amount-result .vietnammese-price").innerText = `${convertedTotalAmount}`;
-					document.querySelector("input[name='vnd-hidden']").value = (usdTotalAmount * vndRate).toFixed(0)
-					document.querySelector("input[name='vnd-deposit-hidden']").value = (200 * vndRate).toFixed(0)
-				})
-				.catch(error => {
-					console.error("Error fetching data:", error);
-				});
-		}
-		const priceChange = () => {
+        function convertCurrency(p, b, t) {
+            const usdProviAmount = p;
+            const usdBankAmount = b;
+            const usdTotalAmount = t;
+            const apiKey = "9e03d394811f9fdec0f34fe8";
+            const apiUrl = `https://open.er-api.com/v6/latest/USD?app_id=${apiKey}`;
 
-			const inputRider1 = document.querySelector(".popup-booktour-with-tour .group-riders-button-minus1 ~ span input")
-			const inputRider2 = document.querySelector(".popup-booktour-with-tour .group-riders-button-minus2 ~ span input")
-			const inputRider3 = document.querySelector(".popup-booktour-with-tour .group-riders-button-minus3 ~ span input")
-			const inputRider4 = document.querySelector(".popup-booktour-with-tour .group-riders-button-minus4 ~ span input")
-			const totalPax = document.querySelector(
-				".popup-booktour-with-tour .total-pax .total-pax-number p>span:first-child").innerText
-			const numberRider = parseInt(inputRider1.value) + parseInt(inputRider2.value) + parseInt(inputRider3.value)
-			const pavillionCheck = []
-			let minNew = 0
-			totalPrice = 0
-			for (let i = 0; i <= 2; i++) {
-				if (ridersAll[i].querySelector("input").value != 0) {
-					for (let j = 0; j < ridersAll[i].querySelector("input").value; j++) {
-						pavillionCheck.push(parseInt(ridersAll[i].dataset.priceonerider / 2))
-					}
-				}
-			}
-			pavillionCheck.sort(function(a, b) {
-				return a - b
-			});
+            fetch(apiUrl)
+                .then(response => response.json())
+                .then(data => {
+                    const vndRate = data.rates.VND;
+                    const convertedProviAmount = (usdProviAmount * vndRate).toFixed(0);
+                    const convertedBankAmount = (usdBankAmount * vndRate).toFixed(0);
+                    const convertedTotalAmount = (usdTotalAmount * vndRate).toFixed(0);
+                    document.querySelector(".provisional .vietnammese-price").innerText = `${convertedProviAmount}`;
+                    document.querySelector(".bank-service-charge .vietnammese-price").innerText = `${convertedBankAmount}`;
+                    document.querySelector(".total-amount-result .vietnammese-price").innerText = `${convertedTotalAmount}`;
+                    document.querySelector("input[name='vnd-hidden']").value = (usdTotalAmount * vndRate).toFixed(0)
+                    document.querySelector("input[name='vnd-deposit-hidden']").value = (200 * vndRate).toFixed(0)
+                })
+                .catch(error => {
+                    console.error("Error fetching data:", error);
+                });
+        }
+        const priceChange = () => {
 
-			for (let i = 0; i <= 2; i++) {
-				if (ridersAll[i].querySelector("input").value == 0) {
-					totalPrice = totalPrice
-				} else if (ridersAll[i].querySelector("input").value == 1) {
-					totalPrice = totalPrice + parseInt(ridersAll[i].dataset.priceonerider)
-				} else if (ridersAll[i].querySelector("input").value == 2) {
-					totalPrice = totalPrice + parseInt(ridersAll[i].dataset.pricetworiders)
-				} else if (ridersAll[i].querySelector("input").value == 3) {
-					totalPrice = totalPrice + parseInt(ridersAll[i].dataset.pricethreeriders)
-				} else {
-					totalPrice = totalPrice + parseInt(ridersAll[i].dataset.pricemorethanthreeriders)
-				}
-			}
-			for (let i = 0; i < ridersAll[3].querySelector("input").value; i++) {
-				totalPrice = totalPrice + pavillionCheck[i]
-			}
+            const inputRider1 = document.querySelector(".popup-booktour-with-tour .group-riders-button-minus1 ~ span input")
+            const inputRider2 = document.querySelector(".popup-booktour-with-tour .group-riders-button-minus2 ~ span input")
+            const inputRider3 = document.querySelector(".popup-booktour-with-tour .group-riders-button-minus3 ~ span input")
+            const inputRider4 = document.querySelector(".popup-booktour-with-tour .group-riders-button-minus4 ~ span input")
+            const totalPax = document.querySelector(
+                ".popup-booktour-with-tour .total-pax .total-pax-number p>span:first-child").innerText
+            const numberRider = parseInt(inputRider1.value) + parseInt(inputRider2.value) + parseInt(inputRider3.value)
+            const pavillionCheck = []
+            let minNew = 0
+            totalPrice = 0
+            for (let i = 0; i <= 2; i++) {
+                if (ridersAll[i].querySelector("input").value != 0) {
+                    for (let j = 0; j < ridersAll[i].querySelector("input").value; j++) {
+                        pavillionCheck.push(parseInt(ridersAll[i].dataset.priceonerider / 2))
+                    }
+                }
+            }
+            pavillionCheck.sort(function(a, b) {
+                return a - b
+            });
 
-			if (document.querySelector(".popup-booktour-with-tour table tr:nth-child(10) td").innerText == "Yes") {
-				const proVnd = (totalPrice + 150) * dayDetail
-				const bankVnd = ((totalPrice + 150) * 0.035 * dayDetail).toFixed(2)
-				const totalVnd = ((totalPrice + 150 + (totalPrice + 150) * 0.035) * dayDetail).toFixed(2)
-				provisional.innerText = String((totalPrice + 150) * dayDetail)
-				bankCharge.innerText = String(((totalPrice + 150) * 0.035 * dayDetail).toFixed(2))
-				totalAmount.innerText = String(((totalPrice + 150 + (totalPrice + 150) * 0.035) * dayDetail).toFixed(2))
-				document.querySelector("input[name='usd-hidden']").value = ((totalPrice + 150 + (totalPrice + 150) * 0.035) * dayDetail).toFixed(2)
-				convertCurrency(proVnd, bankVnd, totalVnd)
-			} else {
-				const proVnd = totalPrice * dayDetail
-				const bankVnd = (totalPrice * 0.035 * dayDetail).toFixed(2)
-				const totalVnd = ((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2)
-				provisional.innerText = String(totalPrice * dayDetail)
-				bankCharge.innerText = String((totalPrice * 0.035 * dayDetail).toFixed(2))
-				totalAmount.innerText = String(((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2))
-				document.querySelector("input[name='usd-hidden']").value = ((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2)
-				convertCurrency(proVnd, bankVnd, totalVnd)
-			}		
-			document.querySelector('.popup-booktour-with-tour input[name="group-riders4"]').max = numberRider
-		}
-		document.querySelector(".popup-booktour-with-tour .group-riders-button-plus1").addEventListener('click', (e) => {
-			e.preventDefault();
-			priceChange()
-		})
-		document.querySelector(".popup-booktour-with-tour .group-riders-button-plus2").addEventListener('click', (e) => {
-			e.preventDefault();
-			priceChange()
-		})
-		document.querySelector(".popup-booktour-with-tour .group-riders-button-plus3").addEventListener('click', (e) => {
-			e.preventDefault();
-			priceChange()
-		})
-		document.querySelector(".popup-booktour-with-tour .group-riders-button-plus4").addEventListener('click', (e) => {
-			e.preventDefault();
-			priceChange()
-		})
-		document.querySelector(".popup-booktour-with-tour .group-riders-button-minus1").addEventListener('click', (e) => {
-			e.preventDefault();
-			priceChange()
-		})
-		document.querySelector(".popup-booktour-with-tour .group-riders-button-minus2").addEventListener('click', (e) => {
-			e.preventDefault();
-			priceChange()
-		})
-		document.querySelector(".popup-booktour-with-tour .group-riders-button-minus3").addEventListener('click', (e) => {
-			e.preventDefault();
-			priceChange()
-		})
-		document.querySelector(".popup-booktour-with-tour .group-riders-button-minus4").addEventListener('click', (e) => {
-			e.preventDefault();
-			priceChange()
-		})
+            for (let i = 0; i <= 2; i++) {
+                if (ridersAll[i].querySelector("input").value == 0) {
+                    totalPrice = totalPrice
+                } else if (ridersAll[i].querySelector("input").value == 1) {
+                    totalPrice = totalPrice + parseInt(ridersAll[i].dataset.priceonerider)
+                } else if (ridersAll[i].querySelector("input").value == 2) {
+                    totalPrice = totalPrice + parseInt(ridersAll[i].dataset.pricetworiders)
+                } else if (ridersAll[i].querySelector("input").value == 3) {
+                    totalPrice = totalPrice + parseInt(ridersAll[i].dataset.pricethreeriders)
+                } else {
+                    totalPrice = totalPrice + parseInt(ridersAll[i].dataset.pricemorethanthreeriders)
+                }
+            }
+            for (let i = 0; i < ridersAll[3].querySelector("input").value; i++) {
+                totalPrice = totalPrice + pavillionCheck[i]
+            }
 
-		const fromDate = document.querySelector(".popup-booktour-with-tour input[name='departure-date']");
-		const toDate = document.querySelector(".popup-booktour-with-tour input[name='end-date']");
-		const currentDateNew = new Date();
-		fromDate.value = currentDateNew.toISOString().split('T')[0];
-		fromDate.min = currentDateNew.toISOString().split('T')[0];
+            if (document.querySelector(".popup-booktour-with-tour table tr:nth-child(10) td").innerText == "Yes") {
+                const proVnd = (totalPrice + 150) * dayDetail
+                const bankVnd = ((totalPrice + 150) * 0.035 * dayDetail).toFixed(2)
+                const totalVnd = ((totalPrice + 150 + (totalPrice + 150) * 0.035) * dayDetail).toFixed(2)
+                provisional.innerText = String((totalPrice + 150) * dayDetail)
+                bankCharge.innerText = String(((totalPrice + 150) * 0.035 * dayDetail).toFixed(2))
+                totalAmount.innerText = String(((totalPrice + 150 + (totalPrice + 150) * 0.035) * dayDetail).toFixed(2))
+                document.querySelector("input[name='usd-hidden']").value = ((totalPrice + 150 + (totalPrice + 150) * 0.035) * dayDetail).toFixed(2)
+                convertCurrency(proVnd, bankVnd, totalVnd)
+            } else {
+                const proVnd = totalPrice * dayDetail
+                const bankVnd = (totalPrice * 0.035 * dayDetail).toFixed(2)
+                const totalVnd = ((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2)
+                provisional.innerText = String(totalPrice * dayDetail)
+                bankCharge.innerText = String((totalPrice * 0.035 * dayDetail).toFixed(2))
+                totalAmount.innerText = String(((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2))
+                document.querySelector("input[name='usd-hidden']").value = ((totalPrice + totalPrice * 0.035) * dayDetail).toFixed(2)
+                convertCurrency(proVnd, bankVnd, totalVnd)
+            }
+            document.querySelector('.popup-booktour-with-tour input[name="group-riders4"]').max = numberRider
+        }
+        document.querySelector(".popup-booktour-with-tour .group-riders-button-plus1").addEventListener('click', (e) => {
+            e.preventDefault();
+            priceChange()
+        })
+        document.querySelector(".popup-booktour-with-tour .group-riders-button-plus2").addEventListener('click', (e) => {
+            e.preventDefault();
+            priceChange()
+        })
+        document.querySelector(".popup-booktour-with-tour .group-riders-button-plus3").addEventListener('click', (e) => {
+            e.preventDefault();
+            priceChange()
+        })
+        document.querySelector(".popup-booktour-with-tour .group-riders-button-plus4").addEventListener('click', (e) => {
+            e.preventDefault();
+            priceChange()
+        })
+        document.querySelector(".popup-booktour-with-tour .group-riders-button-minus1").addEventListener('click', (e) => {
+            e.preventDefault();
+            priceChange()
+        })
+        document.querySelector(".popup-booktour-with-tour .group-riders-button-minus2").addEventListener('click', (e) => {
+            e.preventDefault();
+            priceChange()
+        })
+        document.querySelector(".popup-booktour-with-tour .group-riders-button-minus3").addEventListener('click', (e) => {
+            e.preventDefault();
+            priceChange()
+        })
+        document.querySelector(".popup-booktour-with-tour .group-riders-button-minus4").addEventListener('click', (e) => {
+            e.preventDefault();
+            priceChange()
+        })
 
-		const fiveDaysLater = new Date(currentDateNew);
-		fiveDaysLater.setDate(currentDateNew.getDate() + dayDetail);
-		toDate.value = fiveDaysLater.toISOString().split('T')[0];
-		toDate.min = fiveDaysLater.toISOString().split('T')[0];
-		document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(5) td").innerText = `${fromDate.value}`
-		document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(6) td").innerText = `${toDate.value}`
+        const fromDate = document.querySelector(".popup-booktour-with-tour input[name='departure-date']");
+        const toDate = document.querySelector(".popup-booktour-with-tour input[name='end-date']");
+        const currentDateNew = new Date();
+        fromDate.value = currentDateNew.toISOString().split('T')[0];
+        fromDate.min = currentDateNew.toISOString().split('T')[0];
+
+        const fiveDaysLater = new Date(currentDateNew);
+        fiveDaysLater.setDate(currentDateNew.getDate() + dayDetail);
+        toDate.value = fiveDaysLater.toISOString().split('T')[0];
+        toDate.min = fiveDaysLater.toISOString().split('T')[0];
+        document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(5) td").innerText = `${fromDate.value}`
+        document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(6) td").innerText = `${toDate.value}`
 
 
-		fromDate.addEventListener('change', function() {
-			const fiveDaysLater = new Date(this.value);
-			fiveDaysLater.setDate(fiveDaysLater.getDate() + dayDetail);
-			toDate.value = fiveDaysLater.toISOString().split('T')[0];
-			document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(6) td").innerText = `${toDate.value}`
-		});
+        fromDate.addEventListener('change', function() {
+            const fiveDaysLater = new Date(this.value);
+            fiveDaysLater.setDate(fiveDaysLater.getDate() + dayDetail);
+            toDate.value = fiveDaysLater.toISOString().split('T')[0];
+            document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(6) td").innerText = `${toDate.value}`
+        });
 
-		toDate.addEventListener('change', function() {
-			const fiveDaysBefore = new Date(this.value);
-			fiveDaysBefore.setDate(fiveDaysBefore.getDate() - dayDetail);
-			fromDate.value = fiveDaysBefore.toISOString().split('T')[0];
-			document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(5) td").innerText = `${fromDate.value}`
-		});
+        toDate.addEventListener('change', function() {
+            const fiveDaysBefore = new Date(this.value);
+            fiveDaysBefore.setDate(fiveDaysBefore.getDate() - dayDetail);
+            fromDate.value = fiveDaysBefore.toISOString().split('T')[0];
+            document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(5) td").innerText = `${fromDate.value}`
+        });
 
-		document.querySelectorAll(".popup-booktour-with-tour .book-tour-form-type input[name='confirm-radio']").forEach(
-			item => {
-				item.addEventListener('change', () => {
-					priceChange()
-				})
-			})
+        document.querySelectorAll(".popup-booktour-with-tour .book-tour-form-type input[name='confirm-radio']").forEach(
+            item => {
+                item.addEventListener('change', () => {
+                    priceChange()
+                })
+            })
 
-		document.addEventListener("DOMContentLoaded", function() {
-			let iconViewBike = document.querySelectorAll(".item-top-name button")
-			let item_table = document.querySelectorAll(".tour-prices-bikes-table-item")
-			iconViewBike.forEach((item, index) => {
-				item.addEventListener("click", () => {
-					let bikeName = item_table[index].getAttribute("data-name")
-				})
-			})
-		})
+        document.addEventListener("DOMContentLoaded", function() {
+            let iconViewBike = document.querySelectorAll(".item-top-name button")
+            let item_table = document.querySelectorAll(".tour-prices-bikes-table-item")
+            iconViewBike.forEach((item, index) => {
+                item.addEventListener("click", () => {
+                    let bikeName = item_table[index].getAttribute("data-name")
+                })
+            })
+        })
 
-		document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(2) td span:first-child").innerText = '1'
-		document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(10) td").innerText = "No"
+        document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(2) td span:first-child").innerText = '1'
+        document.querySelector(".popup-booktour-with-tour .book-form-tour-confirm table tbody tr:nth-child(10) td").innerText = "No"
     }
 
     document.querySelectorAll(".book-with-tour-detail").forEach((item, index) => {

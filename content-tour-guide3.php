@@ -2,22 +2,25 @@
     <div class="tourList-slide-info">
         <div class="tourList-slide-info-img">
             <a href="<?php the_permalink() ?>">
-				<?php the_post_thumbnail() ?>
-			</a>
+                <?php the_post_thumbnail() ?>
+            </a>
+            <?php $tourTime = esc_html(get_field('time'));
+            if($tourTime){ ?>
             <div class="tourList-slide-info-date">
                 <div class="tourlist-date">
                     <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
                         <path d="M3.83301 6.66602H17.1663M3.83301 6.66602V13.9995C3.83301 14.9329 3.83301 15.3994 4.01466 15.7559C4.17445 16.0695 4.42924 16.3248 4.74284 16.4845C5.09901 16.666 5.5655 16.666 6.4971 16.666H14.5023C15.4338 16.666 15.8997 16.666 16.2558 16.4845C16.5694 16.3248 16.8251 16.0695 16.9849 15.7559C17.1663 15.3997 17.1663 14.9339 17.1663 14.0023V6.66602M3.83301 6.66602V5.99951C3.83301 5.06609 3.83301 4.59903 4.01466 4.24251C4.17445 3.92891 4.42924 3.67413 4.74284 3.51434C5.09936 3.33268 5.56642 3.33268 6.49984 3.33268H7.16634M17.1663 6.66602V5.99677C17.1663 5.06518 17.1663 4.59868 16.9849 4.24251C16.8251 3.92891 16.5694 3.67413 16.2558 3.51434C15.8993 3.33268 15.4333 3.33268 14.4998 3.33268H13.833M13.833 1.66602V3.33268M13.833 3.33268H7.16634M7.16634 1.66602V3.33268" stroke="#262626" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg>
-                    <span><?php echo esc_html(get_field('time')); ?></span>
+                    <span><?php echo $tourTime ?></span>
                 </div>
             </div>
+            <?php }?>
         </div>
         <?php
         $rows = get_field('tour_price');
         ?>
         <div class="tour-item-price"> From <span> $<?php echo $rows ? $rows : '1000' ?> USD </span> </div>
-        <h3 class="tour-item-title"> <a href="<?php the_permalink() ?>"> <?php the_title()?> </a> </h3>
+        <h3 class="tour-item-title"> <a href="<?php the_permalink() ?>"> <?php the_title() ?> </a> </h3>
         <div class="tour-info-list">
             <div class="tour-info-detail-item">
                 <img data-lazyloaded="1" src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1.svg"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1.svg"></noscript>
@@ -28,13 +31,16 @@
                 <img data-lazyloaded="1" src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Component-147.svg"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Component-147.svg"></noscript>
                 <span> Destinations:&nbsp; </span>
                 <span>
-                 	<?php echo esc_html(get_field('short_destination')); ?>
+                    <?php echo esc_html(get_field('short_destination')); ?>
                 </span>
             </div>
             <div class="tour-info-detail-item">
                 <img data-lazyloaded="1" src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD.svg"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD.svg"></noscript>
                 <span> Tour Level:&nbsp; </span>
-                <span><?php echo esc_html(get_field('tour_level')); ?> </span>
+                <?php $level = wp_get_object_terms($post->ID, 'tour_level', array('fields' => 'names')); ?>
+                <span>
+                    <?php echo ($level[0]) ?>
+                </span>
             </div>
         </div>
         <div class="tourList-slide-info-img-hover-mb">
@@ -58,10 +64,11 @@
                             <ol>
                                 <?php
                                 $rows = get_field('destination');
-                                if($rows){
-                                foreach ($rows as $row) { ?>
-                                   <li><?php echo($row['title']);?> </li>
-                             <?php   } } ?>
+                                if ($rows) {
+                                    foreach ($rows as $row) { ?>
+                                        <li><?php echo ($row['title']); ?> </li>
+                                <?php   }
+                                } ?>
                             </ol>
                         </div>
                     </div>
@@ -71,8 +78,8 @@
     </div>
     <div class="tour-item-btn">
         <button class="btn-global">
-            <a href="https://motorbiketourexpert.com/motorbike-tours-vietnam/northwest-loop-motorbike-tour-vietnam-6-days/" >
-            <?php echo esc_html( get_field('number_slot') ); ?> SLOT LEFT
+            <a href="https://motorbiketourexpert.com/motorbike-tours-vietnam/northwest-loop-motorbike-tour-vietnam-6-days/">
+                <?php echo esc_html(get_field('number_slot')); ?> SLOT LEFT
             </a>
         </button>
         <div>

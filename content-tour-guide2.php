@@ -1,4 +1,3 @@
-
 <div class="tourList-slide-info-img-hover">
     <img data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg" /></noscript>
     <div class="info-img-hover-header">
@@ -17,8 +16,11 @@
         </div>
         <div class="info-img-hover-sub-item">
             <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="">
-            <span>Tour level:</span>
-            <span>&gt;60% Offroad/Backroad</span>
+            <span> Tour Level:&nbsp; </span>
+            <?php $level = wp_get_object_terms($post->ID, 'tour_level', array('fields' => 'names')); ?>
+            <span>
+                <?php echo ($level[0]) ?>
+            </span>
         </div>
     </div>
     <div class="info-img-hover-main">

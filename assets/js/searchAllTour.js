@@ -6,7 +6,7 @@
       $status = $container.find(".status");
       $status.text("Loading posts ...");
       $.ajax({
-		async: false,
+        async: false,
         url: "/wp-admin/admin-ajax.php",
         data: {
           action: "do_filter_tours",
@@ -21,13 +21,9 @@
             // fix hover eye when search
             const tourItemBtn1 =
               document.querySelectorAll(".tour-item-btn>div");
-            console.log(
-              document.querySelectorAll(".all-tours-list .tour-item-btn")
-            );
             const tourItemHover1 = document.querySelectorAll(
               ".tourList-slide-info-img-hover"
             );
-            // console.log(tourItemHover);
             const popularTourSlide1 =
               document.querySelectorAll(".all-tours-item");
 
@@ -52,8 +48,6 @@
               } else {
                 tourItemBtn1.forEach((item, index) => {
                   item.addEventListener("mouseenter", () => {
-                    console.log(item);
-
                     tourItemHover1[index].style.visibility = "visible";
                     tourItemHover1[index].style.opacity = "1";
                     popularTourSlide1[index].style.zIndex = "2";
@@ -81,6 +75,51 @@
             $content.html(data.message);
           } else {
             $status.html(data.message);
+          }
+        },
+        error: function (MLHttpRequest, textStatus, errorThrown) {
+          $status.html(textStatus);
+        },
+
+        complete: function (data, textStatus) {
+          msg = textStatus;
+
+          if (textStatus === "success") {
+            msg = data.responseJSON.found;
+          }
+
+          $status.text("Posts found: " + msg);
+        },
+      });
+    }
+
+    function getContent($params) {
+      $container = $(".northern-vietnam-overview");
+      $title = $container.find(".section-title");
+      $content = $container.find(".northern-vietnam-content");
+      $status = $container.find(".status");
+      $containerTitle = $(".child-page-banner-container");
+      $titleBanner = $container.find(".child-page-banner-title");
+      $status.text("Loading posts ...");
+      $.ajax({
+        async: false,
+        url: "/wp-admin/admin-ajax.php",
+        data: {
+          action: "filterContent",
+          params: $params,
+        },
+        type: "POST",
+        dataType: "json",
+
+        success: function (data, textStatus, XMLHttpRequest) {
+          console.log(data);
+          if (data.title == null && data.title == null) {
+            $(".northern-vietnam-overview button").hide();
+          } else {
+            $(".northern-vietnam-overview .button-seemore").show();
+            $title.html(data.title);
+            $titleBanner.html(data.titleBanner);
+            $content.html(data.content);
           }
         },
         error: function (MLHttpRequest, textStatus, errorThrown) {
@@ -150,7 +189,11 @@
         numberDay: dayValue,
         level: levelValue,
       };
-      // console.log(params);
+
+      let content = {
+        ourTour: ourTourValue,
+      };
+      getContent(content);
       get_tour(params);
 
       $(document).on(
@@ -193,7 +236,10 @@
                 numberDay: dayValue,
                 level: levelValue,
               };
-              console.log(params);
+              let content = {
+                ourTour: ourTourValue,
+              };
+              getContent(content);
               get_tour(params);
             } else {
               var ourTourValue = $(
@@ -216,6 +262,11 @@
                 numberDay: dayValue,
                 level: levelValue,
               };
+              let content = {
+                ourTour: ourTourValue,
+              };
+              console.log(content);
+              getContent(content);
               get_tour(params);
             }
           }
@@ -263,7 +314,11 @@
                 numberDay: dayValue,
                 level: levelValue,
               };
-              // console.log(params);
+              let content = {
+                ourTour: ourTourValue,
+              };
+              console.log(content);
+              getContent(content);
               get_tour(params);
             } else {
               $page = 1;
@@ -275,7 +330,11 @@
                 numberDay: dayValue,
                 level: levelValue,
               };
-              // console.log(params);
+              let content = {
+                ourTour: ourTourValue,
+              };
+              console.log(content);
+              getContent(content);
               get_tour(params);
             }
           } else {
@@ -293,7 +352,11 @@
                 numberDay: dayValue,
                 level: levelValue,
               };
-              // console.log(params);
+              let content = {
+                ourTour: ourTourValue,
+              };
+              console.log(content);
+              getContent(content);
               get_tour(params);
             } else {
               $page = 1;
@@ -306,7 +369,11 @@
                 numberDay: dayValue,
                 level: levelValue,
               };
-              // console.log(params);
+              let content = {
+                ourTour: ourTourValue,
+              };
+              console.log(content);
+              getContent(content);
               get_tour(params);
             }
           }
@@ -402,7 +469,11 @@
               numberDay: dayValue,
               level: levelValue,
             };
-            // console.log(params);
+            let content = {
+              ourTour: ourTourValue,
+            };
+            console.log(content);
+            getContent(content);
             get_tour(params);
           } else {
             let params = {
@@ -414,7 +485,11 @@
               numberDay: dayValue,
               level: levelValue,
             };
-            // console.log(params);
+            let content = {
+              ourTour: ourTourValue,
+            };
+            console.log(content);
+            getContent(content);
             get_tour(params);
           }
         } else {
@@ -441,7 +516,11 @@
               numberDay: dayValue,
               level: levelValue,
             };
-            // console.log(params);
+            let content = {
+              ourTour: ourTourValue,
+            };
+            console.log(content);
+            getContent(content);
             get_tour(params);
           } else {
             if ($(event.target).closest(".pagination a").length) {
@@ -532,7 +611,11 @@
                 numberDay: dayValue,
                 level: levelValue,
               };
-              // console.log(params);
+              let content = {
+                ourTour: ourTourValue,
+              };
+              console.log(content);
+              getContent(content);
               get_tour(params);
             }
           } else if ($(e.target).closest("#sortby > li").length) {
@@ -601,6 +684,11 @@
                   numberDay: dayValue,
                   level: levelValue,
                 };
+                let content = {
+                  ourTour: ourTourValue,
+                };
+                console.log(content);
+                getContent(content);
                 get_tour(params);
               } else {
                 $page = 1;
@@ -613,6 +701,11 @@
                   numberDay: dayValue,
                   level: levelValue,
                 };
+                let content = {
+                  ourTour: ourTourValue,
+                };
+                console.log(content);
+                getContent(content);
                 get_tour(params);
               }
             }
@@ -689,6 +782,11 @@
                   numberDay: dayValue,
                   level: levelValue,
                 };
+                let content = {
+                  ourTour: ourTourValue,
+                };
+                console.log(content);
+                getContent(content);
                 get_tour(params);
               } else {
                 $page = 1;
@@ -701,6 +799,11 @@
                   numberDay: dayValue,
                   level: levelValue,
                 };
+                let content = {
+                  ourTour: ourTourValue,
+                };
+                console.log(content);
+                getContent(content);
                 get_tour(params);
               }
             }
@@ -793,7 +896,11 @@
                 numberDay: dayValue,
                 level: levelValue,
               };
-              // console.log(params);
+              let content = {
+                ourTour: ourTourValue,
+              };
+              console.log(content);
+              getContent(content);
               get_tour(params);
             }
           }

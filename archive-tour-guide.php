@@ -105,7 +105,7 @@ $level_search = $_GET['level'] ?? null;
         </div>
         <div class="child-page-banner-container">
             <h1 class="child-page-banner-title">
-                Northern VietNam Motorbike Tour
+               
             </h1>
             <p class="child-page-banner-description">
                 Honda's motorcycle lineup encompasses a wide range of options, from sleek and nimble scooters to powerful and stylish sport bikes. Explore the open road with confidence on a Honda motorcycle.
@@ -334,13 +334,12 @@ $level_search = $_GET['level'] ?? null;
             <div class="swiper-pagination"></div>
         </div>
     </div>
+    <??>
     <div class="northern-vietnam-overview">
-        <h2 class="section-title"> Northern Vietnam Motorbike Tours Overview </h2>
+        <h2 class="section-title"> </h2>
         <div class="northern-vietnam-content">
-            <p>As our lives revolve increasingly around material possessions, people are recognizing the significance of their overall well-being. This realization has led to a surge in the popularity of motorcycle tours in Vietnam among international travelers. These Vietnam motorbike tours offer efficient and convenient travel options, becoming a hot trend for motorcycle riders all over the world.
-                One of the remarkable advantages of these tours is the opportunity to immerse oneself in the natural wonders of Vietnam, fostering stress reduction and potentially transforming one’s perspective on life. Moreover, our local tour guides can take you on hidden paths, unveiling the enchanting secrets and allure of Vietnam. Embark on any of our motorcycle tours, and you will witness firsthand the astounding beauty of Vietnam. Join us, the Vietnam Motorbike Tour Expert, for an unforgettable adventure!</p>
         </div>
-        <button>
+        <button class="button-seemore">
             SEE MORE
             <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
                 <path d="M3.83333 6L8.5 10.6667L13.1667 6" stroke="#262626" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -354,6 +353,8 @@ $level_search = $_GET['level'] ?? null;
         </button>
     </div>
 </div>
+
+
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="<?php echo get_theme_file_uri() . '/assets/js/searchAllTour.js'; ?>"> </script>

@@ -3,18 +3,12 @@
 
 <head>
     <meta http-equiv="origin-trial" content="Az520Inasey3TAyqLyojQa8MnmCALSEU29yQFW8dePZ7xQTvSt73pHazLFTK5f7SyLUJSo2uKLesEtEa9aUYcgMAAACPeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZS5jb206NDQzIiwiZmVhdHVyZSI6IkRpc2FibGVUaGlyZFBhcnR5U3RvcmFnZVBhcnRpdGlvbmluZyIsImV4cGlyeSI6MTcyNTQwNzk5OSwiaXNTdWJkb21haW4iOnRydWUsImlzVGhpcmRQYXJ0eSI6dHJ1ZX0=">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0 , minimum-scale=1.0, maximum-scale=1.0">
-    <meta property="og:image" content="/wp-content/uploads/2024/03/Screenshot-2023-12-10-124328.webp">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:type" content="website">
-    <title>Vietnam Motorbike Tours | Motorbike Tour Expert</title>
-    <meta name="description" content="As one of the most experienced Vietnam motorbike tour organizers, we design only unique &amp; quality motorcycle tours in Vietnam for you with reasonable price">
-    <meta property="og:site_name" content="Vietnam Motorbike Tours | Motorcycle Tours Vietnam">
-    <meta property="og:title" content="Vietnam Motorbike Tours | Motorbike Tour Expert">
-    <meta property="og:url" content="https://motorbiketourexpert.com/">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-	
+    <meta name="geo.region" content="VN-HN" />
+    <meta name="geo.placename" content="H&agrave; Nội" />
+    <meta name="geo.position" content="20.992;105.804" />
+    <meta name="ICBM" content="20.992, 105.804" />
     <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-9FGTVLR99P" type="text/javascript"></script>
     <script type="text/javascript">
         window.dataLayer = window.dataLayer || [];
@@ -45,19 +39,7 @@
     </script>
     <title>Homepage Vietnam Motorbike Tours | Motorbike Tour Expert</title>
 
-    <meta name="robots" content="max-image-preview:large">
-    <link rel="canonical" href="https://motorbike.okhub-tech.com/"/>
-    <meta name="generator" content="All in One SEO (AIOSEO) 4.5.3.1">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:site_name" content="Vietnam Motorbike Tours | Motorbike Tour Expert">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Homepage Vietnam Motorbike Tours | Motorbike Tour Expert">
-    <meta property="og:url" content="https://motorbiketourexpert.com/">
-    <meta property="og:image" content="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/a.png">
-    <meta property="og:image:secure_url" content="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/a.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Homepage Vietnam Motorbike Tours | Motorbike Tour Expert">
-    <meta name="twitter:image" content="/wp-content/uploads/2024/03/a.webp">
+    <!--     <meta name="robots" content="max-image-preview:large"> -->
     <script type="application/ld+json" class="aioseo-schema">
         {
             "@context": "https:\/\/schema.org",
@@ -119,132 +101,14 @@
             }]
         }
     </script>
-
-    <link rel="dns-prefetch" href="//motorbiketourexpert.com">
+    <!--     <link rel="dns-prefetch" href="//motorbiketourexpert.com">
     <link rel="alternate" type="application/rss+xml" title="Vietnam Motorbike Tours | Motorbike Tour Expert » Feed" href="https://motorbiketourexpert.com/demo/feed/">
-    <link rel="alternate" type="application/rss+xml" title="Vietnam Motorbike Tours | Motorbike Tour Expert » Comments Feed" href="https://motorbiketourexpert.com/demo/comments/feed/">
-    <script type="text/javascript">
-        window._wpemojiSettings = {
-            "baseUrl": "https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/72x72\/",
-            "ext": ".png",
-            "svgUrl": "https:\/\/s.w.org\/images\/core\/emoji\/14.0.0\/svg\/",
-            "svgExt": ".svg",
-            "source": {
-                "concatemoji": "https:\/\/motorbiketourexpert.com\/demo\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.4.2"
-            }
-        };
-        /*! This file is auto-generated */
-        ! function(i, n) {
-            var o, s, e;
-
-            function c(e) {
-                try {
-                    var t = {
-                        supportTests: e,
-                        timestamp: (new Date).valueOf()
-                    };
-                    sessionStorage.setItem(o, JSON.stringify(t))
-                } catch (e) {}
-            }
-
-            function p(e, t, n) {
-                e.clearRect(0, 0, e.canvas.width, e.canvas.height), e.fillText(t, 0, 0);
-                var t = new Uint32Array(e.getImageData(0, 0, e.canvas.width, e.canvas.height).data),
-                    r = (e.clearRect(0, 0, e.canvas.width, e.canvas.height), e.fillText(n, 0, 0), new Uint32Array(e
-                        .getImageData(0, 0, e.canvas.width, e.canvas.height).data));
-                return t.every(function(e, t) {
-                    return e === r[t]
-                })
-            }
-
-            function u(e, t, n) {
-                switch (t) {
-                    case "flag":
-                        return n(e, "\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f", "\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f") ? !1 : !
-                            n(e, "\ud83c\uddfa\ud83c\uddf3", "\ud83c\uddfa\u200b\ud83c\uddf3") && !n(e,
-                                "\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f",
-                                "\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f"
-                            );
-                    case "emoji":
-                        return !n(e, "\ud83e\udef1\ud83c\udffb\u200d\ud83e\udef2\ud83c\udfff",
-                            "\ud83e\udef1\ud83c\udffb\u200b\ud83e\udef2\ud83c\udfff")
-                }
-                return !1
-            }
-
-            function f(e, t, n) {
-                var r = "undefined" != typeof WorkerGlobalScope && self instanceof WorkerGlobalScope ? new OffscreenCanvas(
-                        300, 150) : i.createElement("canvas"),
-                    a = r.getContext("2d", {
-                        willReadFrequently: !0
-                    }),
-                    o = (a.textBaseline = "top", a.font = "600 32px Arial", {});
-                return e.forEach(function(e) {
-                    o[e] = t(a, e, n)
-                }), o
-            }
-
-            function t(e) {
-                var t = i.createElement("script");
-                t.src = e, t.defer = !0, i.head.appendChild(t)
-            }
-            "undefined" != typeof Promise && (o = "wpEmojiSettingsSupports", s = ["flag", "emoji"], n.supports = {
-                everything: !0,
-                everythingExceptFlag: !0
-            }, e = new Promise(function(e) {
-                i.addEventListener("DOMContentLoaded", e, {
-                    once: !0
-                })
-            }), new Promise(function(t) {
-                var n = function() {
-                    try {
-                        var e = JSON.parse(sessionStorage.getItem(o));
-                        if ("object" == typeof e && "number" == typeof e.timestamp && (new Date).valueOf() <
-                            e.timestamp + 604800 && "object" == typeof e.supportTests) return e.supportTests
-                    } catch (e) {}
-                    return null
-                }();
-                if (!n) {
-                    if ("undefined" != typeof Worker && "undefined" != typeof OffscreenCanvas && "undefined" !=
-                        typeof URL && URL.createObjectURL && "undefined" != typeof Blob) try {
-                        var e = "postMessage(" + f.toString() + "(" + [JSON.stringify(s), u.toString(), p
-                                .toString()
-                            ].join(",") + "));",
-                            r = new Blob([e], {
-                                type: "text/javascript"
-                            }),
-                            a = new Worker(URL.createObjectURL(r), {
-                                name: "wpTestEmojiSupports"
-                            });
-                        return void(a.onmessage = function(e) {
-                            c(n = e.data), a.terminate(), t(n)
-                        })
-                    } catch (e) {}
-                    c(n = f(s, u, p))
-                }
-                t(n)
-            }).then(function(e) {
-                for (var t in e) n.supports[t] = e[t], n.supports.everything = n.supports.everything && n
-                    .supports[t], "flag" !== t && (n.supports.everythingExceptFlag = n.supports
-                        .everythingExceptFlag && n.supports[t]);
-                n.supports.everythingExceptFlag = n.supports.everythingExceptFlag && !n.supports.flag, n
-                    .DOMReady = !1, n.readyCallback = function() {
-                        n.DOMReady = !0
-                    }
-            }).then(function() {
-                return e
-            }).then(function() {
-                var e;
-                n.supports.everything || (n.readyCallback(), (e = n.source || {}).concatemoji ? t(e
-                    .concatemoji) : e.wpemoji && e.twemoji && (t(e.twemoji), t(e.wpemoji)))
-            }))
-        }((window, document), window._wpemojiSettings);
-    </script>
-	<style>
-		html{
-			background-color: #fff !important;
-		}
-	</style>
+    <link rel="alternate" type="application/rss+xml" title="Vietnam Motorbike Tours | Motorbike Tour Expert » Comments Feed" href="https://motorbiketourexpert.com/demo/comments/feed/"> -->
+    <style>
+        html {
+            background-color: #fff !important;
+        }
+    </style>
     <style id="wp-emoji-styles-inline-css">
         img.wp-smiley,
         img.emoji {
@@ -259,7 +123,6 @@
             padding: 0 !important;
         }
     </style>
-<!--     <link rel="stylesheet" id="wp-block-library-css" href="https://motorbiketourexpert.com/demo/wp-includes/css/dist/block-library/style.min.css?ver=6.4.2" media="all"> -->
     <style id="classic-theme-styles-inline-css">
         /*! This file is auto-generated */
         .wp-block-button__link {
@@ -653,16 +516,19 @@
             display: flex;
             cursor: pointer;
         }
-		.swiperDiscount .swiper-slide a {
-			display: block;
-			width: 100%;
-			height: 100%;
-		}
-		.swiperDiscount .swiper-slide a img {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-		}
+
+        .swiperDiscount .swiper-slide a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiperDiscount .swiper-slide a img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         .discount-animate>img {
             position: absolute;
             top: 50%;
@@ -727,10 +593,12 @@
             #list-tour-tab-menu #tour-tab-menu-ul {
                 left: 4.27rem !important;
             }
-			.tab-navbar-header svg{
-				width: 3rem !important;
-				height: 3rem !important;
-			}
+
+            .tab-navbar-header svg {
+                width: 3rem !important;
+                height: 3rem !important;
+            }
+
             .list-tour-menu-tab li a {
                 font-size: 3.73333rem;
                 font-weight: 800;
@@ -851,62 +719,78 @@
             transform: translatey(100%);
             z-index: 99;
         }
-		
-		.tab-navbar-header svg {
-			width: 1rem;
-			height: 1rem;
-		}
+
+        .tab-navbar-header svg {
+            width: 1rem;
+            height: 1rem;
+        }
     </style>
-	
-	<style>
-		@font-face {
-    font-family: 'Trip Sans';
-    font-weight: 300;
-    font-style: normal;
-    src: url('/wp-content/themes/flatsome-child/assets/font/TripSansMono-Regular.ttf');
-}
-@font-face {
-    font-family: 'Trip Sans';
-    font-weight: 400;
-    font-style: normal;
-    src: url('/wp-content/themes/flatsome-child/assets/font/TripSans-Regular.ttf');
-}
-@font-face {
-    font-family: 'Trip Sans';
-    font-weight: 500;
-    font-style: normal;
-    src: url('/wp-content/themes/flatsome-child/assets/font/TripSans-Medium.ttf');
-}
-@font-face {
-    font-family: 'Trip Sans';
-    font-weight: 700;
-    font-style: normal;
-    src: url('/wp-content/themes/flatsome-child/assets/font/TripSans-Bold.ttf');
-}
-@font-face {
-    font-family: 'Trip Sans';
-    font-weight: 900;
-    font-style: normal;
-    src: url('/wp-content/themes/flatsome-child/assets/font/TripSans-Ultra.ttf');
-}
-		.tourToJoinSwiper .swiper-slide .tourList-slide-info-img img, .tourList .swiper-slide .tourList-slide-info-img img, .all-tours-item .tourList-slide-info-img img, .letRideSwiper .swiper-slide .tourList-slide-info-img img{
-			transition: all 400ms;
-		}
-		.tourToJoinSwiper .swiper-slide:hover .tourList-slide-info-img img, .tourList .swiper-slide:hover .tourList-slide-info-img img, .all-tours-item:hover .tourList-slide-info-img img, .letRideSwiper .swiper-slide:hover .tourList-slide-info-img img{
-			transform: scale(1.1);
-		}
-		.popup-booktour{
-			width: 100% !important;
-		}
-		.wp-caption .wp-caption-text{
-			background: transparent !important;
-		}
-		.book-form-tour-confirm{
-			position: sticky;
-			top: 0;
-			height: fit-content;
-		}
-/* 		.popup-booktour::-webkit-scrollbar{
+
+    <style>
+        @font-face {
+            font-family: 'Trip Sans';
+            font-weight: 300;
+            font-style: normal;
+            src: url('/wp-content/themes/flatsome-child/assets/font/TripSansMono-Regular.ttf');
+        }
+
+        @font-face {
+            font-family: 'Trip Sans';
+            font-weight: 400;
+            font-style: normal;
+            src: url('/wp-content/themes/flatsome-child/assets/font/TripSans-Regular.ttf');
+        }
+
+        @font-face {
+            font-family: 'Trip Sans';
+            font-weight: 500;
+            font-style: normal;
+            src: url('/wp-content/themes/flatsome-child/assets/font/TripSans-Medium.ttf');
+        }
+
+        @font-face {
+            font-family: 'Trip Sans';
+            font-weight: 700;
+            font-style: normal;
+            src: url('/wp-content/themes/flatsome-child/assets/font/TripSans-Bold.ttf');
+        }
+
+        @font-face {
+            font-family: 'Trip Sans';
+            font-weight: 900;
+            font-style: normal;
+            src: url('/wp-content/themes/flatsome-child/assets/font/TripSans-Ultra.ttf');
+        }
+
+        .tourToJoinSwiper .swiper-slide .tourList-slide-info-img img,
+        .tourList .swiper-slide .tourList-slide-info-img img,
+        .all-tours-item .tourList-slide-info-img img,
+        .letRideSwiper .swiper-slide .tourList-slide-info-img img {
+            transition: all 400ms;
+        }
+
+        .tourToJoinSwiper .swiper-slide:hover .tourList-slide-info-img img,
+        .tourList .swiper-slide:hover .tourList-slide-info-img img,
+        .all-tours-item:hover .tourList-slide-info-img img,
+        .letRideSwiper .swiper-slide:hover .tourList-slide-info-img img {
+            transform: scale(1.1);
+        }
+
+        .popup-booktour {
+            width: 100% !important;
+        }
+
+        .wp-caption .wp-caption-text {
+            background: transparent !important;
+        }
+
+        .book-form-tour-confirm {
+            position: sticky;
+            top: 0;
+            height: fit-content;
+        }
+
+        /* 		.popup-booktour::-webkit-scrollbar{
 			z-index: 35;
 		}
 		.popup-booktour::-webkit-scrollbar {
@@ -918,11 +802,8 @@
 		.popup-booktour::-webkit-scrollbar-thumb {
 		  background: #888; 
 		} */
-	</style>
-<!--     <link rel="stylesheet" id="hello-elementor-css" href="https://motorbiketourexpert.com/demo/wp-content/themes/hello-elementor/style.min.css?ver=2.9.0" media="all"> -->
-<!--     <link rel="stylesheet" id="hello-elementor-theme-style-css" href="https://motorbiketourexpert.com/demo/wp-content/themes/hello-elementor/theme.min.css?ver=2.9.0" media="all">
-    <link rel="stylesheet" id="hello-elementor-child-style-css" href="https://motorbiketourexpert.com/demo/wp-content/themes/hello-theme-child-master/style.css?ver=2.0.0" media="all"> -->
-    <link rel="https://api.w.org/" href="https://motorbiketourexpert.com/demo/wp-json/">
+    </style>
+    <!--     <link rel="https://api.w.org/" href="https://motorbiketourexpert.com/demo/wp-json/">
     <link rel="alternate" type="application/json" href="https://motorbiketourexpert.com/demo/wp-json/wp/v2/pages/62">
     <link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://motorbiketourexpert.com/demo/xmlrpc.php?rsd">
     <meta name="generator" content="WordPress 6.4.2">
@@ -932,7 +813,7 @@
     <link rel="icon" href="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Frame-1000005227.svg" sizes="32x32">
     <link rel="icon" href="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Frame-1000005227.svg" sizes="192x192">
     <link rel="apple-touch-icon" href="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Frame-1000005227.svg">
-    <meta name="msapplication-TileImage" content="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Frame-1000005227.svg">
+    <meta name="msapplication-TileImage" content="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Frame-1000005227.svg"> -->
     <style id="wpforms-css-vars-root">
         :root {
             --wpforms-field-border-radius: 3px;
@@ -1366,16 +1247,16 @@
                         </ul>
                     </div>
                 </li>
-<!--                 <li>
+                <!--                 <li>
                     <a href="/callendar" class='tab-navbar-header'>
                         Tour Calendar
                     </a>
                 </li> -->
-				<li>
-                   <a class='tab-navbar-header' href="/tours-prices">
-						Tour Price
-					</a>
-				</li>
+                <li>
+                    <a class='tab-navbar-header' href="/tours-prices">
+                        Tour Price
+                    </a>
+                </li>
                 <li class="about-us-tab-navbar">
                     <div class="tab-about-us-navbar">
                         <a class="tab-navbar-header" href="/about-us">
@@ -1398,7 +1279,7 @@
                                         Our tour Guide
                                     </a>
                                 </li>
-<!--                                 <li>
+                                <!--                                 <li>
                                     <a href="https://motorbike.okhub-tech.com/vietnam-motorbike-tours-prices/">
                                         Tour Price
                                     </a>
@@ -1590,7 +1471,7 @@
                                     Our tour Guide
                                 </a>
                             </li>
-<!--                             <li>
+                            <!--                             <li>
                                 <a href="/tour-prices/">
                                     Tour Cost
                                 </a>
@@ -1733,149 +1614,192 @@
     </div>
     <div class="popup-booktour-with-tour">
         <div>
-<!--             <?php echo do_shortcode('[contact-form-7 id="34e4276" title="Book Form"]'); ?> -->
-			<div class="book-tour-infomation-tab">
-				<div class="my-info-book">
-					<div class="book-tour-infomation-tab-icon">
-						<p><svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none">
-			  <path d="M1.5 6.00048L6.00044 10.5009L15.0004 1.5" stroke="white" stroke-width="2.12153" stroke-linecap="round" stroke-linejoin="round"></path>
-			</svg><br>
-		<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
-		  <g clip-path="url(#clip0_3222_39343)">
-			<rect width="30" height="30" rx="15" fill="white"></rect>
-			<circle cx="15" cy="15" r="13.75" stroke="white" stroke-width="2.5"></circle>
-			<circle cx="15" cy="15" r="10" fill="#D5D5D5"></circle>
-		  </g>
-		  <defs>
-			<clipPath id="clip0_3222_39343">
-			  <rect width="30" height="30" rx="15" fill="white"></rect>
-			</clipPath>
-		  </defs>
-		</svg>
-						</p>
-					</div>
-					<p><span class="myInfoBookTour">I'm ready to book</span>
-					</p>
-				</div>
-				<div class="detail-my-info-book active">
-					<div class="book-tour-infomation-tab-icon">
-						<p><svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none">
-			  <path d="M1.5 6.00048L6.00044 10.5009L15.0004 1.5" stroke="white" stroke-width="2.12153" stroke-linecap="round" stroke-linejoin="round"></path>
-			</svg><br>
-		<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
-		  <g clip-path="url(#clip0_3222_39343)">
-			<rect width="30" height="30" rx="15" fill="white"></rect>
-			<circle cx="15" cy="15" r="13.75" stroke="white" stroke-width="2.5"></circle>
-			<circle cx="15" cy="15" r="10" fill="#D5D5D5"></circle>
-		  </g>
-		  <defs>
-			<clipPath id="clip0_3222_39343">
-			  <rect width="30" height="30" rx="15" fill="white"></rect>
-			</clipPath>
-		  </defs>
-		</svg>
-						</p>
-					</div>
-					<p><span class="detailInfoText">Hmm, I still need more information</span>
-					</p>
-				</div>
-			</div>
-			<div class="book-tour-infomation-check">
-		<div class="my-info-book-tab1 active">
-			<p><svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none">
-      <path d="M1.5 6.00048L6.00044 10.5009L15.0004 1.5" stroke="white" stroke-width="2.12153" stroke-linecap="round" stroke-linejoin="round"></path>
-    </svg><br>
-<span class="myInfoBookTour">My information</span>
-			</p>
-		</div>
-		<div class="detail-my-info-book-tab2">
-			<p><svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none">
-      <path d="M1.5 6.00048L6.00044 10.5009L15.0004 1.5" stroke="white" stroke-width="2.12153" stroke-linecap="round" stroke-linejoin="round"></path>
-    </svg><br>
-<span class="detailInfoText">Detailed information</span>
-			</p>
-		</div>
-	</div>
-			<?php echo do_shortcode('[contact-form-7 id="1cf31be" title="Test"]'); ?>
-			<div class="contact-in-detail">
-				<div class="tour-booking-info-container">
-				<div class="tour-booking-info-overview">
-					<div class="tourList-slide-info">
-						<div class="tourList-slide-info-img">
-							<p>
-								<img src="" alt="">
-							</p>
-						</div>
-						<div class="tourList-slide-info-text">
-							<div class="tour-item-price">
-								<p>From <span>$ / Day</span>
-								</p>
-							</div>
-							<h3 class="tour-item-title"> <a href="/ho-chi-minh-trail-motorcycle-tours-12-days/">Ho Chi Minh Trail Motorcycle Tour – 12 Days</a>
-							</h3>
-							<div class="tour-info-list">
-								<div class="tour-info-detail-item">
-									<p><img src="/wp-content/uploads/2023/12/Group-1.svg"><br>
-<span> Duration:&nbsp; </span><br>
-<span>12 Days/ 11 Nites</span>
-									</p>
-								</div>
-								<div class="tour-info-detail-item">
-									<p><img src="/wp-content/uploads/2023/12/Component-147.svg"><br>
-<span> Destinations:&nbsp; </span><br>
-<span>Hanoi - Nha Trang</span>
-									</p>
-								</div>
-								<div class="tour-info-detail-item">
-									<p><img src="/wp-content/uploads/2023/12/ROAD.svg"><br>
-<span> Tour Level:&nbsp; </span><br>
-<span>More offroad (&gt;40%)</span>
-									</p>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="tour-booking-info-detail">
-					<div class="tour-booking-info-detail-item highlight">
-						<div>
-							<p><img src="/wp-content/uploads/2024/01/bike.svg" alt=""><br>
-<span>Highlight:</span>
-							</p>
-						</div>
-						<ul></ul>
-					</div>
-					<div class="tour-booking-info-detail-item destination">
-						<div>
-							<p><img src="/wp-content/uploads/2024/01/bike.svg" alt=""><br>
-<span>Destination:</span>
-							</p>
-						</div>
-						<ol><li><p>Ha Noi	</p></li><li><p>Mai Chau	</p></li><li><p>Tan Ky	</p></li><li><p>Phong Nha	</p></li><li><p>Ke Bang National park	</p></li><li><p>Khe Sanh	</p></li><li><p>Vinh Moc tunnels	</p></li><li><p>Hue	</p></li><li><p>Da Nang	</p></li><li><p>Hoi An	</p></li><li><p>Kon Tum	</p></li><li><p>Buon Me Thuat	</p></li><li><p>Lak Lake	</p></li><li><p>Nha Trang	</p></li></ol>
-					</div>
-					<div class="tour-booking-info-detail-item pickup">
-						<div>
-							<p><img src="/wp-content/uploads/2024/01/bike.svg" alt=""><br>
-<span>Pickup from:</span>
-							</p>
-						</div>
-						<p><span>Hanoi, Airport or any hotel in Ha Noi city</span>
-						</p>
-					</div>
-					<div class="tour-booking-info-detail-item suitable-bikes">
-						<div>
-							<p><img src="/wp-content/uploads/2024/01/bike.svg" alt=""><br>
-<span>Suitable Bikes:</span>
-							</p>
-						</div>
-						<p><span>Honda XR150L,&nbsp;Honda CRF300L,&nbsp;</span>
-						</p>
-					</div>
-				</div>
-			</div>
-				<?php echo do_shortcode('[contact-form-7 id="79c7e7a" title="Test 2"]'); ?>
-			</div>
-			
+            <!--             <?php echo do_shortcode('[contact-form-7 id="34e4276" title="Book Form"]'); ?> -->
+            <div class="book-tour-infomation-tab">
+                <div class="my-info-book">
+                    <div class="book-tour-infomation-tab-icon">
+                        <p><svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none">
+                                <path d="M1.5 6.00048L6.00044 10.5009L15.0004 1.5" stroke="white" stroke-width="2.12153" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg><br>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
+                                <g clip-path="url(#clip0_3222_39343)">
+                                    <rect width="30" height="30" rx="15" fill="white"></rect>
+                                    <circle cx="15" cy="15" r="13.75" stroke="white" stroke-width="2.5"></circle>
+                                    <circle cx="15" cy="15" r="10" fill="#D5D5D5"></circle>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_3222_39343">
+                                        <rect width="30" height="30" rx="15" fill="white"></rect>
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </p>
+                    </div>
+                    <p><span class="myInfoBookTour">I'm ready to book</span>
+                    </p>
+                </div>
+                <div class="detail-my-info-book active">
+                    <div class="book-tour-infomation-tab-icon">
+                        <p><svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none">
+                                <path d="M1.5 6.00048L6.00044 10.5009L15.0004 1.5" stroke="white" stroke-width="2.12153" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg><br>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30" fill="none">
+                                <g clip-path="url(#clip0_3222_39343)">
+                                    <rect width="30" height="30" rx="15" fill="white"></rect>
+                                    <circle cx="15" cy="15" r="13.75" stroke="white" stroke-width="2.5"></circle>
+                                    <circle cx="15" cy="15" r="10" fill="#D5D5D5"></circle>
+                                </g>
+                                <defs>
+                                    <clipPath id="clip0_3222_39343">
+                                        <rect width="30" height="30" rx="15" fill="white"></rect>
+                                    </clipPath>
+                                </defs>
+                            </svg>
+                        </p>
+                    </div>
+                    <p><span class="detailInfoText">Hmm, I still need more information</span>
+                    </p>
+                </div>
+            </div>
+            <div class="book-tour-infomation-check">
+                <div class="my-info-book-tab1 active">
+                    <p><svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none">
+                            <path d="M1.5 6.00048L6.00044 10.5009L15.0004 1.5" stroke="white" stroke-width="2.12153" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg><br>
+                        <span class="myInfoBookTour">My information</span>
+                    </p>
+                </div>
+                <div class="detail-my-info-book-tab2">
+                    <p><svg xmlns="http://www.w3.org/2000/svg" width="17" height="12" viewBox="0 0 17 12" fill="none">
+                            <path d="M1.5 6.00048L6.00044 10.5009L15.0004 1.5" stroke="white" stroke-width="2.12153" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg><br>
+                        <span class="detailInfoText">Detailed information</span>
+                    </p>
+                </div>
+            </div>
+            <?php echo do_shortcode('[contact-form-7 id="1cf31be" title="Test"]'); ?>
+            <div class="contact-in-detail">
+                <div class="tour-booking-info-container">
+                    <div class="tour-booking-info-overview">
+                        <div class="tourList-slide-info">
+                            <div class="tourList-slide-info-img">
+                                <p>
+                                    <img src="" alt="">
+                                </p>
+                            </div>
+                            <div class="tourList-slide-info-text">
+                                <div class="tour-item-price">
+                                    <p>From <span>$ / Day</span>
+                                    </p>
+                                </div>
+                                <h3 class="tour-item-title"> <a href="/ho-chi-minh-trail-motorcycle-tours-12-days/">Ho Chi Minh Trail Motorcycle Tour – 12 Days</a>
+                                </h3>
+                                <div class="tour-info-list">
+                                    <div class="tour-info-detail-item">
+                                        <p><img src="/wp-content/uploads/2023/12/Group-1.svg"><br>
+                                            <span> Duration:&nbsp; </span><br>
+                                            <span>12 Days/ 11 Nites</span>
+                                        </p>
+                                    </div>
+                                    <div class="tour-info-detail-item">
+                                        <p><img src="/wp-content/uploads/2023/12/Component-147.svg"><br>
+                                            <span> Destinations:&nbsp; </span><br>
+                                            <span>Hanoi - Nha Trang</span>
+                                        </p>
+                                    </div>
+                                    <div class="tour-info-detail-item">
+                                        <p><img src="/wp-content/uploads/2023/12/ROAD.svg"><br>
+                                            <span> Tour Level:&nbsp; </span><br>
+                                            <span>More offroad (&gt;40%)</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tour-booking-info-detail">
+                        <div class="tour-booking-info-detail-item highlight">
+                            <div>
+                                <p><img src="/wp-content/uploads/2024/01/bike.svg" alt=""><br>
+                                    <span>Highlight:</span>
+                                </p>
+                            </div>
+                            <ul></ul>
+                        </div>
+                        <div class="tour-booking-info-detail-item destination">
+                            <div>
+                                <p><img src="/wp-content/uploads/2024/01/bike.svg" alt=""><br>
+                                    <span>Destination:</span>
+                                </p>
+                            </div>
+                            <ol>
+                                <li>
+                                    <p>Ha Noi </p>
+                                </li>
+                                <li>
+                                    <p>Mai Chau </p>
+                                </li>
+                                <li>
+                                    <p>Tan Ky </p>
+                                </li>
+                                <li>
+                                    <p>Phong Nha </p>
+                                </li>
+                                <li>
+                                    <p>Ke Bang National park </p>
+                                </li>
+                                <li>
+                                    <p>Khe Sanh </p>
+                                </li>
+                                <li>
+                                    <p>Vinh Moc tunnels </p>
+                                </li>
+                                <li>
+                                    <p>Hue </p>
+                                </li>
+                                <li>
+                                    <p>Da Nang </p>
+                                </li>
+                                <li>
+                                    <p>Hoi An </p>
+                                </li>
+                                <li>
+                                    <p>Kon Tum </p>
+                                </li>
+                                <li>
+                                    <p>Buon Me Thuat </p>
+                                </li>
+                                <li>
+                                    <p>Lak Lake </p>
+                                </li>
+                                <li>
+                                    <p>Nha Trang </p>
+                                </li>
+                            </ol>
+                        </div>
+                        <div class="tour-booking-info-detail-item pickup">
+                            <div>
+                                <p><img src="/wp-content/uploads/2024/01/bike.svg" alt=""><br>
+                                    <span>Pickup from:</span>
+                                </p>
+                            </div>
+                            <p><span>Hanoi, Airport or any hotel in Ha Noi city</span>
+                            </p>
+                        </div>
+                        <div class="tour-booking-info-detail-item suitable-bikes">
+                            <div>
+                                <p><img src="/wp-content/uploads/2024/01/bike.svg" alt=""><br>
+                                    <span>Suitable Bikes:</span>
+                                </p>
+                            </div>
+                            <p><span>Honda XR150L,&nbsp;Honda CRF300L,&nbsp;</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <?php echo do_shortcode('[contact-form-7 id="79c7e7a" title="Test 2"]'); ?>
+            </div>
+
             <div class="book-tour-form-close">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M21 21L12 12M12 12L3 3M12 12L21.0001 3M12 12L3 21.0001" stroke="#F1F1F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -1905,37 +1829,37 @@
                 <path d="M21 21L12 12M12 12L3 3M12 12L21.0001 3M12 12L3 21.0001" stroke="#F1F1F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
             </svg>
         </div>
-		
+
         <div class="swiper swiperDiscount">
             <div class="swiper-wrapper">
-				<?php 
-			$months = get_terms(array('taxonomy' => 'tour_time', 'hide_empty' => false));
-			// Kiểm tra xem có các tháng hay không
-			if (!empty($months) && !is_wp_error($months)) {
-				// Duyệt qua từng tháng
-				foreach ($months as $month) {
-					// Lấy ID của term
-					$term_id = $month->term_id;
+                <?php
+                $months = get_terms(array('taxonomy' => 'tour_time', 'hide_empty' => false));
+                // Kiểm tra xem có các tháng hay không
+                if (!empty($months) && !is_wp_error($months)) {
+                    // Duyệt qua từng tháng
+                    foreach ($months as $month) {
+                        // Lấy ID của term
+                        $term_id = $month->term_id;
 
-					// Lấy giá trị trường hình ảnh (image) cho term
-					 $term_image = get_field('image_sale', 'tour_time_' . $term_id);
-					 $term_link = get_field('link', 'tour_time_' . $term_id);
-					if (!empty($term_image)) {
-						?>
-							<div class="swiper-slide">
-								<a href="<?php echo esc_url($term_link); ?>">
-									<img src="<?php echo esc_url($term_image); ?>" alt="banner sale">
-								</a>
-							</div>
-						<?php
-					} 
-				}
-			} else {
-				// Nếu không có tháng nào
-				echo 'No months found.';
-			}
-		?>
-                
+                        // Lấy giá trị trường hình ảnh (image) cho term
+                        $term_image = get_field('image_sale', 'tour_time_' . $term_id);
+                        $term_link = get_field('link', 'tour_time_' . $term_id);
+                        if (!empty($term_image)) {
+                ?>
+                            <div class="swiper-slide">
+                                <a href="<?php echo esc_url($term_link); ?>">
+                                    <img src="<?php echo esc_url($term_image); ?>" alt="banner sale">
+                                </a>
+                            </div>
+                <?php
+                        }
+                    }
+                } else {
+                    // Nếu không có tháng nào
+                    echo 'No months found.';
+                }
+                ?>
+
 
             </div>
         </div>

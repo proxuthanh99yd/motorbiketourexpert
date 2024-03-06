@@ -28,8 +28,11 @@
             </div>
             <div class="tour-info-detail-item">
                 <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD.svg">
-                <span> Tour Level: </span>
-                <span><?php echo esc_html(get_field('tour_level')); ?> </span>
+                <span> Tour Level:&nbsp; </span>
+                <?php $level = wp_get_object_terms($post->ID, 'tour_level', array('fields' => 'names')); ?>
+                <span>
+                    <?php echo ($level[0]) ?>
+                </span>
             </div>
         </div>
 

@@ -16,13 +16,16 @@
             <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-12.svg" alt="">
             <span>Duration:</span>
             <span> <?php if (get_field('duration')) {
-                            echo esc_html(get_field('duration'));
-                        } ?> </span>
+                        echo esc_html(get_field('duration'));
+                    } ?> </span>
         </div>
         <div class="info-img-hover-sub-item">
             <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="">
-            <span>Tour level:</span>
-            <span><?php echo esc_html(get_field('tour_level')); ?> </span>
+            <span> Tour Level:&nbsp; </span>
+            <?php $level = wp_get_object_terms($post->ID, 'tour_level', array('fields' => 'names')); ?>
+            <span>
+                <?php echo ($level[0]) ?>
+            </span>
         </div>
     </div>
     <div class="info-img-hover-main">

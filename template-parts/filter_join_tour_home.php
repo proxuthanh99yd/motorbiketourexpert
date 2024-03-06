@@ -1,17 +1,17 @@
 <?php
-    $tours = $args['tours'];
+$tours = $args['tours'];
 ?>
 <div class="swiper tourToJoinSwiper swiper-initialized swiper-horizontal swiper-backface-hidde">
     <div class="swiper-wrapper" aria-live="polite">
-        <?php foreach ($tours as $tour):
+        <?php foreach ($tours as $tour) :
             global $post;
-            $post = $tour;            
+            $post = $tour;
             echo get_template_part('content-tour-guide3');
         endforeach; ?>
         <?php
-            if (!$tours) {
-                echo "No have any tour";
-            }
+        if (!$tours) {
+            echo "No have any tour";
+        }
         ?>
     </div>
     <div class="swiper-button-next" tabindex="0" role="button" aria-label="Next slide" aria-controls="swiper-wrapper-d2ad36fb3c968cbf" aria-disabled="false">
@@ -25,13 +25,13 @@
         </svg>
     </div>
     <div class="loader">
-	</div>
+    </div>
 </div>
 
-  <div class="tourList-swiper-info">
-    <?php foreach ($tours as $tour):
-            global $post;
-            $post = $tour;            
-            echo get_template_part('template-parts/item_hover');
-       endforeach; ?>    
-	</div>
+<div class="tourList-swiper-info">
+    <?php foreach ($tours as $tour) :
+        global $post;
+        $post = $tour;
+        echo get_template_part('template-parts/item_hover');
+    endforeach; ?>
+</div>

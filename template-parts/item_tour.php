@@ -6,15 +6,17 @@
             </a>
         </div>
         <?php
-         $rows = get_field('tour_price');
+        $rows = get_field('tour_price');
         ?>
-        <div class="tour-item-price"> From <span>  USD </span> </div>
+        <div class="tour-item-price"> From <span> USD </span> </div>
         <h3 class="tour-item-title"> <a href="<?php the_permalink() ?>"> <?php the_title() ?></a> </h3>
         <div class="tour-info-list">
             <div class="tour-info-detail-item">
                 <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1.svg">
                 <span> Duration: </span>
-                <span> <?php if(get_field('duration')){echo esc_html(get_field('duration'));} ?></span>
+                <span> <?php if (get_field('duration')) {
+                            echo esc_html(get_field('duration'));
+                        } ?></span>
             </div>
             <div class="tour-info-detail-item">
                 <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Component-147.svg">
@@ -22,13 +24,16 @@
                 <span> Destinations: </span>
                 <span>
 
-                <?php echo esc_html(get_field('short_destination')); ?>
+                    <?php echo esc_html(get_field('short_destination')); ?>
                 </span>
             </div>
             <div class="tour-info-detail-item">
                 <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD.svg">
-                <span> Tour Level: </span>
-                <span> <?php echo esc_html(get_field('tour_level')); ?> </span>
+                <span> Tour Level:&nbsp; </span>
+                <?php $level = wp_get_object_terms($post->ID, 'tour_level', array('fields' => 'names')); ?>
+                <span>
+                    <?php echo ($level[0]) ?>
+                </span>
             </div>
         </div>
 
@@ -77,13 +82,13 @@
         <div class="info-img-hover-main">
             <div class="info-img-hover-main-highlight">
                 <div>HIGHLIGHT</div>
-                
+
 
             </div>
             <div class="info-img-hover-main-destination">
                 <div>DESTINATIONS:</div>
                 <ol>
-                    
+
                 </ol>
             </div>
         </div>
