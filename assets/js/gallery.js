@@ -34,6 +34,10 @@ let galleryDesSwiperPopUp = new Swiper(".galleryDestinationSwiperPopUp", {
       slidesPerView: 1,
     },
   },
+	pagination: {
+		el: ".swiper-pagination",
+		type: "fraction",
+	},
   spaceBetween: 0,
   navigation: {
     nextEl: ".swiper-button-next",
@@ -41,21 +45,44 @@ let galleryDesSwiperPopUp = new Swiper(".galleryDestinationSwiperPopUp", {
   },
 });
 
+
+function changeSlideClick() {
+	const imagePopUpDes = document.querySelector("#popup-image-desItem swiper-slide")
+	const btnNextpop = document.querySelector("#popup-image-desItem .swiper-button-next")
+	const btnPrevpop = document.querySelector("#popup-image-desItem .swiper-button-prev")
+	const listImagePop =  document.querySelectorAll(".galleryDestinationSwiper .swiper-slide")
+	let flagPop = false
+	if (window.innerWidth >= 768) {
+		window.addEventListener("click", (e) => {
+			if (e.target.closest(".galleryDestinationSwiper") || e.target.closest("#popup-image-desItem .swiper-button-next") || 							e.target.closest("#popup-image-desItem .swiper-button-prev")) {
+				const closestDesItemPage = e.target.closest(".swiper-slide")
+				if (closestDesItemPage && !flagPop) {
+					flagPop = true
+					document.querySelector("#popup-image-desItem").classList.add("active")
+				}
+			} else {
+				if (e.target !== imagePopUpDes) {
+					flagPop = false
+					document.querySelector("#popup-image-desItem").classList.remove("active")
+				}
+			}
+		})
+
+		listImagePop.forEach((item,index) => {
+			item.addEventListener('click',() => {
+				galleryDesSwiperPopUp.slideTo(index)
+			})
+		})
+
+	}
+}
+changeSlideClick()
+//  filter
+
 const galleryFilter = document.querySelector(".gallery-filter");
 const galleryFilterTitle = document.querySelector(".gallery-filter-title span");
 const galleryFilterList = document.querySelector(".gallery-filter-list");
 let galleryFilterOpen = false;
-galleryFilter.addEventListener("click", () => {
-  if (!galleryFilterOpen) {
-    //         galleryFilterList.style.visibility = 'visible'
-    //         galleryFilterList.style.opacity = '1'
-    //         galleryFilterOpen = true
-  } else {
-    //         galleryFilterList.style.visibility = 'hidden'
-    //         galleryFilterList.style.opacity = '0'
-    //         galleryFilterOpen = false
-  }
-});
 
 var allTourPopularTourSwiper = new Swiper(".letRideSwiper", {
   navigation: {
@@ -107,12 +134,17 @@ function myViewFunction(x) {
       item.addEventListener("mouseenter", () => {
         tourItemHover[index].style.visibility = "visible";
         tourItemHover[index].style.opacity = "1";
-        popularTourSlide[index].style.zIndex = "2";
+		if(popularTourSlide[index]){
+			popularTourSlide[index].style.zIndex = "2";
+		}
+        
       });
       item.addEventListener("mouseleave", () => {
         tourItemHover[index].style.visibility = "hidden";
         tourItemHover[index].style.opacity = "0";
-        popularTourSlide[index].style.zIndex = "1";
+        if(popularTourSlide[index]){
+			popularTourSlide[index].style.zIndex = "2";
+		}
       });
     });
   }
@@ -129,16 +161,18 @@ x.addEventListener("change", function () {
   myViewFunction(x);
 });
 
-// const galleryFilterListItem = document.querySelectorAll('.gallery-filter-list li')
-const galleryFilterListItem = document.querySelectorAll("#desGallery option");
-const galleryDestinationSwiper = document.querySelectorAll(
-  ".gallery-slide-hidden .swiper-slide"
-);
-galleryFilterListItem.forEach((item, index) => {
-  item.addEventListener("click", () => {
-    document.querySelector(
-      ".galleryDestinationSwiper"
-    ).innerHTML = `<div class='swiper-wrapper'></div>
+const galleryFilterSelect = document.getElementById("desGallery");
+    const galleryDestinationSwiper = document.querySelectorAll(
+      ".gallery-slide-hidden .swiper-slide"
+    );
+
+    galleryFilterSelect.addEventListener("change", (event) => {
+      const selectedOption = event.target.options[event.target.selectedIndex];
+      let selectedText = selectedOption.innerText;
+      // Clear existing content
+      document.querySelector(
+        ".galleryDestinationSwiper"
+      ).innerHTML = `<div class='swiper-wrapper'></div>
 			<div class="swiper-button-next btn-swiper-global">
 				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
 					<path d="M21 12L16 7M21 12L16 17M21 12H3" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -149,10 +183,13 @@ galleryFilterListItem.forEach((item, index) => {
 					<path d="M3 12L8 7M3 12L8 17M3 12H21" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 				</svg>
 			</div>
-			<div class="swiper-pagination"></div>`;
-	document.querySelector(
-      ".galleryDestinationSwiperPopUp"
-    ).innerHTML = `<div class='swiper-wrapper'></div>
+			<div class="swiper-pagination"></div>
+			
+        
+			`;
+      document.querySelector(
+        ".galleryDestinationSwiperPopUp"
+      ).innerHTML = `<div class='swiper-wrapper'></div>
 			<div class="swiper-button-next btn-swiper-global">
 				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
 					<path d="M21 12L16 7M21 12L16 17M21 12H3" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -162,125 +199,111 @@ galleryFilterListItem.forEach((item, index) => {
 				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
 					<path d="M3 12L8 7M3 12L8 17M3 12H21" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 				</svg>
-			</div>`
-//     galleryDestinationSwiper.forEach((itm, indx) => {
-//       if (itm.dataset.destination == item.innerText) {
-//         document.querySelector(".galleryDestinationSwiperPopUp .swiper-wrapper").appendChild(itm);
-//         document.querySelector(".galleryDestinationSwiper .swiper-wrapper").appendChild(itm);
-		  
-//       }
-//     });
-		galleryDestinationSwiper.forEach((itm, indx) => {
-			if (itm.dataset.destination == item.innerText) {
-				// Clone the element before appending it to the second parent
+			</div>
+			<div class="swiper-pagination"></div>
+		<div class='closePopup'>
+				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"> <path d="M21 21L12 12M12 12L3 3M12 12L21.0001 3M12 12L3 21.0001" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </svg>
+			</div>`;
+		
+		if(selectedText === "Choose an option"){
+			galleryDestinationSwiper.forEach((itm) => {
 				const clonedItem = itm.cloneNode(true);
+				document
+					.querySelector(".galleryDestinationSwiperPopUp .swiper-wrapper")
+					.appendChild(itm);
+				document
+					.querySelector(".galleryDestinationSwiper .swiper-wrapper")
+					.appendChild(clonedItem);
+        	});
+		}else{
+			galleryDestinationSwiper.forEach((itm) => {
+			if (itm.dataset.destination.trim() == selectedOption.innerText.trim()) {
+			  // Clone the element before appending it to the second parent
+			  const clonedItem = itm.cloneNode(true);
 
-				document.querySelector(".galleryDestinationSwiperPopUp .swiper-wrapper").appendChild(itm);
-				document.querySelector(".galleryDestinationSwiper .swiper-wrapper").appendChild(clonedItem);
+			  document
+				.querySelector(".galleryDestinationSwiperPopUp .swiper-wrapper")
+				.appendChild(itm);
+			  document
+				.querySelector(".galleryDestinationSwiper .swiper-wrapper")
+				.appendChild(clonedItem);
 			}
-		});
+		  });
+		}
+		gsap.from(".galleryDestinationSwiper .swiper-slide", { opacity: 0, y: -50, stagger: 0.1, duration: 0.5, ease: "power4.out" });
 
-    var galleryDesSwiperNew = new Swiper(".galleryDestinationSwiper", {
-      breakpoints: {
-        0: {
-          slidesPerView: 1,
-          grid: {
-            rows: 3,
+      var galleryDesSwiperNew = new Swiper(".galleryDestinationSwiper", {
+			  breakpoints: {
+				0: {
+				  slidesPerView: 1,
+				  grid: {
+					rows: 3,
+				  },
+				},
+				767: {
+				  slidesPerView: 3,
+				  grid: {
+					rows: 2,
+				  },
+				  slidesPerGroup: 3,
+				},
+			  },
+			  spaceBetween: 2,
+			  pagination: {
+				el: ".swiper-pagination",
+				type: "fraction",
+			  },
+			  navigation: {
+				nextEl: ".swiper-button-next",
+				prevEl: ".swiper-button-prev",
+			  },
+			});
+      let galleryDesSwiperPopUp = new Swiper(".galleryDestinationSwiperPopUp", {
+        breakpoints: {
+          0: {
+            slidesPerView: 1,
+          },
+          767: {
+            slidesPerView: 1,
           },
         },
-        767: {
-          slidesPerView: 3,
-          grid: {
-            rows: 2,
-          },
-          slidesPerGroup: 3,
+        spaceBetween: 0,
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
         },
-      },
-      spaceBetween: 2,
-      pagination: {
-        el: ".swiper-pagination",
-        type: "fraction",
-      },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
+	    pagination: {
+			el: ".swiper-pagination",
+			type: "fraction",
+		},
+      });
+	const imagePopUpDes = document.querySelector("#popup-image-desItem swiper-slide")
+	const btnNextpop = document.querySelector("#popup-image-desItem .swiper-button-next")
+	const btnPrevpop = document.querySelector("#popup-image-desItem .swiper-button-prev")
+	const listImagePop =  document.querySelectorAll(".galleryDestinationSwiper .swiper-slide")
+	let flagPop = false
+	if (window.innerWidth >= 768) {
+		window.addEventListener("click", (e) => {
+			if (e.target.closest(".galleryDestinationSwiper") || e.target.closest("#popup-image-desItem .swiper-button-next") || 							e.target.closest("#popup-image-desItem .swiper-button-prev")) {
+				const closestDesItemPage = e.target.closest(".swiper-slide")
+				if (closestDesItemPage && !flagPop) {
+					flagPop = true
+					document.querySelector("#popup-image-desItem").classList.add("active")
+				}
+			} else {
+				if (e.target !== imagePopUpDes) {
+					flagPop = false
+					document.querySelector("#popup-image-desItem").classList.remove("active")
+				}
+			}
+		})
+
+		listImagePop.forEach((item,index) => {
+			item.addEventListener('click',() => {
+				galleryDesSwiperPopUp.slideTo(index)
+			})
+		})
+
+	}
     });
-	  
-	  let galleryDesSwiperPopUp = new Swiper(".galleryDestinationSwiperPopUp", {
-		  breakpoints: {
-			0: {
-			  slidesPerView: 1,
-			},
-			767: {
-			  slidesPerView: 1,
-			},
-		  },
-		  spaceBetween: 0,
-		  navigation: {
-			nextEl: ".swiper-button-next",
-			prevEl: ".swiper-button-prev",
-		  },
-		});
-  	});
-});
 
-window.addEventListener("click", function (e) {
-  if (galleryFilter.contains(e.target)) {
-    document.getElementById("input").style.display = "block";
-  } else {
-    document.getElementById("desGallery").style.display = "none";
-  }
-});
-
-const inputDes = document.querySelector(".gallery-filter > input");
-inputDes.onfocus = function () {
-  desGallery.style.display = "block";
-};
-for (let option of desGallery.options) {
-  option.onclick = function () {
-    inputDes.value = option.value;
-    desGallery.style.display = "none";
-  };
-}
-
-inputDes.oninput = function () {
-  currentFocus = -1;
-  var text = inputDes.value.toUpperCase();
-  for (let option of desGallery.options) {
-    if (option.value.toUpperCase().indexOf(text) > -1) {
-      option.style.display = "block";
-    } else {
-      option.style.display = "none";
-    }
-  }
-};
-var currentFocus = -1;
-inputDes.onkeydown = function (e) {
-  if (e.keyCode == 40) {
-    currentFocus++;
-    addActive(desGallery.options);
-  } else if (e.keyCode == 38) {
-    currentFocus--;
-    addActive(desGallery.options);
-  } else if (e.keyCode == 13) {
-    e.preventDefault();
-    if (currentFocus > -1) {
-      /*and simulate a click on the "active" item:*/
-      if (desGallery.options) desGallery.options[currentFocus].click();
-    }
-  }
-};
-
-function addActive(x) {
-  if (!x) return false;
-  removeActive(x);
-  if (currentFocus >= x.length) currentFocus = 0;
-  if (currentFocus < 0) currentFocus = x.length - 1;
-  x[currentFocus].classList.add("active");
-}
-function removeActive(x) {
-  for (var i = 0; i < x.length; i++) {
-    x[i].classList.remove("active");
-  }
-}

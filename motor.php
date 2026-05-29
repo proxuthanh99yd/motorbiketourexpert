@@ -6,8 +6,8 @@
  * 
  * Displays the Home Template of the tourList-category-title section-title.
  */
-wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css');
-wp_enqueue_style('ourBikes', get_theme_file_uri() . '/assets/css/ourBikes.css');
+wp_enqueue_style('global', get_stylesheet_directory_uri() . '/assets/css/global.css', array(), '1.0.16', 'all');
+// wp_enqueue_style('ourBikes', get_theme_file_uri() . '/assets/css/ourBikes.css');
 get_header();
 $bikes = get_all_motor_array();
 ?>
@@ -20,6 +20,16 @@ $bikes = get_all_motor_array();
 $bikes = array_values($bikes);
 ?>
 <style>
+	.letRideSwiper .swiper-slide{
+		border: 1px solid transparent;
+		transition: border 0.4s;
+	}
+	.letRideSwiper .swiper-slide:hover{
+		border: 1px solid #000;
+	}
+/* 	.ourMotobikeSwiper .swiper-slide{
+			width: 50%;
+	} */
 	@media screen and (min-width: 768px) and (max-width: 1023px){
 		#ourbike .banner-content>.description,
 		#slide-bikes .title>span,
@@ -32,6 +42,9 @@ $bikes = array_values($bikes);
 		}
 	}
 	@media screen and (min-width: 768px) {
+		.ourMotobikeSwiper .swiper-slide{
+			width: 49.3% !important;
+		}
 		#compare-bike .list-bike>.bike-item:last-child {
 			margin-left: 0.25rem;
 		}
@@ -42,6 +55,19 @@ $bikes = array_values($bikes);
 			width: 1rem;
 			height: 1rem;
 		}
+		.tour-item-price{
+			padding-left: 1rem;
+			margin: unset;
+			margin-top: 1rem;
+		}
+		.tour-info-list{
+			padding-left: 1rem;
+			padding-top: 0.75rem;
+			padding-bottom: 1.12rem;
+		}
+	}
+	.tour-item-btn > .book-tour-btn-g span {
+		color: #fff;
 	}
 	.tourList-slide-info .tour-info-detail-item > span:nth-child(3), .tourList-slide-info .tour-info-detail-item span{
 		white-space: nowrap;
@@ -107,6 +133,8 @@ $bikes = array_values($bikes);
 		text-transform: uppercase;
 		position: relative;
 		z-index: 3;
+		background-image: url(/wp-content/uploads/2024/01/bg_title_heading.png);
+    	-webkit-text-fill-color: transparent;
 	}
 
 	#ourbike .banner-content>.description {
@@ -489,9 +517,22 @@ $bikes = array_values($bikes);
 		line-height: 120%;
 		letter-spacing: 0.0125rem;
 	}
-
+	.tour-item-btn > .book-tour-btn-g{
+		color: #fff;
+	}
+	
+	
 	@media screen and (max-width : 767px) {
-		.tour-item-btn > button > a > svg {
+		.tourList-slide-info .tour-item-title,
+		.tour-item-price{
+			width: 74.1333rem !important;
+		}
+		.info-img-hover-main{
+			backdrop-filter: unset !important
+		}
+		
+		.tour-item-btn > button > a > svg,
+		.tour-item-btn > .book-tour-btn-g span{
 			display: none;
 		}
 		#compare-bike .popup-bike>div {
@@ -700,7 +741,7 @@ $bikes = array_values($bikes);
 		margin: 0 auto;
 		margin-top: 1.87rem;
 		padding: 0 1.5rem;
-		padding-right: 0.2rem !important;
+/* 		padding-right: 0.2rem !important; */
 		padding-bottom: 4.5rem !important;
 		z-index: 2;
 		position: relative;
@@ -796,7 +837,7 @@ $bikes = array_values($bikes);
 		display: inline-block;
 		width: 1.25rem;
 		height: 1.25rem;
-		background: url('https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/Circle_Check.svg');
+		background: url('/wp-content/uploads/2024/05/Circle_Check-1.svg');
 		background-repeat: no-repeat;
 		background-position: center center;
 		background-size: contain;
@@ -1156,14 +1197,14 @@ $bikes = array_values($bikes);
 		margin-top: 1.5rem;
 	}
 
-	.tourList-slide-info .tour-info-detail-item span:nth-child(2) {
+	.tourList-slide-info .tour-info-detail-item span {
 		color: #454545;
 		font-weight: 400;
 	}
 
-	.tourList-slide-info .tour-info-detail-item span:nth-child(3) {
+	.tourList-slide-info .tour-info-detail-item span.title-item-list {
 		color: #1D1D1D;
-/* 		font-weight: 700; */
+		font-weight: 700;
 	}
 
 	.letRideSwiper::after,
@@ -1186,6 +1227,9 @@ $bikes = array_values($bikes);
 	}
 
 	@media only screen and (max-width: 767px) {
+		.ourMotobikeSwiper{
+			padding-right: 0;
+		}
 		.let-ride-with-us {
 			margin-top: 16rem;
 			margin-bottom: 16rem;
@@ -1226,15 +1270,22 @@ $bikes = array_values($bikes);
 		}
 
 		.ourMotobikeSwiper .swiper-slide:last-child {
-			width: 82.4rem !important;
+/* 			width: 82.4rem !important; */
+/* 			width: unset !important; */
 			border: 1px solid #262626 !important;
 		}
-
+		.ourMotobikeSwiper .swiper-slide{
+/* 			width: unset !important; */
+		}
 		.let-ride-with-us-slide {
 			margin-top: 5.33rem;
 		}
 	}
-
+	#ourbike{
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-position: center center;
+	}
 	@media only screen and (max-width: 767px) {
 		#compare-bike .popup-bike>div {
 			width: 90rem;
@@ -1269,31 +1320,37 @@ $bikes = array_values($bikes);
 		}
 	}
 </style>
-
-<div id="ourbike" class="banner-trigger">
+<?php
+	$banner = get_field('banner',226);
+?>
+	
+<div id="ourbike" class="banner-trigger" style="background-image: url(<?php echo ($banner['bg_img']); ?>)">
 	<!-- banner -->
 	<div class="banner-content">
-		<h1>OUR BIKES</h1>
+		<h1>
+			<?php echo ($banner['title_heading']); ?>
+		</h1>
 		<p class="description">
-			Honda's motorcycle lineup encompasses a wide range of options, from sleek and nimble scooters to powerful
-			and stylish sport bikes. Explore the open road with confidence on a Honda motorcycle.
+			<?php echo ($banner['sub_heading']); ?>
 		</p>
 	</div>
 	<div class="overlay-banner"></div>
-	<img loading="lazy" src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Banner.png" alt="banner" class="banner">
+<!-- 	<img loading="lazy" src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Banner.png" alt="banner" class="banner"> -->
 
 	<!-- slide bike -->
 
 </div>
 <section id="slide-bikes">
 	<div class="title">
-		<span><a href="/">Vietnam Motorbike Tour Expert&nbsp;</a></span>
-		<span>/ Our bikes</span>
+		<span><a href="/"><?php echo ($banner['breadcrumb_page']); ?></a></span>
+		<span><?php echo ($banner['breadcrumb_current_page']); ?></span>
 	</div>
 	<div class="our-other-models">
 		<div class="swiper ourMotobikeSwiper">
 			<div class="swiper-wrapper">
-
+<?php
+		
+	?>
 				<?php echo do_shortcode("[bike]"); ?>
 
 			</div>
@@ -1370,7 +1427,7 @@ $bikes = array_values($bikes);
 	<div class="let-ride-with-us-slide">
 		<div class="swiper letRideSwiper swiper-initialized swiper-horizontal swiper-backface-hidden">
 			<div class="swiper-wrapper" id="swiper-wrapper-14bc9acf53d4a9110" aria-live="polite">
-				<?php echo do_shortcode("[all_tour]"); ?>
+				<?php echo do_shortcode("[let_ride_with_us_tour]"); ?>
 			</div>
 			<div class="swiper-button-next btn-swiper-global" tabindex="0" role="button" aria-label="Next slide" aria-controls="swiper-wrapper-14bc9acf53d4a9110" aria-disabled="false">
 				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -1386,71 +1443,10 @@ $bikes = array_values($bikes);
 			<span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
 		</div>
 		<div class="slide-item-hover">
-			<?php foreach (get_list_popular_tour() as $tour) : ?>
-				<div class="tourList-slide-info-img-hover">
-					<img loading="lazy" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg"><noscript><img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg" /></noscript>
-					<div class="info-img-hover-header">
-						<p class="info-img-hover-header-title">
-							<?= $tour->post_title  ?> </p>
-						<div class="info-img-hover-header-price">
-							<span>From</span>
-							<span><?= min_price_tour($tour) ? min_price_tour($tour) : '1000' ?> USD</span>
-						</div>
-					</div>
-					<div class="info-img-hover-sub">
-						<div class="info-img-hover-sub-item">
-							<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-12.svg" alt="">
-							<span>Duration:</span>
-							<span> <?= $tour->number_day ?> Days / <?= $tour->number_day - 1 ?> Nights </span>
-						</div>
-						<div class="info-img-hover-sub-item">
-							<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="">
-							<span>Tour level:</span>
-							<span><?= get_tour_level($tour) ?></span>
-						</div>
-					</div>
-					<div class="info-img-hover-main">
-						<div class="info-img-hover-main-highlight">
-							<div>HIGHLIGHT</div>
-							<?php
-							$highlights = get_field('highlight');
-							if ($highlights) {
-								foreach ($highlights as $tour) {
-							?>
-									<p>
-										<?php echo ($tour['content']); ?>
-									</p>
-								<?php }
-							} else {
-								?>
-								<p>- Off the beaten track</p>
-								<p>- Motobike tour with local driver</p>
-								<p>- Meeting more friend long life</p>
-								<p>- Try Vietnam cuisine</p>
-								<p>- Meditation/ swimming on waterfall</p>
-								<p>- Family Dinner and more</p>
-							<?php
-							} ?>
-						</div>
-						<div class="info-img-hover-main-destination">
-							<div>DESTINATIONS:</div>
-							<ol>
-								<?php foreach ($tour->tour_details as $dt) : ?>
-									<li> <?= $dt['end_location'] ?? '' ?> </li>
-								<?php endforeach; ?>
-							</ol>
-						</div>
-					</div>
-				</div>
-			<?php endforeach; ?>
+			<?php echo do_shortcode("[let_ride_with_us_tour_hover]"); ?>
 		</div>
 	</div>
 </div>
-
-
-
-
-
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
@@ -1479,7 +1475,7 @@ $bikes = array_values($bikes);
 				slidesPerView: 1.15,
 			},
 			768: {
-				spaceBetween: 24,
+				spaceBetween: 28,
 				slidesPerView: 2,
 			},
 		}
@@ -1532,12 +1528,16 @@ $bikes = array_values($bikes);
 				item.addEventListener('mouseenter', () => {
 					tourItemHover[index].style.visibility = 'visible'
 					tourItemHover[index].style.opacity = '1'
-					popularTourSlide[index].style.zIndex = '2'
+					if(popularTourSlide[index]){
+						popularTourSlide[index].style.zIndex = '2'
+					}
 				})
 				item.addEventListener('mouseleave', () => {
 					tourItemHover[index].style.visibility = 'hidden'
 					tourItemHover[index].style.opacity = '0'
-					popularTourSlide[index].style.zIndex = '1'
+					if(popularTourSlide[index]){
+						popularTourSlide[index].style.zIndex = '1'
+					}
 				})
 			})
 		}
@@ -1625,6 +1625,46 @@ $bikes = array_values($bikes);
 			closePopUpBike()
 		}
 	})
+	
+	
+	function compareOurBikePage() {
+  let fillupData = function (pos, newID) {
+    let selectedMoto = allMotor[newID];
+    let bikeItem = document.querySelector(`.bike-item[pos="${pos}"]`);
+    bikeItem.querySelector("img.thumbnail").src = selectedMoto.thumbnail;
+    bikeItem.querySelector(".name").innerHTML = selectedMoto.name;
+
+    document.querySelectorAll(".infomation-compare-bottom .compare-index").forEach((item, index) => {
+      let att = item.getAttribute("attribute");
+      if (
+        selectedMoto["attribute"][att] !== undefined &&
+        selectedMoto["attribute"][att]["value"] !== undefined
+      ) {
+        item.querySelector(`[pos="${pos}"]`).innerHTML = selectedMoto["attribute"][att]["value"];
+      }
+    });
+  };
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest(".bike-item .add_icon")) {
+      window.currentPos = e.target.closest(".bike-item").getAttribute("pos");
+    }
+
+    if (e.target.closest(".bike-item .edit-btn")) {
+      window.currentPos = e.target.closest(".bike-item").getAttribute("pos");
+    }
+
+    if (e.target.closest(".switch_item_box")) {
+      let motoId = e.target.closest(".switch_item_box").getAttribute("moto_id");
+      fillupData(window.currentPos, motoId);
+    }
+  });
+}
+
+compareOurBikePage();
+
+	
+	
 </script>
 
 <?php

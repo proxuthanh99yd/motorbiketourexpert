@@ -1,5 +1,14 @@
 (function ($) {
   $doc = $(document);
+
+  // Function to get URL parameter by name
+  function getUrlParameter(name) {
+    name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+    var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+    var results = regex.exec(location.search);
+    return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+  }
+
   $doc.ready(function () {
     /**
      * Retrieve posts
@@ -18,8 +27,17 @@
         },
         type: "POST",
         dataType: "json",
+        beforeSend: function () {
+          const loadingBlog = document.querySelector("#blog-post .loader");
+          if (loadingBlog) {
+            loadingBlog.classList.add("active");
+          }
+        },
         success: function (data, textStatus, XMLHttpRequest) {
           if (data.status === 200) {
+            document
+              .querySelector("#blog-post .loader")
+              .classList.remove("active");
             $content.html(data.content);
           } else if (data.status === 201) {
             $content.html(data.message);
@@ -30,7 +48,6 @@
         error: function (MLHttpRequest, textStatus, errorThrown) {
           $status.html(textStatus);
         },
-
         complete: function (data, textStatus) {
           msg = textStatus;
 
@@ -48,7 +65,7 @@
      */
     $("#container-async").on(
       "click",
-      "a[data-filter], .pagination a",
+      "a[data-filter], .pagination span",
       function (event) {
         if (event.preventDefault) {
           event.preventDefault();
@@ -76,7 +93,8 @@
           /**
            * Pagination
            */
-          $page = parseInt($this.attr("href").replace(/\D/g, ""));
+//           $page = parseInt($this.attr("href").replace(/\D/g, ""));
+	      $page = parseInt($(this).data('page'));
           $current = $("#container-async .maybe-ydk-category-list .active a");
           var tax_pani = $current.attr("data-filter");
           var term_pani = $current.attr("data-term");
@@ -94,6 +112,18 @@
       }
     );
 
-    $('a[data-term="all-terms"]').trigger("click");
+    // Get the 'term' parameter from the URL and trigger the get_posts function if it exists
+    var term = getUrlParameter('term');
+    if (term) {
+      var $params = {
+        page: 1, // Default to the first page
+        tax: 'post-category', // Replace with your actual taxonomy name
+        term: term,
+        qty: $("#container-async").data("paged"),
+      };
+      get_posts($params);
+    }
+
+    // $('a[data-term="all-terms"]').trigger("click");
   });
 })(jQuery);

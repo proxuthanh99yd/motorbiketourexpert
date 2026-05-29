@@ -1,4 +1,16 @@
 <?php
+/**
+ * Template Name: booktour 
+ * Template Post Type: page
+ * 
+ * Displays the Home Template of the tourList-category-title section-title.
+ */
+
+if ($_POST['payment-option'] === "Pay deposit") {
+    $vpc_Amount = $_POST['vnd-deposit-hidden'] * 100;
+} else {
+    $vpc_Amount = $_POST['vnd-hidden'] * 100;
+}
 /* -----------------------------------------------------------------------------
 
  Version 2.0
@@ -19,11 +31,11 @@
 // $SECURE_SECRET = "secure-hash-secret";
 // Khóa bí mật - được cấp bởi OnePAY
 
-$SECURE_SECRET = "6D0870CDE5F24F34F3915FB0045120D6";
+$SECURE_SECRET = "E3E55835B92F99A6759702F589D15030";
 
 // add the start of the vpcURL querystring parameters
 // *****************************Lấy giá trị url cổng thanh toán*****************************
-$vpcURL = 'https://mtf.onepay.vn/paygate/vpcpay.op' . "?";
+$vpcURL = 'https://onepay.vn/paygate/vpcpay.op' . "?";
 
 // Remove the Virtual Payment Client URL from the parameter hash as we 
 // do not want to send these fields to the Virtual Payment Client.
@@ -32,24 +44,53 @@ $vpcURL = 'https://mtf.onepay.vn/paygate/vpcpay.op' . "?";
 // unset($_POST["SubButL"]);
 
 //$stringHashData = $SECURE_SECRET; *****************************Khởi tạo chuỗi dữ liệu mã hóa trống*****************************
+
+
 $stringHashData = "";
-$vpc_Merchant = "TESTONEPAY32";
-$vpc_AccessCode = "6BEB2566";
-$vpc_MerchTxnRef = time();
+$vpc_Merchant = "OP_MOTOREP";
+$vpc_AccessCode = "A1403B02";
+$vpc_MerchTxnRef = mt_rand(1, 10000);
 $vpc_OrderInfo = time();
-$vpc_Amount = $_POST['vnd-hidden'] * 100;
-$vpc_ReturnURL = "https://motorbike.okhub-tech.com?email=".$_POST['book-email']."&name=".$_POST['fullname'];
+$vpc_ReturnURL = "https://motorbiketourexpert.com/thankyou";
 $vpc_Version = 2;
-$vpc_Command = "pay";
-$vpc_Locale = "vn";
-$vpc_CurrencyCode = "VND";
-$vpc_DRExists = "Y";
+$vpc_Command = 'pay';
+$vpc_Locale = 'vn';
+$vpc_CurrencyCode = 'VND';
+$vpc_DRExists = 'Y';
 $vpc_AdditionData = 999999;
 $vpc_TransactionNo = 0;
-$vpc_TicketNo = $_SERVER['REMOTE_ADDR'];
-$Title = "PAY TOUR";
-$AgainLink = "onepay.vn";
-$vpc_Customer_Email = $_POST['book-email'];
+if(isset($_SERVER['REMOTE_ADDR'])) {
+    $vpc_TicketNo = $_SERVER['REMOTE_ADDR'];
+}
+$Title = 'PAY TOUR';
+$AgainLink = 'onepay.vn';
+if(isset($_POST['book-email'])) {
+    $vpc_Customer_Email = $_POST['book-email'];
+}
+$name = $_POST['fullname'];
+$phone = $_POST['book-tel'];
+$nameTour = $_POST['nameTour'];
+$fullNameHidden = $_POST['fullNameHidden'];
+$duration = $_POST['duration'];
+$startDate = $_POST['departure-date'];
+$endDate = $_POST['end-date'];
+
+$idTour = $_POST['idTour'];
+$quantity = $_POST['quantity'] ?? 1;
+
+$rider = $_POST['rider'];
+$pilion = $_POST['pilion'];
+$CRF300L = $_POST['CRF300L'];
+$CRF250L = $_POST['CRF250L'];
+$XR150L = $_POST['XR150L'];
+$start = $_POST['startCity'];
+$finish = $_POST['finishCity'];
+$tourLevel = $_POST['tourLevel'];
+$bookMessage = $_POST['book-message'];
+$supportVehicle = $_POST['supportVehicle'];
+$paymentOption = $_POST['payment-option'];
+$usdAll = $_POST['usd-hidden'];
+$usdDeposit = $_POST['usd-deposit-hidden'];
 $data = [
     'vpc_Merchant'      => $vpc_Merchant,
     'vpc_AccessCode'    => $vpc_AccessCode,
@@ -58,13 +99,35 @@ $data = [
     'vpc_Amount'        => $vpc_Amount,
     'vpc_ReturnURL'     => $vpc_ReturnURL,
     'vpc_Locale'        => $vpc_Locale,
-    'vpc_TicketNo'      => $vpc_TicketNo,
+    'vpc_TicketNo'      => $vpc_TicketNo ?? '',
     'vpc_Currency'      => $vpc_CurrencyCode,
     'vpc_Version'       => $vpc_Version,
     'vpc_Command'       => $vpc_Command,
-	'vpc_Customer_Email'=> $vpc_Customer_Email,
     'Title'             => $Title,
     'AgainLink'         => $AgainLink,
+    'user_email'        => $vpc_Customer_Email,
+    'user_name'         => $name,
+	'user_full_name'    => $fullNameHidden,
+    'user_phone'        => $phone,
+    'user_nameTour'     => $nameTour,
+    'user_duration'     => $duration,
+    'user_startDate'    => $startDate,
+    'user_endDate'      => $endDate,
+    'user_idTour'       => $idTour,
+    'user_quantity'     => $quantity,
+    'user_rider'        => $rider,
+    'user_pilion'       => $pilion,
+    'user_CRF300L'      => $CRF300L,
+    'user_CRF250L'      => $CRF250L,
+    'user_XR150L'       => $XR150L,
+    'user_start'       => $start,
+    'user_finish'       => $finish,
+	'user_tourLevel'    => $tourLevel,
+	'user_book_message'    => $bookMessage,
+	'user_support_vehicle'    => $supportVehicle,
+	'user_payOption'    => $paymentOption,
+	'user_usd_all'      => $usdAll,
+	'user_usd_deposit'  => $usdDeposit
 ];
 
 // sắp xếp dữ liệu theo thứ tự a-z trước khi nối lại
@@ -107,6 +170,10 @@ if (strlen($SECURE_SECRET) > 0) {
 // FINISH TRANSACTION - Redirect the customers using the Digital Order
 // ===================================================================
 // chuyển trình duyệt sang cổng thanh toán theo URL được tạo ra
+// 
+// var_dump($vpcURL);
+// die();
+
 header("Location: " . $vpcURL);
 
 // *******************

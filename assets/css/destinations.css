@@ -603,7 +603,7 @@
     display: flex;
   }
   .topDestinationSwiper {
-    height: 107.73333rem;
+    height: 107.73333rem !important;
     /* padding-left: 4.27rem !important; */
   }
   .topDestinationSwiper .swiper-slide {

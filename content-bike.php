@@ -1,18 +1,18 @@
  <div class="swiper-slide swiper-slide-active" style="width: 501px; margin-right: 24px;" role="group" aria-label="1 / 3">
      <div class="our-motobike-slide-left">
          <div class="our-motobike-slide-title">
-             <img data-lazyloaded="1" alt="logo" src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=" data-src="/wp-content/uploads/2023/11/ourmtblogo.svg"><noscript><img alt="logo" src="/wp-content/uploads/2023/11/ourmtblogo.svg"></noscript>
-             <h3><a href="<?php the_permalink() ?>"> <?php the_title() ?> </a></h3>
+             <img alt="logo" src="/wp-content/uploads/2023/11/ourmtblogo.svg">
+             <span><a href="<?php the_permalink() ?>"> <?php the_title() ?> </a></span>
          </div>
          <div class="our-motobike-slide-picture">
-				 <?php
-					$image = get_field('image');
-					$image2 = get_field('image_hover');
-					?>
-             <a href="<?php the_permalink() ?>"> 
-				 <img data-lazyloaded="1" src="<?php echo esc_url($image); ?>" alt=""> 
-             	<img data-lazyloaded="1" src="<?php echo esc_url($image2); ?>" class="our-motobike-slide-picture-hover" alt="">
-			</a>
+             <?php
+                $image = get_field('image');
+                $image2 = get_field('image_hover');
+                ?>
+             <a href="<?php the_permalink() ?>">
+                 <img data-lazyloaded="1" src="<?php echo esc_url($image); ?>" alt="">
+                 <img data-lazyloaded="1" src="<?php echo esc_url($image2); ?>" class="our-motobike-slide-picture-hover" alt="">
+             </a>
          </div>
      </div>
      <div class="our-motobike-slide-right">
@@ -23,7 +23,7 @@
                  <font><?php echo ($row["engine_type"]); ?></font>
              </li>
              <li>
-                 <font>Capicity: </font>
+                 <font>Capacity: </font>
                  <font><?php echo ($row["capicity"]); ?></font>
              </li>
              <li>
@@ -55,7 +55,7 @@
                  </svg>
              </a>
              <button class="detail-btn btn-global">
-                 <a href="<?php the_permalink() ?>">
+                 <a rel="nofollow" href="<?php the_permalink() ?>">
                      Details
                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                          <path d="M3.33331 8H12.6666M12.6666 8L8.66665 4M12.6666 8L8.66665 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>

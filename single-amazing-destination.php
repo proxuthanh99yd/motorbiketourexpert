@@ -1,11 +1,10 @@
 <?php
 
 global $post;
-
-wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css');
-wp_enqueue_style('destinationsDetails', get_theme_file_uri() . '/assets/css/destinationsDetails.css');
-
-
+$post_id = get_the_ID();
+$permalink = get_permalink( $post_id );
+wp_enqueue_style('global', get_stylesheet_directory_uri() . '/assets/css/global.css', array(), '1.0.13', 'all');
+wp_enqueue_style('destinationsDetails', get_theme_file_uri() . '/assets/css/destinationsDetails.css', array(), '1.0.19', 'all');
 get_header();
 ?>
 <style>
@@ -16,7 +15,9 @@ get_header();
     letter-spacing: 0.00219rem;
     margin-bottom: 0.25rem;
 }
-
+	.book-tour-by-item > span {
+		color: #fff;
+	}
 .tour-item-btn>button a>span {
     color: #fff;
 }
@@ -64,15 +65,15 @@ img.half-width:not(:last-child) {
     margin-top: 1.5rem;
 }
 
-.tourList-slide-info .tour-info-detail-item span:nth-child(2) {
+.tourList-slide-info .tour-info-detail-item span:nth-last-child(2) {
     color: #454545;
     font-weight: 400;
 }
 
-.tourList-slide-info .tour-info-detail-item span:nth-child(3) {
+/* .tourList-slide-info .tour-info-detail-item span:nth-child(3) {
     color: #1D1D1D;
     font-weight: 700;
-}
+} */
 
 .tour-with-this-destination-slide {
     position: relative;
@@ -104,9 +105,49 @@ img.half-width:not(:last-child) {
     .destinations-detail-content-right-detail ul {
         padding-left: 1rem;
     }
+	.social-icon-item.share{
+			display: none;
+	}
+	.social-icon-item.insta,
+	.social-icon-item.youtube{
+		display: none;
+	}
+	.social-icon-item.copy-link >img {
+		width: 100%;
+		height: 2rem;
+		object-fit: contain;
+		margin-top: 0.5rem;
+	}
 }
 
 @media only screen and (max-width: 767px) {
+	.book-tour-by-item > span{
+		display: none;
+	}
+	.social-icon-list > a {
+		display: none;
+	}
+	.share-social{
+		display: flex;
+		align-items: end;
+	}
+	.social-icon-list{
+		margin-top: 0;
+		margin-left: 1.5rem;
+	}
+	.social-icon-item.share{
+		width: 6.7rem;
+		height: 6.7rem;
+	}
+	.social-icon-item.share > img{
+		margin: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+	.social-icon-item.copy-link{
+		display: none;
+	}
 	.tour-item-btn > .book-tour-btn-g{
 		color: #fff;
 	}
@@ -219,7 +260,7 @@ img.half-width:not(:last-child) {
 </div>
 <div class="breadcrumb">
     <div class="box-container">
-        <span class="bread-crumb-text"><a href="/">Vietnam Motorbike Tour Expert</a></span>
+        <span class="bread-crumb-text"><a href="/">Vietnam Motorbike Tours</a></span>
         <span class="bread-crumb-link">/ <?php the_title(); ?></span>
     </div>
 </div>
@@ -227,21 +268,20 @@ img.half-width:not(:last-child) {
 $lng = get_field('lng');
 $lat = get_field('lat');
 $weater = get_weather_data($lat, $lng);
-$max_temp = $weater['temp_max'];
-$min_temp = $weater['temp_min'];
+$max_temp = $weater['temp_max']?? "0";
+$min_temp = $weater['temp_min']?? "0";
 
-$rain_max = $weater['rain'] ?? "";
-// 
+$rain_max = $weater['rain'] ?? "0";
 ?>
 <div class="destinations-detail-container box-container">
     <h1 class="destinations-detail-title"><?php the_title(); ?></h1>
     <div class="destinations-detail-content-weather-container mobile">
         <span class="destinations-detail-content-weather degree">
-            <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/degree.svg" alt="">
-            <?php echo $max_temp ?> - <?php echo $min_temp ?> degree 
+            <img src="/wp-content/uploads/2024/05/degree.svg" alt="">
+            <?php echo $min_temp  ?> - <?php echo $max_temp ?> degree 
         </span>
         <span class="destinations-detail-content-weather cloud">
-            <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/cloud-2.svg" alt="">
+            <img src="/wp-content/uploads/2024/05/cloud-2.svg" alt="">
             <?php echo $rain_max ?> mm
         </span>
         <div class="accu-weather"><img
@@ -253,7 +293,7 @@ $rain_max = $weater['rain'] ?? "";
                 <div class="destination-map">
                     <iframe src="<?php echo esc_html(get_field('map')); ?>" width="600" height="450" style="border:0;"
                         allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    <!-- 				<?php echo esc_html(get_field('map')); ?> -->
+                    
                 </div>
                 <div class="table-content desktop">
                     <div class="table-content-title">Content</div>
@@ -270,20 +310,18 @@ $rain_max = $weater['rain'] ?? "";
         <div class="destinations-detail-content-right">
             <div class="destinations-detail-content-weather-container desktop">
                 <span class="destinations-detail-content-weather degree">
-                    <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/degree.svg" alt="">
-                    <?php echo $max_temp ?> - <?php echo $min_temp ?> degree
+                    <img src="/wp-content/uploads/2024/05/degree.svg" alt="">
+                     <?php echo $min_temp  ?> - <?php echo $max_temp ?> degree 
                 </span>
                 <span class="destinations-detail-content-weather cloud">
-                    <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/cloud-2.svg" alt="">
-                    <?php echo $rain_max ?> mm
+                    <img src="/wp-content/uploads/2024/05/cloud-2.svg" alt="">
+                     <?php echo $rain_max ?> mm 
                 </span>
                 <div class="accu-weather"><img
                         src="/wp-content/uploads/2024/03/image-1834.svg"></div>
             </div>
             <div class="destinations-detail-content-right-detail">
-                <?php the_field('content'); ?>
-                <!-- 				<img style="width: 48%;" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2024/01/Frame-1000005434.png" alt="">
-				<img style="width: 48%;" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2024/01/Frame-1000005434.png" alt=""> -->
+                <?php the_content(); ?>
             </div>
             <div class="share-social">
                 <span class="share-social-title">Share on:</span>
@@ -326,8 +364,8 @@ $rain_max = $weater['rain'] ?? "";
                                 fill="#454545" />
                         </svg>
                     </a>
-                    <a href="https://twitter.com/VietnamBikers" target="_blank" rel="nofollow"
-                        class="social-icon-item twitter">
+                    <a class="social-icon-item twitter" target="_blank" rel="nofollow"
+                        href="https://twitter.com/VietnamBikers">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none">
                             <g clip-path="url(#clip0_1667_15417)">
                                 <path
@@ -341,6 +379,13 @@ $rain_max = $weater['rain'] ?? "";
                             </defs>
                         </svg>
                     </a>
+					<div class="social-icon-item copy-link">
+						<img src="/wp-content/uploads/2024/05/copy.svg" alt='copy link' />
+					</div>
+					<div id="share" class="social-icon-item share">
+						<img src="/wp-content/uploads/2024/05/share.svg" alt="share" />
+					</div>
+					<input id="copy" type="hidden" name="slug" value="<?php echo esc_attr( $permalink ); ?>" />
                 </div>
             </div>
         </div>
@@ -351,7 +396,7 @@ $rain_max = $weater['rain'] ?? "";
     <div class="tour-with-this-destination-slide">
         <div class="swiper tourWithDestinationSwiper">
             <div class="swiper-wrapper">
-                <?php echo do_shortcode("[all_tour]"); ?>
+                <?php echo do_shortcode("[let_ride_with_us_tour]"); ?>
             </div>
             <div class="swiper-button-next btn-swiper-global">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -368,77 +413,278 @@ $rain_max = $weater['rain'] ?? "";
             <div class="swiper-pagination"></div>
         </div>
         <div class="slide-item-hover">
-            <?php foreach (get_list_popular_tour() as $tour) : ?>
-            <div class="tourList-slide-info-img-hover">
-                <img data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt=""
-                    class="info-img-hover-bg"><noscript><img
-                        src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt=""
-                        class="info-img-hover-bg" /></noscript>
-                <div class="info-img-hover-header">
-                    <p class="info-img-hover-header-title">
-                        <?= $tour->post_title  ?> </p>
-                    <div class="info-img-hover-header-price">
-                        <span>From</span>
-                        <span><?= min_price_tour($tour) ?> USD/Day</span>
-                    </div>
-                </div>
-                <div class="info-img-hover-sub">
-                    <div class="info-img-hover-sub-item">
-                        <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-12.svg" alt="">
-                        <span>Duration:</span>
-                        <span> <?= $tour->number_day ?> Days / <?= $tour->number_day - 1 ?> Nights </span>
-                    </div>
-                    <div class="info-img-hover-sub-item">
-                        <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="">
-                        <span>Tour level:</span>
-                        <span>&gt; <?= get_tour_level($tour) ?></span>
-                    </div>
-                </div>
-                <div class="info-img-hover-main">
-                    <!-- 					<div class="info-img-hover-main-highlight">
-						<div>HIGHLIGHT</div>
-						<?= get_tour_highlight($tour) ?>
-					</div> -->
-                    <div class="info-img-hover-main-highlight">
-                        <div>HIGHLIGHT</div>
-                        <?php
-							$highlights = get_field('highlight');
-							if ($highlights) {
-								foreach ($highlights as $tour) {
-							?>
-                        <p>
-                            <?php echo ($tour['content']); ?>
-                        </p>
-                        <?php }
-							} else {
-								?>
-                        <p>- Off the beaten track</p>
-                        <p>- Motobike tour with local driver</p>
-                        <p>- Meeting more friend long life</p>
-                        <p>- Try Vietnam cuisine</p>
-                        <p>- Meditation/ swimming on waterfall</p>
-                        <p>- Family Dinner and more</p>
-                        <?php
-							} ?>
-                    </div>
-                    <div class="info-img-hover-main-destination">
-                        <div>DESTINATIONS:</div>
-                        <ol>
-                            <?php foreach ($tour->tour_details as $dt) : ?>
-                            <li> <?= $dt['end_location'] ?? '' ?> </li>
-                            <?php endforeach; ?>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-            <?php endforeach; ?>
+            <?php echo do_shortcode("[let_ride_with_us_tour_hover]"); ?>
         </div>
     </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+    function loadScript(url, callback) {
+      var script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = url;
+      script.onload = callback;
+      document.head.appendChild(script);
+    }
 
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
-<script src="<?php echo get_theme_file_uri() . '/assets/js/destinationsDetails.js'; ?>"> </script>
+    function initializeSwiper() {
+      var tourWithDes = new Swiper('.tourWithDestinationSwiper', {
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        breakpoints: {
+          240: {
+            slidesPerView: 1.2,
+            spaceBetween: 16,
+            pagination: {
+              el: ".swiper-pagination",
+              type: "progressbar",
+            },
+          },
+          768: {
+            slidesPerView: 4,
+            spaceBetween: 24,
+          }
+        }
+      });
+
+      const tourItemBtn = document.querySelectorAll('.tour-item-btn>div');
+      const tourItemHover = document.querySelectorAll('.tourList-slide-info-img-hover');
+      const popularTourSlide = document.querySelectorAll('.tourWithDestinationSwiper .swiper-slide');
+
+      function myViewFunction(x) {
+        if (x.matches) { // If media query matches
+          let viewed = [];
+          tourItemBtn.forEach((item, index) => {
+            viewed[index] = false;
+            item.addEventListener('click', () => {
+              if (!viewed[index]) {
+                tourItemHover[index].style.visibility = 'visible';
+                tourItemHover[index].style.opacity = '1';
+                viewed[index] = true;
+              } else {
+                tourItemHover[index].style.visibility = 'hidden';
+                tourItemHover[index].style.opacity = '0';
+                viewed[index] = false;
+              }
+            });
+          });
+        } else {
+          tourItemBtn.forEach((item, index) => {
+            item.addEventListener('mouseenter', () => {
+              tourItemHover[index].style.visibility = 'visible';
+              tourItemHover[index].style.opacity = '1';
+              if (popularTourSlide[index]) {
+                popularTourSlide[index].style.zIndex = '2';
+              }
+            });
+            item.addEventListener('mouseleave', () => {
+              tourItemHover[index].style.visibility = 'hidden';
+              tourItemHover[index].style.opacity = '0';
+              if (popularTourSlide[index]) {
+                popularTourSlide[index].style.zIndex = '1';
+              }
+            });
+          });
+        }
+      }
+
+      var x = window.matchMedia("(max-width: 767px)");
+      myViewFunction(x);
+      x.addEventListener("change", function () {
+        myViewFunction(x);
+      });
+
+      var allTourPopularTourSwiper = new Swiper('.letRideSwiper', {
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        breakpoints: {
+          240: {
+            slidesPerView: 1.2,
+            spaceBetween: 16,
+            pagination: {
+              el: ".swiper-pagination",
+              type: "progressbar",
+            },
+          },
+          768: {
+            slidesPerView: 4,
+            spaceBetween: 24,
+          }
+        }
+      });
+    }
+
+    function initializeEventListeners() {
+      function copyLink() {
+        var copyText = document.getElementById("copy");
+        copyText.select();
+        navigator.clipboard.writeText(copyText.value);
+        alert("Copied the url: " + copyText.value);
+      }
+
+      const copyLinkIcon = document.querySelector(".social-icon-item.copy-link");
+      if (copyLinkIcon) {
+        copyLinkIcon.addEventListener('click', () => {
+          copyLink();
+        });
+      }
+
+      if (window.innerWidth < 767) {
+        function sleep(delay) {
+          return new Promise((resolve) => {
+            setTimeout(resolve, delay);
+          });
+        }
+
+        function setShareButtonsEnabled(enabled) {
+          document.querySelector("#share").disabled = !enabled;
+        }
+
+        async function testWebShare() {
+          const url_input = document.querySelector("#copy");
+          const url = url_input.disabled ? undefined : url_input.value;
+
+          setShareButtonsEnabled(false);
+          try {
+            await navigator.share({ url });
+          } catch (error) {
+            alert("Error sharing: " + error);
+          }
+          setShareButtonsEnabled(true);
+        }
+
+        async function testWebShareDelay() {
+          setShareButtonsEnabled(false);
+          await sleep(6000);
+          testWebShare();
+        }
+
+        document
+          .querySelector("#share")
+          .addEventListener("click", testWebShare);
+
+        if (navigator.share === undefined) {
+          setShareButtonsEnabled(false);
+          if (window.location.protocol === "http:") {
+            window.location.replace(
+              window.location.href.replace(/^http:/, "https:")
+            );
+          } else {
+            alert(
+              "Error: You need to use a browser that supports this draft " +
+              "proposal."
+            );
+          }
+        }
+      }
+
+//       loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js', () => {
+//         loadScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js', () => {
+          gsap.registerPlugin(ScrollTrigger);
+          const contentHeading = document.querySelectorAll('.destinations-detail-content-right-detail h3');
+          const tableContentPc = document.querySelector('.table-content.desktop .table-content-list');
+          const tableContentMb = document.querySelector('.table-content.mobile .table-content-list');
+
+          // Check if table-content-item already exists before appending
+          if (tableContentPc.innerHTML.trim() === "" && tableContentMb.innerHTML.trim() === "") {
+            contentHeading.forEach((item, index) => {
+              tableContentPc.innerHTML += `<span class='table-content-item'>${item.innerText}</span>`;
+              tableContentMb.innerHTML += `<span class='table-content-item'>${item.innerText}</span>`;
+            });
+          }
+
+          const tableContentItem = document.querySelectorAll('.table-content.desktop .table-content-item');
+          const tableContentItemMb = document.querySelectorAll('.table-content.mobile .table-content-item');
+
+          contentHeading.forEach((item, index) => {
+            ScrollTrigger.create({
+              trigger: item,
+              start: "top top+=150",
+              onEnter: (self) => {
+                if (tableContentItem[index] && tableContentItemMb[index]) {
+                  tableContentItem[index].classList.add("active");
+                  tableContentItemMb[index].classList.add("active");
+                  for (let i = 0; i < contentHeading.length; i++) {
+                    if (i != index) {
+                      tableContentItem[i].classList.remove("active");
+                      tableContentItemMb[i].classList.remove("active");
+                    }
+                  }
+                }
+              },
+              onLeaveBack: (self) => {
+                for (let i = 0; i < contentHeading.length; i++) {
+                  if (tableContentItem[index] && tableContentItemMb[index]) {
+                    if (i != index - 1) {
+                      tableContentItem[i].classList.remove("active");
+                      tableContentItemMb[i].classList.remove("active");
+                    }
+                    if (i == index - 1 && index >= 1) {
+                      tableContentItem[i].classList.add("active");
+                      tableContentItemMb[i].classList.add("active");
+                    }
+                  }
+                }
+              }
+            });
+          });
+
+          tableContentItem.forEach((item, index) => {
+            item.addEventListener('click', () => {
+              const targetElement = contentHeading[index];
+              const offset = 100;
+              const targetTop = targetElement.getBoundingClientRect().top + window.scrollY + offset;
+              window.scrollTo({
+                top: targetTop,
+                behavior: "smooth"
+              });
+            });
+          });
+
+          tableContentItemMb.forEach((item, index) => {
+            item.addEventListener('click', () => {
+              if (contentHeading[index]) {
+                contentHeading[index].scrollIntoView({ behavior: "smooth" });
+              }
+            });
+          });
+
+          const socialFacebook = document.querySelector('.social-icon-item.facebook');
+          const socialInsta = document.querySelector('.social-icon-item.insta');
+          const socialYoutube = document.querySelector('.social-icon-item.youtube');
+          const socialTwitter = document.querySelector('.social-icon-item.twitter');
+          const currentUrl = window.location.href;
+
+          socialTwitter.addEventListener('click', () => {
+            window.open(`https://twitter.com/intent/tweet?url=${currentUrl}`, "_blank");
+          });
+          socialFacebook.addEventListener('click', () => {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${currentUrl}`, "_blank");
+          });
+//         });
+//       });
+    }
+
+    if (window.innerWidth > 767) {
+      loadScript('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js', () => {
+        initializeSwiper();
+        initializeEventListeners();
+      });
+    } else {
+      const mobileRunScript = () => {
+        loadScript('https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js', () => {
+          initializeSwiper();
+          initializeEventListeners();
+        });
+        window.removeEventListener('scroll', mobileRunScript);
+      };
+      window.addEventListener('scroll', mobileRunScript);
+    }
+  </script>
 
 <?php get_footer() ?>

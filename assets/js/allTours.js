@@ -48,6 +48,9 @@ setTimeout(() => {
   const allTourFilterInput = document.querySelectorAll(
     ".all-tours .banner-search-tour-input"
   );
+  const searchTourUl2 = document.querySelectorAll(
+    ".banner-search-tour-input-choose"
+  );
   let allTourFilterInputOpen = [];
   allTourFilterInput.forEach((item, index) => {
     allTourFilterInputOpen[index] = false;
@@ -64,70 +67,97 @@ setTimeout(() => {
         document.querySelectorAll(".alltour-filter-selected .filter-item")[
           index
         ].style.display = "block";
+        if (item.querySelector(".banner-search-tour-input-label input")) {
+          item.querySelector(".banner-search-tour-input-label input").setAttribute("data-value", itm.getAttribute("value-data"));
+        }
       });
     });
     item.addEventListener("click", () => {
       if (!allTourFilterInputOpen[index]) {
-        item.querySelector(
-          ".banner-search-tour-input-choose"
-        ).style.visibility = "visible";
-        item.querySelector(".banner-search-tour-input-choose").style.opacity =
-          "1";
+        searchTourUl2[index].style.visibility = "visible";
+        searchTourUl2[index].style.opacity = "1";
         allTourFilterInputOpen[index] = true;
       } else {
-        item.querySelector(
-          ".banner-search-tour-input-choose"
-        ).style.visibility = "hidden";
-        item.querySelector(".banner-search-tour-input-choose").style.opacity =
-          "0";
+        searchTourUl2[index].style.visibility = "hidden";
+        searchTourUl2[index].style.opacity = "0";
+        allTourFilterInputOpen[index] = false;
+      }
+    });
+    window.addEventListener("click", function (e) {
+      if (item.contains(e.target)) {
+        return;
+        // Clicked in box
+        //     console.log(true)
+      } else {
+        searchTourUl2[index].style.visibility = "hidden";
+        searchTourUl2[index].style.opacity = "0";
         allTourFilterInputOpen[index] = false;
       }
     });
   });
 
   const allTourFilterRight = document.querySelector(
-    ".alltour-filter-selected .filter-right .filter-right-wrapper"
-  );
-  let allTourFilterRightOpen = false;
-  if (allTourFilterRight) {
-    allTourFilterRight.addEventListener("click", () => {
-      if (!allTourFilterRightOpen) {
-        document.querySelector(
-          ".alltour-filter-selected .filter-right ul"
-        ).style.visibility = "visible";
-        document.querySelector(
-          ".alltour-filter-selected .filter-right ul"
-        ).style.opacity = "1";
-        allTourFilterRightOpen = true;
-      } else {
-        document.querySelector(
-          ".alltour-filter-selected .filter-right ul"
-        ).style.visibility = "hidden";
-        document.querySelector(
-          ".alltour-filter-selected .filter-right ul"
-        ).style.opacity = "0";
-        allTourFilterRightOpen = false;
-      }
-    });
-  }
+  ".alltour-filter-selected .filter-right .filter-right-wrapper"
+);
+let allTourFilterRightOpen = false;
+const dropdown = document.querySelector(".alltour-filter-selected .filter-right ul");
+
+if (allTourFilterRight) {
+  allTourFilterRight.addEventListener("click", (event) => {
+    event.stopPropagation(); // Prevent this click from closing the dropdown
+    if (!allTourFilterRightOpen) {
+      dropdown.style.visibility = "visible";
+      dropdown.style.opacity = "1";
+      allTourFilterRightOpen = true;
+    } else {
+      dropdown.style.visibility = "hidden";
+      dropdown.style.opacity = "0";
+      allTourFilterRightOpen = false;
+    }
+  });
 
   document
     .querySelectorAll(".alltour-filter-selected .filter-right ul li")
-    .forEach((item, index) => {
+    .forEach((item) => {
       item.addEventListener("click", () => {
         document.querySelector(
           ".alltour-filter-selected .filter-right .filter-right-wrapper span"
         ).innerText = item.innerText;
+        dropdown.style.visibility = "hidden";
+        dropdown.style.opacity = "0";
+        allTourFilterRightOpen = false;
       });
     });
+
+  // Add a click listener to the document to close the dropdown when clicking outside
+  document.addEventListener("click", (event) => {
+    if (allTourFilterRightOpen && !allTourFilterRight.contains(event.target)) {
+      dropdown.style.visibility = "hidden";
+      dropdown.style.opacity = "0";
+      allTourFilterRightOpen = false;
+    }
+  });
+}
+
 
   document
     .querySelectorAll(".alltour-filter-selected .filter-item svg")
     .forEach((item, index) => {
-      item.addEventListener("click", () => {
+      item.addEventListener("click", (e) => {
         document.querySelectorAll(".alltour-filter-selected .filter-item")[
           index
         ].style.display = "none";
+        document.querySelectorAll(".alltour-filter-selected .filter-item span")[
+          index
+        ].innerText = "";
+        const parentDiv = e.target.closest(".filter-item[type='our_tour']");
+        if(parentDiv){
+          document.querySelector(".all-tours input[name='our_tour']").setAttribute("data-value",'')
+        }
+        let sortByPc = document.querySelector(".alltour-filter-selected .filter-right .filter-right-wrapper span")
+        if(sortByPc){
+          sortByPc.innerText = ""
+        }
       });
     });
 
@@ -152,7 +182,7 @@ setTimeout(() => {
     item.querySelectorAll(".tour-info-thumbs>div").forEach((itm, indx) => {
       itm.addEventListener("click", () => {
         itm.classList.add("active");
-        item.querySelector(".top-destinations-item-picture img").src =
+        item.querySelector(".amazing-destination-item-picture img").src =
           itm.querySelector("img").src;
         for (
           let i = 0;
@@ -162,7 +192,7 @@ setTimeout(() => {
           if (i != indx) {
             item
               .querySelectorAll(".tour-info-thumbs>div")
-              [i].classList.remove("active");
+            [i].classList.remove("active");
           }
         }
       });
@@ -170,25 +200,36 @@ setTimeout(() => {
   });
 
   const seeMoreNorthOverview = document.querySelector(
-    ".northern-vietnam-overview button:nth-child(3)"
+    ".overview-btn button:first-child"
   );
   const seeLessNorthOverview = document.querySelector(
-    ".northern-vietnam-overview button:nth-child(4)"
+    ".overview-btn button:last-child"
   );
-  seeMoreNorthOverview.addEventListener("click", () => {
-    document
-      .querySelector(".northern-vietnam-overview>.northern-vietnam-content")
-      .classList.add("active");
-    seeMoreNorthOverview.style.display = "none";
-    seeLessNorthOverview.style.display = "flex";
-  });
-  seeLessNorthOverview.addEventListener("click", () => {
-    document
-      .querySelector(".northern-vietnam-overview>.northern-vietnam-content")
-      .classList.remove("active");
-    seeMoreNorthOverview.style.display = "flex";
-    seeLessNorthOverview.style.display = "none";
-  });
+  if (seeMoreNorthOverview && seeLessNorthOverview) {
+    seeMoreNorthOverview.addEventListener("click", () => {
+      document
+        .querySelector(".northern-vietnam-overview>.northern-vietnam-content")
+        .classList.add("active");
+      seeMoreNorthOverview.style.display = "none";
+      seeLessNorthOverview.style.display = "flex";
+		const contentViewShow = document.querySelector(".northern-vietnam-overview")
+		if(contentViewShow){
+			contentViewShow.style.boxShadow = '0px 4px 30px rgba(17, 34, 57, .1)'
+		}
+    });
+    seeLessNorthOverview.addEventListener("click", () => {
+      document
+        .querySelector(".northern-vietnam-overview>.northern-vietnam-content")
+        .classList.remove("active");
+      seeMoreNorthOverview.style.display = "flex";
+      seeLessNorthOverview.style.display = "none";
+		const contentViewShow = document.querySelector(".northern-vietnam-overview")
+		if(contentViewShow){
+			contentViewShow.style.boxShadow = '0 -50px 30px rgba(17, 34, 57, .1)'
+		}
+    });
+  }
+
 
   var aboutTextInfinite = new Swiper(".aboutTextInfinite", {
     loop: true,
@@ -288,3 +329,32 @@ setTimeout(() => {
     });
   });
 }, 1000);
+
+
+window.addEventListener("scroll", () => {
+  if (window.innerWidth < 768) {
+    const sortMb = document.querySelector(".all-tours-list-container .sort-mb")
+    const tourBoxContainer = document.querySelector(".all-tours-list-container.box-container")
+    // Kiểm tra xem có phần tử ".all-tours .child-page-banner" hay không
+    var bannerElement = document.querySelector(".all-tours .child-page-banner");
+
+    if (bannerElement && sortMb) {
+      // Kiểm tra nếu window.scrollY lớn hơn chiều cao của phần tử
+      if (window.scrollY >= bannerElement.scrollHeight) {
+        sortMb.style.position = "fixed";
+        sortMb.style.zIndex = "3";
+      } else {
+        sortMb.style.zIndex = "2";
+        sortMb.style.position = "relative";
+      }
+
+      if (window.scrollY >= tourBoxContainer.scrollHeight) {
+        sortMb.style.position = "relative";
+        sortMb.style.zIndex = "2";
+      } else if (window.scrollY < tourBoxContainer.scrollHeight && window.scrollY >= bannerElement.scrollHeight) {
+        sortMb.style.position = "fixed";
+		sortMb.style.zIndex = "3";
+      }
+    }
+  }
+})

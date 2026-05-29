@@ -111,7 +111,7 @@ var tourExpertTourGuide = new Swiper('.tourExpertTourGuide', {
 
         const tourItemBtn = document.querySelectorAll('.tour-item-btn>div')
         const tourItemHover = document.querySelectorAll('.tourList-slide-info-img-hover')
-        const popularTourSlide = document.querySelectorAll('.all-tours-item')
+        const popularTourSlide = document.querySelectorAll('.allToursPopularTOurSwiper .swiper-slide')
     
     
         function myViewFunction(x) {
@@ -179,3 +179,28 @@ var tourExpertTourGuide = new Swiper('.tourExpertTourGuide', {
                 }
             }
           });
+
+window.addEventListener("scroll",()=>{
+	if(window.innerWidth < 768){
+		const sortMbTourGuide = document.querySelector(".tour-guide-container .tour-guide-left")
+	const tourGuideContainer = document.querySelector(".tour-guide-container")
+	// Kiểm tra xem có phần tử ".all-tours .child-page-banner" hay không
+	var bannerElementTguide = document.querySelector(".child-page-banner");
+
+	if (bannerElementTguide) {
+		// Kiểm tra nếu window.scrollY lớn hơn chiều cao của phần tử
+		if (window.scrollY >= bannerElementTguide.scrollHeight) {
+			sortMbTourGuide.style.position = "fixed";
+		}else {
+			 sortMbTourGuide.style.position = "relative";
+		}
+		
+		if(window.scrollY >= tourGuideContainer.scrollHeight){
+			 sortMbTourGuide.style.position = "relative";
+		}else if(window.scrollY < tourGuideContainer.scrollHeight && window.scrollY >= bannerElementTguide.scrollHeight){
+			sortMbTourGuide.style.position = "fixed";
+		}
+	}
+	}
+	
+})

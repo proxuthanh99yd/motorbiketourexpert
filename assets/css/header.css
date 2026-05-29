@@ -1,0 +1,449 @@
+@keyframes animate {
+    0% {
+        transform: rotate(0deg);
+        width: 3.375rem;
+        height: 3.375rem
+    }
+
+    50% {
+        transform: rotate(180deg);
+        width: 2.77575rem;
+        height: 2.77581rem
+    }
+
+    to {
+        transform: rotate(360deg);
+        width: 3.375rem;
+        height: 3.375rem
+    }
+}
+
+@keyframes changePath {
+    0% {
+        fill: #e35c13
+    }
+
+    50% {
+        fill: #89380c
+    }
+
+    to {
+        fill: #262626
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0)
+    }
+
+    to {
+        transform: rotate(359deg)
+    }
+}
+
+html {
+    background-color: #fff !important
+}
+
+img.emoji,
+img.wp-smiley {
+    display: inline !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    height: 1em !important;
+    width: 1em !important;
+    margin: 0 .07em !important;
+    vertical-align: -.1em !important;
+    background: 0 0 !important;
+    padding: 0 !important
+}
+
+.wp-block-file__button {
+    background: #32373c;
+    color: #fff;
+    text-decoration: none
+}
+
+.discount-animate {
+    position: relative;
+    width: 3.375rem;
+    height: 3.375rem;
+    display: flex;
+    cursor: pointer
+}
+
+.swiperDiscount .swiper-slide a {
+    display: block;
+    width: 100%;
+    height: 100%
+}
+
+#popUp-discount .swiper-slide>img,
+.swiperDiscount .swiper-slide a img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.discount-animate>img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 1.5rem !important;
+    height: 1.5rem !important;
+    margin-top: 0 !important
+}
+
+#animation {
+    animation: animate 3s linear .3s infinite
+}
+
+#animation path {
+    animation: changePath 2s linear 0s infinite
+}
+
+.close-discount,
+.discount-animate,
+.list-contact-banner {
+    justify-content: center;
+    align-items: center
+}
+
+@media screen and (max-width:767px) {
+
+    #list-about-us-tab-menu,
+    #list-tour-tab-menu,
+    #list-join-a-group-tab-menu {
+        position: relative;
+        overflow: hidden;
+        padding-bottom: 0;
+        transition: all 300ms
+    }
+
+    #list-about-us-tab-menu #about-us-tab-menu-ul,
+    #list-tour-tab-menu #tour-tab-menu-ul,
+    #list-join-a-group-tab-menu #join-a-group-tab-menu-ul {
+        position: absolute;
+        top: 0;
+        left: 4.27rem !important;
+        width: calc(100% - 4.27rem);
+        margin: 0;
+        padding: 3.2rem 0 0;
+        list-style: none
+    }
+
+
+    .tab-navbar-header svg {
+        width: 3rem !important;
+        height: 3rem !important
+    }
+
+    .icon-arrow-tab-menu svg {
+        transition: all 300ms
+    }
+
+    .list-tour-menu-tab li a {
+        font-size: 3.73333rem;
+        font-weight: 800;
+        line-height: 120%;
+        letter-spacing: .03733rem;
+        text-transform: uppercase
+    }
+
+    #popUp-discount {
+        display: none
+    }
+}
+
+#popUp-discount {
+    background: #fff;
+    padding: 2rem 6.25rem;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    transition: all .5s;
+    transform: translatey(100%);
+    z-index: 99
+}
+
+#popUp-discount .swiper-slide {
+    height: 21rem
+}
+
+.close-discount {
+    position: absolute;
+    right: 0;
+    top: 0;
+    background: #000;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    cursor: pointer
+}
+
+.close-discount>svg,
+.hostel__noti img {
+    width: 1.5rem;
+    height: 1.5rem
+}
+
+.swiper-pagination-dis {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem
+}
+
+.swiper-pagination-dis .swiper-pagination-bullet {
+    width: 4.90278rem;
+    height: .25rem;
+    background: #cbcbcb;
+    border-radius: 0;
+    opacity: 1
+}
+
+.swiper-pagination-dis .swiper-pagination-bullet-active {
+    background: #f96515
+}
+
+#popUp-discount .swiper-button-next-dis svg,
+#popUp-discount .swiper-button-prev-dis svg {
+    width: 1.5rem
+}
+
+#popUp-discount .swiper-button-next-dis,
+#popUp-discount .swiper-button-prev-dis {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 1px solid #262626;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 300ms;
+    position: absolute;
+    top: 40%;
+    z-index: 1
+}
+
+#popUp-discount .swiper-button-next-dis {
+    right: 2rem
+}
+
+#popUp-discount .swiper-button-prev-dis {
+    left: 2rem
+}
+
+#popUp-discount .swiper-button-next-dis:hover,
+#popUp-discount .swiper-button-prev-dis:hover {
+    background: #f96515 !important
+}
+
+#popUp-discount .swiper-button-next-dis:hover>svg path,
+#popUp-discount .swiper-button-prev-dis:hover>svg path {
+    stroke: #fff
+}
+
+.swiper-button-next-dis.swiper-button-disabled,
+.swiper-button-prev-dis.swiper-button-disabled {
+    opacity: .35;
+    cursor: auto;
+    pointer-events: none
+}
+
+.tab-navbar-header svg {
+    width: 1rem;
+    height: 1rem
+}
+
+@font-face {
+    font-family: "Trip Sans";
+    font-weight: 300;
+    font-style: normal;
+    src: url(/wp-content/themes/flatsome-child/assets/font/TripSansMono-Regular.ttf)
+}
+
+@font-face {
+    font-family: "Trip Sans";
+    font-weight: 400;
+    font-style: normal;
+    src: url(/wp-content/themes/flatsome-child/assets/font/TripSans-Regular.ttf)
+}
+
+@font-face {
+    font-family: "Trip Sans";
+    font-weight: 500;
+    font-style: normal;
+    src: url(/wp-content/themes/flatsome-child/assets/font/TripSans-Medium.ttf)
+}
+
+@font-face {
+    font-family: "Trip Sans";
+    font-weight: 700;
+    font-style: normal;
+    src: url(/wp-content/themes/flatsome-child/assets/font/TripSans-Bold.ttf)
+}
+
+@font-face {
+    font-family: "Trip Sans";
+    font-weight: 900;
+    font-style: normal;
+    src: url(/wp-content/themes/flatsome-child/assets/font/TripSans-Ultra.ttf)
+}
+
+.all-tours-item .tourList-slide-info-img img,
+.letRideSwiper .swiper-slide .tourList-slide-info-img img,
+.tourList .swiper-slide .tourList-slide-info-img img,
+.tourToJoinSwiper .swiper-slide .tourList-slide-info-img img {
+    transition: all 400ms
+}
+
+.all-tours-item:hover .tourList-slide-info-img img,
+.letRideSwiper .swiper-slide:hover .tourList-slide-info-img img,
+.tourList .swiper-slide:hover .tourList-slide-info-img img,
+.tourToJoinSwiper .swiper-slide:hover .tourList-slide-info-img img {
+    transform: scale(1.1)
+}
+
+.popup-booktour {
+    width: 100% !important
+}
+
+.wp-caption .wp-caption-text {
+    background: 0 0 !important
+}
+
+.book-form-tour-confirm {
+    position: sticky;
+    top: 0;
+    height: fit-content
+}
+
+.three-quarter-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid #fb5b53;
+    border-top: 3px solid transparent;
+    border-radius: 50%;
+    animation: spin .5s linear 0s infinite
+}
+
+.hostel__noti,
+.spinner-box {
+    align-items: center;
+    justify-content: center
+}
+
+.spinner-box {
+    width: 100vw;
+    height: 100vh;
+    background-color: transparent;
+    position: fixed !important;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    z-index: -1;
+    display: none
+}
+
+.spinner-box.active {
+    z-index: 99;
+    display: flex
+}
+
+.hostel__noti {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -100vh);
+    width: 21rem;
+    border-radius: 1rem;
+    background: #14bf77;
+    z-index: 9999999999;
+    display: flex;
+    flex-direction: column;
+    transition: all .5s;
+    padding: 2.1875rem
+}
+
+.hostel__noti.active {
+    transform: translate(-50%, -50%)
+}
+
+.hostel__noti img {
+    object-fit: contain;
+    margin-bottom: .75rem
+}
+
+.hostel__noti span {
+    display: block;
+    color: #fff;
+    font-size: .75rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    text-align: center
+}
+
+.hostel__noti .close-btn {
+    width: 1rem;
+    height: 1rem;
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    cursor: pointer
+}
+
+.hostel-form-overlay {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: rgb(0 0 0/40%);
+    z-index: 10000000;
+    opacity: 0;
+    visibility: hidden;
+    transition: 1s ease-in-out
+}
+
+.hostel-form-overlay.active {
+    opacity: 1;
+    visibility: visible
+}
+
+.book-tour-form .payment {
+    position: relative
+}
+
+.book-tour-form .payment .loading {
+    font-size: 5px;
+    width: 1em;
+    height: 1em
+}
+
+@media screen and (max-width:767px) {
+    .hostel__noti {
+        width: 60rem;
+        padding: 4rem
+    }
+
+    .hostel__noti img {
+        width: 4.5rem;
+        height: 4.5rem;
+        margin-bottom: 3rem
+    }
+
+    .hostel__noti .close-btn {
+        width: 3rem;
+        height: 3rem
+    }
+
+    .hostel__noti span {
+        font-size: 3.27rem
+    }
+}

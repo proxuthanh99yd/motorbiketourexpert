@@ -187,13 +187,23 @@ $banner = get_field('banner');
 							</div>
 						</div>
 						<div class="top-destinations-item-info-2">
+						    <?php
+						        $lng = get_field('lng');
+                                $lat = get_field('lat');
+                                $weater = get_weather_data($lat, $lng);
+                                $max_temp = $weater['temp_max'];
+                                $min_temp = $weater['temp_min'];
+                                
+                                $rain_max = $weater['rain'] ?? "0";
+						    ?>
 							<div>
 								<img data-lazyloaded="1" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/degree.svg" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/degree.svg" data-ll-status="loaded" class="entered litespeed-loaded"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/degree.svg"></noscript>
-								<span>27-32 degree</span>
+								<span><?php echo $max_temp ?>-<?php echo $min_temp ?> degree</span>
+
 							</div>
 							<div>
 								<img data-lazyloaded="1" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/cloud-2.svg" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/cloud-2.svg" data-ll-status="loaded" class="entered litespeed-loaded"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/cloud-2.svg"></noscript>
-								<span>65-80 mm mm</span>
+								<span><?php echo $rain_max ?> mm</span>
 							</div>
 							<div class="position-btn-mb">
 								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 16 18" fill="none">

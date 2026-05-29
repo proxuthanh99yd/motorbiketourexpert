@@ -12,14 +12,14 @@
         <h3 class="tour-item-title"> <a href="<?php the_permalink() ?>"> <?php the_title() ?></a> </h3>
         <div class="tour-info-list">
             <div class="tour-info-detail-item">
-                <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1.svg">
+                <img src="/wp-content/uploads/2024/05/Group-1.svg">
                 <span> Duration: </span>
                 <span> <?php if (get_field('duration')) {
                             echo esc_html(get_field('duration'));
                         } ?></span>
             </div>
             <div class="tour-info-detail-item">
-                <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Component-147.svg">
+                <img src="/wp-content/uploads/2024/05/Component-147.svg">
 
                 <span> Destinations: </span>
                 <span>
@@ -28,7 +28,7 @@
                 </span>
             </div>
             <div class="tour-info-detail-item">
-                <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD.svg">
+                <img src="/wp-content/uploads/2024/05/ROAD.svg">
                 <span> Tour Level:&nbsp; </span>
                 <?php $level = wp_get_object_terms($post->ID, 'tour_level', array('fields' => 'names')); ?>
                 <span>
@@ -58,7 +58,7 @@
         </div>
     </div>
     <div class="tourList-slide-info-img-hover">
-        <img data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg" /></noscript>
+        <img data-src="/wp-content/uploads/2024/05/bg.webp" alt="" class="info-img-hover-bg"><noscript><img src="/wp-content/uploads/2024/05/bg.webp" alt="" class="info-img-hover-bg" /></noscript>
         <div class="info-img-hover-header">
             <p class="info-img-hover-header-title">
                 <?= $tour->post_title  ?> </p>
@@ -69,27 +69,50 @@
         </div>
         <div class="info-img-hover-sub">
             <div class="info-img-hover-sub-item">
-                <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-12.svg" alt="">
+                <img src="/wp-content/uploads/2024/05/Group-12.svg" alt="">
                 <span>Duration:</span>
                 <span> Nights </span>
             </div>
             <div class="info-img-hover-sub-item">
-                <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="">
+                <img src="/wp-content/uploads/2024/05/ROAD-1.svg" alt="">
                 <span>Tour level:</span>
-                <span> </span>
+                <span><?php if($level){echo ($level[0]);}else{echo("Chill Level Tours");} ?></span>
             </div>
         </div>
         <div class="info-img-hover-main">
             <div class="info-img-hover-main-highlight">
                 <div>HIGHLIGHT</div>
-
-
-            </div>
+            <?php
+            $highlights = get_field('highlight');
+            if ($highlights) {
+                foreach ($highlights as $tour) {
+            ?>
+                    <p>
+                        <?php echo ($tour['content']); ?>
+                    </p>
+                <?php }
+            } else {
+                ?>
+                <p>- Off the beaten track</p>
+                <p>- Motobike tour with local driver</p>
+                <p>- Meeting more friend long life</p>
+                <p>- Try Vietnam cuisine</p>
+                <p>- Meditation/ swimming on waterfall</p>
+                <p>- Family Dinner and more</p>
+            <?php
+            } ?>
+        </div>
             <div class="info-img-hover-main-destination">
                 <div>DESTINATIONS:</div>
                 <ol>
-
-                </ol>
+                <?php
+                $rows = get_field('destination');
+                if ($rows) {
+                    foreach ($rows as $row) { ?>
+                        <li><?php echo ($row['title']); ?> </li>
+                <?php   }
+                } ?>
+            </ol>
             </div>
         </div>
     </div>

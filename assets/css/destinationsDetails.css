@@ -86,6 +86,7 @@
 .destinations-detail-content-right-detail p{
     margin-bottom: 1rem;
     margin-top: 1rem;
+	text-align: justify;
 }
 .destinations-detail-content-right-detail{
     margin-top: 2.5rem;
@@ -291,8 +292,8 @@
         font-size: 5.33333rem;
     }
     .destinations-detail-content-right-detail p {
-        margin-bottom: 4.27rem;
-        margin-top: 4.27rem;
+/*         margin-bottom: 4.27rem;
+        margin-top: 4.27rem; */
     }
     .destinations-detail-content-right-detail, .destinations-detail-content-right-detail p, .destinations-detail-content-right-detail ul, .destinations-detail-content-right-detail ul span {
         font-size: 3.73333rem;

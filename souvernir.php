@@ -6,7 +6,7 @@
  * 
  * Displays the Home Template of the tourList-category-title section-title.
  */
-wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css');
+wp_enqueue_style('global', get_stylesheet_directory_uri() . '/assets/css/global.css', array(), '1.0.13', 'all');
 get_header();
 ?>
 <style>
@@ -14,8 +14,14 @@ get_header();
         width: 100%;
         margin-bottom: 6.25rem;
     }
-
-    .thumb-right .default>div:nth-child(2)>span {
+	#souvernir .infomation ul li {
+		font-size: 0.875rem;
+		list-style-type: none;
+	} 
+	#souvernir .infomation ul li span > strong {
+		color: #262626;
+	}
+    .thumb-right .default>div.img-icon>span {
         margin-right: 0.25rem;
     }
 
@@ -384,7 +390,7 @@ get_header();
         bottom: 0;
     }
 
-    section.detail-cate-item .thumb-right .default>div:nth-child(2) {
+    section.detail-cate-item .thumb-right .default>div.img-icon {
         position: absolute;
         top: 50%;
         left: 50%;
@@ -394,14 +400,14 @@ get_header();
         align-items: center;
     }
 
-    .thumb-right .default>div:nth-child(2)>span {
+    .thumb-right .default>div.img-icon>span {
         color: var(--greyscaletext-0, #FFF);
         font-size: 1.25rem;
         font-weight: 700;
         line-height: 120%;
     }
 
-    .thumb-right .default>div:nth-child(2)>svg {
+    .thumb-right .default>div.img-icon>svg {
         width: 1.5rem;
         height: 1.5rem;
     }
@@ -524,6 +530,7 @@ get_header();
 
     .detail-content-right>.infomation>div span>strong {
         margin-right: 0.5rem;
+		color: #262626;
     }
 
     .detail-content-right>.infomation>div {
@@ -750,7 +757,7 @@ get_header();
         display: none;
     }
 
-    .category_item_slide .swiper-slide>div:nth-child(3) {
+    .category_item_slide .swiper-slide>div.info_item {
         display: flex;
         width: 100%;
         flex-direction: column;
@@ -760,7 +767,7 @@ get_header();
         gap: 0.5rem;
     }
 
-    .category_item_slide .swiper-slide>div:nth-child(3)>span:first-child {
+    .category_item_slide .swiper-slide>div.info_item>span:first-child {
         color: var(--greyscaletext-80, #262626);
         font-size: 1rem;
         font-weight: 700;
@@ -768,7 +775,7 @@ get_header();
         letter-spacing: 0.0125rem;
     }
 
-    .category_item_slide .swiper-slide>div:nth-child(3)>span:last-child {
+    .category_item_slide .swiper-slide>div.info_item > span:last-child {
         color: var(--Orange-orange-600, #E35C13);
         font-size: 1.25rem;
         font-weight: 700;
@@ -776,6 +783,9 @@ get_header();
     }
 
     @media screen and (max-width: 767px) {
+		#souvernir .infomation ul li{
+			font-size: 3.2rem;
+		}
         .img-souvernir-hover {
             display: none;
         }
@@ -1228,7 +1238,7 @@ get_header();
             margin-bottom: 0 !important;
         }
 
-        .thumb-right .default>div:nth-child(2)>span {
+        .thumb-right .default>div.img-icon>span {
             font-size: 4.26667rem;
             margin-right: 1.6rem;
         }
@@ -1264,16 +1274,16 @@ get_header();
             letter-spacing: 0.03733rem;
         }
 
-        .category_item_slide .swiper-slide>div:nth-child(3) {
+        .category_item_slide .swiper-slide>div.info_item {
             padding: 3.2rem;
         }
 
-        .category_item_slide .swiper-slide>div:nth-child(3)>span:first-child {
+        .category_item_slide .swiper-slide>div.info_item>span:first-child {
             font-size: 3.73333rem;
             letter-spacing: 0.03733rem;
         }
 
-        .category_item_slide .swiper-slide>div:nth-child(3)>span:last-child {
+        .category_item_slide .swiper-slide>div.info_item>span:last-child {
             font-size: 3.73333rem;
             letter-spacing: 0.03733rem;
         }
@@ -1286,7 +1296,7 @@ get_header();
 	@media screen and (min-width: 768px) and (max-width: 1023px){
 		#souvernir .banner .banner-content>p,
 		#souvernir .categories .title>span,
-		.category_item_slide .swiper-slide>div:nth-child(3)>span:first-child,
+		.category_item_slide .swiper-slide>div.info_item>span:first-child,
 		.detail-content-right>p{
 			font-size: 1.3rem;
 		}
@@ -1297,13 +1307,13 @@ get_header();
 		}
 	}
 </style>
-
+<?php $banner = get_field('banner'); ?>
 <div id="souvernir">
-    <section class="banner banner-trigger">
+    <section class="banner banner-trigger" style="background-image: url(<?php echo ($banner['banner_image']); ?>)">
         <div class="banner-content">
-            <h1>SOUVERNIR SHOP</h1>
+            <h1><?php echo ($banner['heading']); ?></h1>
             <p class="description">
-                Discover the warmth of hospitality and the charm of a local experience. Nestled in the heart of Vietnam, our store offers a unique blend of comfort and cultural immersion, providing guests with an authentic taste
+                <?php echo ($banner['description']); ?>
             </p>
         </div>
         <div class="overlay-banner"></div>
@@ -1353,16 +1363,6 @@ get_header();
                     </div>
                 </div>
             <?php } ?>
-            <!-- 					<div class="btn-next-item">
-						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-							<path d="M17.5 9.99967L13.3333 5.83301M17.5 9.99967L13.3333 14.1663M17.5 9.99967H2.5" stroke="#262626" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
-					</div>
-					<div class="btn-prev-item">
-						<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-							<path d="M2.5 9.99967L6.66667 5.83301M2.5 9.99967L6.66667 14.1663M2.5 9.99967H17.5" stroke="#262626" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
-					</div> -->
         </section>
         <?php foreach ($terms as $cat) {
             $slug = $cat->slug;
@@ -1395,20 +1395,19 @@ categoryItemSlideSwiper.forEach((item, index) => {
 const listThumbDetail = document.querySelectorAll(".slide-thumbs .swiper-slide")
 listThumbDetail.forEach((item, index) => {
     item.addEventListener("click", () => {
-        //                 slide_thumbs.slideToLoop(index)
-        //                 detail_item_slide.slideToLoop(index)
+     
     })
 })
 
 const textChart = document.querySelectorAll(".infomation .size > span:last-child")
 textChart.forEach((item, index) => {
-    item.addEventListener(('click'), () => {
+    item.addEventListener('click', () => {
         item.querySelector(".detail-content-right .popup_size").style.opacity = '1'
         item.querySelector(".detail-content-right .popup_size").style.visibility = 'visible'
         document.querySelectorAll(".popup_size_box")[index].style.opacity = '1'
         document.querySelectorAll(".popup_size_box")[index].style.visibility = 'visible'
     })
-    window.addEventListener(('click'), (e) => {
+    window.addEventListener('click', (e) => {
         document.querySelectorAll(".popup_size_box").forEach((itm, indx) => {
             if (e.target === itm) {
                 if (window.innerWidth < 768) {
@@ -1455,19 +1454,21 @@ listCateName.forEach((item, index) => {
     });
 });
 
-const categoryItem = document.querySelectorAll(".category-item")
-const categoryItemSlide = document.querySelectorAll(".souverni_slide")
-const categoryItemSlideChild = document.querySelectorAll(".category_item_slide .swiper-slide")
-const detailCateItem = document.querySelectorAll(".detail-cate-item")
-detailCateItem.forEach((item, index) => {
-    if (window.innerWidth >= 767) {
-        item.querySelector('.thumb-right .default>div:nth-child(2)>span').innerText = '+' + (item
-            .querySelectorAll('.slide-thumbs .swiper-slide').length - 2);
-    } else {
-        item.querySelector('.thumb-right .default>div:nth-child(2)>span').innerText = '+' + (item
-            .querySelectorAll('.slide-thumbs .swiper-slide').length - 3);
-    }
-    let slide_thumbs = new Swiper(item.querySelector('.slide-thumbs'), {
+	// Select all necessary DOM elements
+const categoryItems = document.querySelectorAll(".category-item");
+const categoryItemSlides = document.querySelectorAll(".souverni_slide");
+const categoryItemSlideChildren = document.querySelectorAll(".category_item_slide .swiper-slide");
+const detailCateItems = document.querySelectorAll(".detail-cate-item");
+
+// Initialize detailCateItems
+detailCateItems.forEach((item, index) => {
+    const thumbRightDefaultSpan = item.querySelector('.thumb-right .default>div:nth-child(3)>span');
+    const slideThumbsLength = item.querySelectorAll('.slide-thumbs .swiper-slide').length;
+
+    thumbRightDefaultSpan.innerText = '+' + (window.innerWidth >= 767 ? slideThumbsLength - 2 : slideThumbsLength - 3);
+
+    // Initialize Swiper instances
+    const slideThumbs = new Swiper(item.querySelector('.slide-thumbs'), {
         loop: true,
         breakpoints: {
             768: {
@@ -1480,9 +1481,9 @@ detailCateItem.forEach((item, index) => {
         },
         freeMode: true,
         watchSlidesProgress: true,
-    })
+    });
 
-    let detail_item_slides = new Swiper(item.querySelector('.detail_item_slide'), {
+    new Swiper(item.querySelector('.detail_item_slide'), {
         slidesPerView: 1,
         navigation: {
             nextEl: ".btn-next-detail-item",
@@ -1490,61 +1491,64 @@ detailCateItem.forEach((item, index) => {
         },
         loop: true,
         thumbs: {
-            swiper: slide_thumbs,
+            swiper: slideThumbs,
         },
     });
-})
-if (categoryItem[0]) {
-    categoryItem[0].classList.add('active')
-}
-if (categoryItemSlide[0]) {
-    categoryItemSlide[0].classList.add('active')
-}
-if (detailCateItem[0]) {
-    detailCateItem[0].classList.add('active')
-}
-let cateClicked = []
-categoryItem.forEach((item, index) => {
-    cateClicked[index] = false
-    if (index == 0) {
-        cateClicked[index] = true;
-    }
+});
+
+// Set the first item as active
+if (categoryItems.length) categoryItems[0].classList.add('active');
+if (categoryItemSlides.length) categoryItemSlides[0].classList.add('active');
+if (detailCateItems.length) detailCateItems[0].classList.add('active');
+
+const cateClicked = Array(categoryItems.length).fill(false);
+cateClicked[0] = true;
+
+// Add event listeners to category items
+categoryItems.forEach((item, index) => {
     item.addEventListener('click', () => {
-        item.classList.add('active')
-        categoryItemSlide[index].classList.add('active')
-        // 				if(categoryItemSlide[index].querySelector('.swiper-slide')[0]){
-        // 					categoryItemSlide[index].querySelector('.swiper-slide')[0].classList.add('active')
-        // 				}
+        // Set the clicked item as active
+        item.classList.add('active');
+        categoryItemSlides[index].classList.add('active');
+
+        // Check if it is clicked for the first time
         if (!cateClicked[index]) {
-            if (categoryItemSlide[index].querySelectorAll(".swiper-slide")[0]) {
-                categoryItemSlide[index].querySelectorAll(".swiper-slide")[0].click();
+            const firstSlide = categoryItemSlides[index].querySelector(".swiper-slide");
+            if (firstSlide) {
+                firstSlide.click();
             } else {
-                const listS = document.querySelectorAll(".detail-cate-item")
-                listS.forEach((item) => {
-                    item.classList.remove("active")
-                })
+                detailCateItems.forEach(item => item.classList.remove('active'));
             }
             cateClicked[index] = true;
         }
-        for (let i = 0; i < categoryItem.length; i++) {
-            if (i != index) {
-                categoryItemSlide[i].classList.remove('active')
-                categoryItem[i].classList.remove('active')
-                cateClicked[i] = false;
+
+        // Deactivate other items
+        categoryItems.forEach((otherItem, otherIndex) => {
+            if (otherIndex !== index) {
+                otherItem.classList.remove('active');
+                categoryItemSlides[otherIndex].classList.remove('active');
+                cateClicked[otherIndex] = false;
             }
-        }
-    })
-})
-categoryItemSlideChild.forEach((item, index) => {
+        });
+    });
+});
+
+// Add event listeners to category item slide children
+categoryItemSlideChildren.forEach((item, index) => {
     item.addEventListener('click', () => {
-        detailCateItem[index].classList.add('active')
-        for (let i = 0; i < categoryItem.length; i++) {
-            if (i != index) {
-                detailCateItem[i].classList.remove('active')
+        detailCateItems.forEach((detailItem, detailIndex) => {
+            if (detailIndex === index) {
+                detailItem.classList.add('active');
+            } else {
+                detailItem.classList.remove('active');
             }
-        }
-    })
-})
+        });
+    });
+});
+
+	
+	
+
 </script>
 <?php
 get_footer();

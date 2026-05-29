@@ -6,25 +6,44 @@
  * 
  * Displays the Home Template of the tourList-category-title section-title.
  */
-wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css');
+wp_enqueue_style('global', get_stylesheet_directory_uri() . '/assets/css/global.css', array(), '1.0.13', 'all');
 wp_enqueue_style('contact', get_theme_file_uri() . '/assets/css/contact.css');
 get_header();
 ?>
 <style>
-	
-	@media screen and (min-width: 768px) and (max-width: 1023px){
+/* 	#wpcf7-f467-o4 .wpcf7-spinner {
+		display: none;
+	} */
+	.child-page-banner{
+		background : unset !important;
+	}
+	.child-page-banner > img {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		object-fit: cover;
+	}
+	@media screen and (min-width: 768px) and (max-width: 1023px) {
+
 		.bread-crumb-text,
-		.bread-crumb-link{
+		.bread-crumb-link {
 			font-size: 1.3rem
 		}
-		.contact-us-info-item-des{
+
+		.contact-us-info-item-des {
 			font-size: 1.4rem;
 		}
+
 		.contact-us-container input::placeholder,
-		.contact-us-container input{
+		.contact-us-container input {
 			font-size: 1.4rem;
 		}
 	}
+
 	.contact-us-container input {
 		height: 100%;
 	}
@@ -133,17 +152,18 @@ get_header();
 <?php
 $banner = get_field('banner');
 ?>
-<div class="child-page-banner banner-trigger" style="background-image: url(<?php echo ($banner['bg_img']); ?>)">
+<div class="child-page-banner banner-trigger">
 	<div class="child-page-banner-overlay">
 	</div>
 	<div class="child-page-banner-container">
-		<h2 class="child-page-banner-title">
+		<h1 class="child-page-banner-title">
 			<?php echo ($banner['title_heading']); ?>
-		</h2>
+		</h1>
 		<p class="child-page-banner-description">
 			<?php echo ($banner['sub_heading']); ?>
 		</p>
 	</div>
+	<img class="nolazy_important" fetchpriority="high" src="<?php echo htmlspecialchars($banner['bg_img'], ENT_QUOTES, 'UTF-8'); ?>" alt="background" />
 </div>
 <div class="breadcrumb">
 	<?php
@@ -160,15 +180,23 @@ $banner = get_field('banner');
 	?>
 	<div class="contact-us-info-list box-container">
 		<?php
-		foreach ($contact_details["content"] as $content) {
+			$index = 0; // Biến đếm để kiểm tra phần tử đầu tiên
+			foreach ($contact_details["content"] as $content) {
+				?>
+				<div class="contact-us-info-item">
+					<img class="contact-us-info-item-icon" src="<?php echo esc_url($content['icon_image']); ?>">
+					<span class="contact-us-info-item-title"><?php echo $content["heading"]; ?></span>
+					<?php if ($index === 0): // Nếu là phần tử đầu tiên ?>
+						<a class="contact-us-info-item-des" href="https://maps.app.goo.gl/UeGqK4q2kKubakpBA" rel="nofollow" target="_blank"><?php echo $content["box_content"]; ?></a>
+					<?php else: ?>
+						<span class="contact-us-info-item-des"><?php echo $content["box_content"]; ?></span>
+					<?php endif; ?>
+				</div>
+				<?php 
+				$index++; // Tăng biến đếm sau mỗi lần lặp
+			} 
 		?>
-			<div class="contact-us-info-item">
-				<img class="contact-us-info-item-icon" src="<?php echo esc_url($content['icon_image']); ?>">
-				<span class="contact-us-info-item-title"><?php echo $content["heading"]; ?></span>
-				<span class="contact-us-info-item-des"><?php echo $content["box_content"]; ?></span>
-			</div>
 
-		<?php } ?>
 	</div>
 	<div class="contact-form">
 		<?php
@@ -189,6 +217,28 @@ $banner = get_field('banner');
 		<?php echo ($map_contact['iframe_map']); ?>
 	</div>
 </div>
+
+<script>
+	const notiCtform = document.querySelector("#wpcf7-f467-o4 .wpcf7-response-output")
+	const formCtact = document.querySelector("#wpcf7-f467-o4 form")
+	if(notiCtform && formCtact){
+		formCtact.addEventListener("wpcf7invalid",()=>{
+			notiCtform.style.display = 'block'
+			setTimeout(() => {
+				notiCtform.style.display = 'none'
+			},1500)
+		})
+		
+		formCtact.addEventListener("wpcf7mailsent",()=>{
+			notiCtform.style.display = 'block'
+			setTimeout(() => {
+				notiCtform.style.display = 'none'
+			},3500)
+		})
+	}
+
+</script>
+
 
 
 <?php

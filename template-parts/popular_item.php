@@ -12,14 +12,14 @@
         <h3 class="tour-item-title"> <a href="<?php the_permalink(); ?>"> <?php the_title() ?> </a> </h3>
         <div class="tour-info-list">
             <div class="tour-info-detail-item">
-                <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1.svg">
+                <img src="/wp-content/uploads/2024/05/Group-1.svg">
                 <span> Duration: </span>
                 <span> <?php if (get_field('duration')) {
                             echo esc_html(get_field('duration'));
                         } ?> </span>
             </div>
             <div class="tour-info-detail-item">
-                <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Component-147.svg">
+                <img src="/wp-content/uploads/2024/05/Component-147.svg">
 
                 <span> Destinations: </span>
                 <span>
@@ -27,11 +27,11 @@
                 </span>
             </div>
             <div class="tour-info-detail-item">
-                <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD.svg">
+                <img src="/wp-content/uploads/2024/05/ROAD.svg">
                 <span> Tour Level:&nbsp; </span>
                 <?php $level = wp_get_object_terms($post->ID, 'tour_level', array('fields' => 'names')); ?>
                 <span>
-                    <?php echo ($level[0]) ?>
+                    <?php if($level){echo ($level[0]);}else{echo("Chill Level Tours");} ?>
                 </span>
             </div>
         </div>

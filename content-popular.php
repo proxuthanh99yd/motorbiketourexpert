@@ -1,6 +1,6 @@
 <div class="swiper-slide">
     <div id="hiddenElement" class="hover-most-popular">
-        <p class="description-most-popular"> <?php echo esc_html(get_field('short_description')); ?> </p>
+        <p class="description-most-popular"> <?php echo esc_html(the_field('short_description')); ?> </p>
         <p class="title-most-popular"> Highlight: </p>
         <ul class="list-detail-most-popular">
             <?php
@@ -47,7 +47,7 @@
     </div>
     <div class="tour-info-description">
         <p>
-            <?php echo esc_html(get_field('short_description')); ?>
+            <?php echo esc_html(the_field('short_description')); ?>
         </p>
     </div>
     <div class="tour-info">
@@ -63,7 +63,7 @@
             <?php endforeach;
             endif; ?>
         </div>
-        <p class="tour-info-title"><a href="<?php the_permalink() ?>" target="_blank"><?php the_title() ?> </a></p>
+        <p class="tour-info-title"><a href="<?php the_permalink() ?>"><?php the_title() ?> </a></p>
 
         <?php
         $rows = get_field('tour_price');
@@ -84,11 +84,15 @@
                 <span> Tour Level:&nbsp; </span>
                 <?php $level = wp_get_object_terms($post->ID, 'tour_level', array('fields' => 'names')); ?>
                 <span>
-                    <?php echo ($level[0]) ?>
+                    <?php if ($level) {
+                        echo ($level[0]);
+                    } else {
+                        echo ("Chill Level Tours");
+                    } ?>
                 </span>
             </div>
             <div class="tour-info-detail-item">
-                <img loading="lazy" data-lazyloaded="1" alt="icon" src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/location_white.svg"><noscript><img loading="lazy" src="/wp-content/uploads/2023/12/location_white.svg"></noscript>
+                <img loading="lazy" data-lazyloaded="1" alt="icon" src="/wp-content/uploads/2024/03/location_white.svg">
                 <span class="destinations"> Destinations:&nbsp;</span>
                 <span class="destinations-content">
                     <?php echo esc_html(get_field('short_destination')); ?>
@@ -101,12 +105,6 @@
                 </button>
                 <div class="tour-destination-popup">
                     <p> Destinations </p>
-                    <!--                     <img loading="lazy" data-lazyloaded="1"
-                        src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="
-                        data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1000004094.svg"
-                        alt=""><noscript><img loading="lazy"
-                            src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1000004094.svg"
-                            alt="" /></noscript> -->
                     <ol>
                         <?php
                         $rows = get_field('destination');
@@ -122,19 +120,19 @@
         </div>
         <div class="tour-info-description pc">
             <p>
-                <?php echo esc_html(get_field('short_description')); ?>
+                <?php echo esc_html(the_field('short_description')); ?>
             </p>
         </div>
         <div class="tour-info-btn">
             <button class="tour-btn-primary btn-global book-tour-by-item" data-slug="<?php echo $post->ID; ?>"> Book now </button>
-            <a class="tour-btn-secondary btn-global" href="https://wa.me/0979884588" target="_blank" rel="nofollow">
+            <a class="tour-btn-secondary btn-global" href="https://wa.me/+84979884588" target="_blank" rel="nofollow">
                 Call us
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
                     <path d="M6.83497 2.83815C6.63249 2.33193 6.14221 2 5.59701 2H3.76316C3.06554 2 2.5 2.5654 2.5 3.26302C2.5 9.19281 7.30719 14 13.237 14C13.9346 14 14.5 13.4344 14.5 12.7368L14.5003 10.9026C14.5003 10.3574 14.1685 9.86724 13.6622 9.66475L11.9046 8.96196C11.4499 8.78007 10.9322 8.86193 10.556 9.17546L10.1023 9.55378C9.57258 9.99526 8.79309 9.96015 8.30546 9.47252L7.02815 8.19404C6.54052 7.70641 6.50449 6.92756 6.94596 6.39779L7.32422 5.9442C7.63774 5.56797 7.72033 5.05011 7.53844 4.59539L6.83497 2.83815Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
             </a>
             <button class="button-detail-most-tour tour-btn-secondary btn-global">
-                <a href="<?php the_permalink(); ?>">
+                <a rel="nofollow" href="<?php the_permalink(); ?>">
                     Details
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                         <path d="M3.33331 8H12.6666M12.6666 8L8.66665 4M12.6666 8L8.66665 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>

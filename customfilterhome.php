@@ -27,7 +27,7 @@ $year = intval(date("Y"));
 		        <div class="banner-search-tour-input-title">
 					<img src="/wp-content/uploads/2024/01/Component-148.svg" />
 					<img
-					src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/bikeicon.svg"
+					src="/wp-content/uploads/2024/01/Group.svg"
 					/>
 					<span> Our Tour </span>
 		        </div>

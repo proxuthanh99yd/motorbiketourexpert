@@ -17,135 +17,91 @@
         },
         type: "POST",
         dataType: "json",
+        beforeSend: function () {
+          const loaderElement = document.querySelector("#content-amazing .loader");
+          if (loaderElement) {
+            loaderElement.classList.add("active");
+          }
+        },
         success: function (data, textStatus, XMLHttpRequest) {
           if (data.status === 200) {
+            const loaderElement = document.querySelector("#content-amazing .loader");
+            if (loaderElement) {
+              loaderElement.classList.remove("active");
+            }
             $content.html(data.content);
           } else if (data.status === 201) {
             $content.html(data.message);
           } else {
             $status.html(data.message);
           }
-			const topDestinationSlide = document.querySelectorAll(".topDestinationSwiper .swiper-slide");
-			  topDestinationSlide.forEach((item, index) => {
-				item.querySelectorAll(".tour-info-thumbs>div").forEach((itm, indx) => {
-				  itm.addEventListener("click", () => {
-					itm.classList.add("active");
-					item.querySelector(".top-destinations-item-picture img").src =
-					  itm.querySelector("img").src;
-					for (
-					  let i = 0;
-					  i < item.querySelectorAll(".tour-info-thumbs>div").length;
-					  i++
-					) {
-					  if (i != indx) {
-						item
-						  .querySelectorAll(".tour-info-thumbs>div")
-						  [i].classList.remove("active");
-					  }
-					}
-				  });
-				});
-			  })
+          const topDestinationSlide = document.querySelectorAll(".topDestinationSwiper .swiper-slide");
+          topDestinationSlide.forEach((item, index) => {
+            item.querySelectorAll(".tour-info-thumbs>div").forEach((itm, indx) => {
+              itm.addEventListener("click", () => {
+                itm.classList.add("active");
+                item.querySelector(".top-destinations-item-picture img").src =
+                  itm.querySelector("img").src;
+                for (let i = 0; i < item.querySelectorAll(".tour-info-thumbs>div").length; i++) {
+                  if (i != indx) {
+                    item.querySelectorAll(".tour-info-thumbs>div")[i].classList.remove("active");
+                  }
+                }
+              });
+            });
+          });
         },
         error: function (MLHttpRequest, textStatus, errorThrown) {
           $status.html(textStatus);
         },
-
         complete: function (data, textStatus) {
           msg = textStatus;
-
           if (textStatus === "success") {
             msg = data.responseJSON.found;
           }
-
           $status.text("Posts found: " + msg);
         },
       });
     }
 
-    $(document).ready(function () {
-      $page = 1;
-      let params = {
-        page: $page,
-        discover: '',
-        trail: '',
-        experience: '',
+    // Function to get filter values
+    function getFilterParams() {
+      let discover = $(".destinations-filter-item-box-text.discover > span").text();
+      let trail = $(".destinations-filter-item-box-text.trails > span").text();
+      let experience = $(".destinations-filter-item-box-text.rider > span").text();
+      return {
+        discover: discover === "Choose an option" ? "" : discover,
+        trail: trail === "Choose an option" ? "" : trail,
+        experience: experience === "Choose an option" ? "" : experience,
       };
-      get_des(params);
+    }
 
-      $("#container-async").on(
-        "click",
+    // Event delegation for filtering and pagination
+    function setupEventHandlers() {
+      $("#container-async").off("click").on("click",
         ".destinations-filter-item-box-select li[data-filter], #content-amazing .pagination a, .destinations-filter-sort ul li",
         function (event) {
           event.preventDefault();
+          event.stopImmediatePropagation();
 
+          let params = getFilterParams();
           if ($(event.target).closest(".pagination a").length) {
             let clickedPagination = $(event.target).closest(".pagination a");
             $("#content-amazing .pagination a").removeClass("current");
             clickedPagination.addClass("current");
-            let page = clickedPagination.text();
-            let params = {
-              page: page,
-            };
-            get_des(params);
-          } else if (
-            $(event.target).closest(
-              ".destinations-filter-item-box-select li[data-filter]"
-            ).length > 0
-          ) {
-            let discover = $(
-              ".destinations-filter-item-box-text.discover > span"
-            ).text();
-            let trail = $(
-              ".destinations-filter-item-box-text.trails > span"
-            ).text();
-            let experience = $(
-              ".destinations-filter-item-box-text.rider > span"
-            ).text();
-            let params = {
-              discover: discover,
-              trail: trail,
-              experience: experience,
-            };
-            get_des(params);
-          } else {
-            let discover = $(
-              ".destinations-filter-item-box-text.discover > span"
-            ).text();
-            let trail = $(
-              ".destinations-filter-item-box-text.trails > span"
-            ).text();
-            let experience = $(
-              ".destinations-filter-item-box-text.rider > span"
-            ).text();
-            let order = $(this).data("sort");
-            let params = {
-              discover: discover,
-              trail: trail,
-              experience: experience,
-              order: order,
-            };
-            get_des(params);
+            params.page = clickedPagination.text();
+          } else if ($(event.target).closest(".destinations-filter-sort ul li").length) {
+            params.order = $(this).data("sort");
           }
-        }
-      );
-	  
-		const listSelect = document.querySelectorAll(".destinations-filter-item-box-select")
-      $("#container-async").on(
-        "click",
-        ".destinations-filter-item-box-text .close, #content-amazing .pagination a",
+          get_des(params);
+        });
+
+      $("#container-async").off("click", ".destinations-filter-item-box-text .close").on("click", ".destinations-filter-item-box-text .close",
         function (e) {
           e.preventDefault();
-		  e.stopPropagation();
-          $this = $(this);
-		  this.style.opacity = "0";
-		  this.style.visibility = "hidden";
-		  listSelect.forEach((item,index)=>{
-			  item.style.opacity = "0"
-			  item.style.visibility = "hidden"
-		  })	
-          let type = $(e.currentTarget).closest(".close").attr("type");
+          e.stopImmediatePropagation();
 
+          let type = $(e.currentTarget).closest(".close").attr("type");
           if (type == "discover") {
             $("#text1").find(".text1").text("Choose an option");
           } else if (type == "trails") {
@@ -154,59 +110,12 @@
             $("#text3").find(".text3").text("Choose an option");
           }
 
-          let discover = $(
-            ".destinations-filter-item-box-text.discover > span"
-          ).text();
-          let trail = $(
-            ".destinations-filter-item-box-text.trails > span"
-          ).text();
-          let experience = $(
-            ".destinations-filter-item-box-text.rider > span"
-          ).text();
+          let params = getFilterParams();
+          params.page = 1;
+          get_des(params);
+        });
+    }
 
-          if (discover == "Choose an option") {
-            discoverValue = "";
-          } else {
-            discoverValue = discover;
-          }
-
-          if (trail == "Choose an option") {
-            trailValue = "";
-          } else {
-            trailValue = trail;
-          }
-
-          if (experience == "Choose an option") {
-            experienceValue = "";
-          } else {
-            experienceValue = experience;
-          }
-
-          if ($(event.target).closest(".pagination a").length) {
-            let clickedPagination = $(event.target).closest(".pagination a");
-            $("#content-amazing .pagination a").removeClass("current");
-            clickedPagination.addClass("current");
-            let page = clickedPagination.text();
-            let params = {
-              page: page,
-              discover: discoverValue,
-              trail: trailValue,
-              experience: experienceValue,
-            };
-            get_des(params);
-          } else {
-            $page = 1;
-            let params = {
-              page: $page,
-              discover: discoverValue,
-              trail: trailValue,
-              experience: experienceValue,
-            };
-//             console.log(params);
-            get_des(params);
-          }
-        }
-      );
-    });
+    setupEventHandlers();
   });
 })(jQuery);

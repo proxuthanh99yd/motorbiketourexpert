@@ -2,30 +2,166 @@
 
 global $post;
 
-wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css');
-// wp_enqueue_style('blogDetail', get_theme_file_uri() . '/assets/css/blogDetail.css');
-wp_enqueue_style('blogDetail', get_theme_file_uri() . '/assets/css/blogDetail.css', array(), '1.0.9', 'all');
+wp_enqueue_style('global', get_stylesheet_directory_uri() . '/assets/css/global.css', array(), '1.0.13', 'all');
+wp_enqueue_style('blogDetail', get_theme_file_uri() . '/assets/css/blogDetail.css', array(), '1.0.18', 'all');
 
 
 get_header();
 global $post;
 
 $post_id = get_the_ID();
+$permalink = get_permalink( $post_id );
 ?>
 
 <style>
-.table-content {
-    top: 6rem;
-}
+    .table-content-title > img,
+    .table-content-list{
+        transition: all 0.3s;
+    }
+    .table-content-title > img.active{
+        rotate: 180deg
+    }
+    /* .table-content-list{
+        height: 0px;
+        overflow: hidden
+    } */
+	.letRideSwiper .swiper-slide{
+		border: 1px solid transparent;
+		transition: border 0.4s;
+	}
+	.letRideSwiper .swiper-slide:hover{
+		border: 1px solid #000;
+	}
+	.tour-item-btn>button:first-child span {
+		color: #fff;
+	}
+    @media screen and (min-width: 768px) {
+		.social-icon-item.share{
+			display: none;
+		}
+		.social-icon-item.insta,
+		.social-icon-item.youtube{
+			display: none;
+		}
+		
+        .table-content {
+            top: 6rem;
+			max-height: 30rem;
+			overflow: auto
+        }
+		.social-icon-item.copy-link >img {
+			width: 100%;
+			height: 2rem;
+			object-fit: contain;
+			margin-top: 0.5rem;
+		}
+		.table-content::-webkit-scrollbar {
+		  width: 4px;
+		}
+		/* Track */
+		.table-content::-webkit-scrollbar-track {
+		  background: #f1f1f1; 
+		}
+
+		/* Handle */
+		.table-content::-webkit-scrollbar-thumb {
+		  background: #888; 
+		}
+
+		/* Handle on hover */
+		.table-content::-webkit-scrollbar-thumb:hover {
+		  background: #555; 
+		}
+        .table-content-title > img {
+            display: none;
+        }
+    }
+	.info-img-hover-main-highlight p{
+		color: #f1f1f1;
+		font-size: 0.875rem;
+		line-height: 150%;
+		letter-spacing: 0.00219rem;
+		margin-bottom: 0.25rem;
+	}
+	
+	@media screen and (max-width: 767px){
+		.blog-detail-content-right-detail li p{
+			margin-top: 0;
+		}
+		.blog-detail-content-right-detail li p span strong:last-child {
+			font-size: 3rem;
+		}
+		.social-icon-list > a {
+			display: none;
+		}
+		.share-social{
+			display: flex;
+			align-items: end;
+		}
+		.social-icon-list{
+			margin-top: 0;
+			margin-left: 1.5rem;
+		}
+		.social-icon-item.share{
+			width: 6.7rem;
+			height: 6.7rem;
+		}
+		.social-icon-item.share > img{
+			margin: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+		}
+		.social-icon-item.copy-link{
+			display: none;
+		}
+        .table-content-title{
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: #fff;
+            z-index: 10;
+        }
+        .table-content-title > img {
+            width: 4rem;
+            height: 4rem;
+            margin-left: 1rem
+        }
+        .table-content{
+/*             height: 75rem; */
+/*             overflow: auto; */
+            background: #fff;
+        }
+		.table-content-list{
+			max-height: 70rem;
+			overflow: auto;
+		}
+		.info-img-hover-main{
+			backdrop-filter: unset !important
+		}
+		.info-img-hover-main-highlight p {
+			font-size: 3.7333rem;
+			color: #262626;
+		}
+		.tour-item-btn>button:first-child span{
+			display: none;
+		}
+		.tour-item-btn>.book-tour-btn-g{
+			color: #fff;
+		}
+		.tour-item-btn>button:nth-last-child(2){
+			background: #f96515
+		}
+	}
 </style>
 
 <div class="child-page-banner banner-trigger">
     <div class="child-page-banner-overlay">
     </div>
     <div class="child-page-banner-container">
-        <h2 class="child-page-banner-title">
+        <p class="child-page-banner-title">
             Blog
-        </h2>
+        </p>
         <p class="child-page-banner-description">
             This is where you can find detailed answers to commonly asked questions about our products, services, and
             information related to our tours
@@ -43,7 +179,7 @@ $post_id = get_the_ID();
         <span class="bread-crumb-text">
             <a href="/useful-blog">/ Blog</a>
         </span>
-        <span class="bread-crumb-link">/ <?php echo ($breadcrumb['breadcrumb_current_page']); ?></span>
+        <span class="bread-crumb-link">/ <?php the_title(); ?></span>
     </div>
 </div>
 
@@ -52,7 +188,7 @@ $post_id = get_the_ID();
     <div class="blog-detail-content">
         <div class="blog-detail-content-left">
             <div class="table-content">
-                <div class="table-content-title">Content</div>
+                <div class="table-content-title">Content <img src="/wp-content/uploads/2024/03/Frame-1000006641.png" alt="icon"/></div>
                 <div class="table-content-list">
                 </div>
             </div>
@@ -122,85 +258,24 @@ $post_id = get_the_ID();
                             </defs>
                         </svg>
                     </a>
+					<div class="social-icon-item copy-link">
+						<img src="/wp-content/uploads/2024/05/copy.svg" alt='copy link' />
+					</div>
+					<div id="share" class="social-icon-item share">
+						<img src="/wp-content/uploads/2024/05/share.svg" alt="share" />
+					</div>
+					<input id="copy" type="hidden" name="slug" value="<?php echo esc_attr( $permalink ); ?>" />
                 </div>
             </div>
         </div>
     </div>
 </div>
 <div class="let-ride-with-us">
-    <h2 class="section-title box-container"> LET'S RIDE WITH US </h2>
+    <p class="section-title box-container"> LET'S RIDE WITH US </p>
     <div class="let-ride-with-us-slide">
         <div class="swiper letRideSwiper">
             <div class="swiper-wrapper">
-                <?php foreach (get_list_popular_tour() as $tour) : ?>
-                <?php $image = get_the_post_thumbnail_url($tour->ID);
-					?>
-                <div class="swiper-slide all-tours-item">
-                    <div class="tourList-slide-info">
-                        <div class="tourList-slide-info-img">
-                            <a href="/tour/<?= $tour->post_name; ?>">
-                                <img src="<?php echo $image; ?>" alt="">
-                            </a>
-                        </div>
-                        <div class="tour-item-price"> From <span> <?= min_price_tour($tour) ?> USD/Day </span> </div>
-                        <h3 class="tour-item-title"> <a href="/tour/<?= $tour->post_name; ?>"> <?= $tour->post_title ?>
-                            </a> </h3>
-                        <div class="tour-info-list">
-                            <div class="tour-info-detail-item">
-                                <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1.svg">
-                                <span> Duration: </span>
-                                <span> <?= $tour->number_day ?> days / <?= $tour->number_day - 1 ?> nights </span>
-                            </div>
-                            <div class="tour-info-detail-item">
-                                <img
-                                    src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Component-147.svg">
-
-                                <span> Destinations: </span>
-                                <span>
-
-                                    <?=
-										get_short_destination($tour)
-										?>
-                                </span>
-                            </div>
-                            <div class="tour-info-detail-item">
-                                <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD.svg">
-                                <span> Tour Level: </span>
-                                <span> <?= get_tour_level($tour) ?> </span>
-                            </div>
-                        </div>
-
-                    </div>
-                    <div class="tour-item-btn">
-                        <button class="book-tour-btn-g btn-global book-tour-by-item" data-slug="<?php echo $tour->ID; ?>">
-                            <a href="javascript:void(0)">
-                                Book now
-                            </a>
-                        </button>
-                        <button class="details-btn btn-global">
-                            <a href="/" target="_blank">
-                                Details
-                            </a>
-                        </button>
-
-                        <div>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22"
-                                fill="none">
-                                <path
-                                    d="M3.63845 12.5565C5.19545 14.1044 7.91084 16.2499 11.0002 16.2499C14.0895 16.2499 16.8043 14.1044 18.3614 12.5565C18.772 12.1482 18.978 11.9434 19.1088 11.5426C19.202 11.2566 19.202 10.7434 19.1088 10.4574C18.978 10.0566 18.772 9.85174 18.3613 9.44347C16.8043 7.89557 14.0895 5.75 11.0002 5.75C7.91084 5.75 5.19545 7.89557 3.63845 9.44347C3.2275 9.85202 3.022 10.0564 2.8912 10.4574C2.79791 10.7434 2.79791 11.2566 2.8912 11.5426C3.022 11.9436 3.22749 12.1479 3.63845 12.5565Z"
-                                    stroke="#262626" stroke-width="1.75" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                                <path
-                                    d="M9.25 11C9.25 11.9665 10.0335 12.75 11 12.75C11.9665 12.75 12.75 11.9665 12.75 11C12.75 10.0335 11.9665 9.25 11 9.25C10.0335 9.25 9.25 10.0335 9.25 11Z"
-                                    stroke="#262626" stroke-width="1.75" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                            </svg>
-                        </div>
-                    </div>
-
-
-                </div>
-                <?php endforeach; ?>
+                <?php echo do_shortcode("[let_ride_with_us_tour]"); ?>
             </div>
             <div class="swiper-button-next btn-swiper-global">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -217,54 +292,140 @@ $post_id = get_the_ID();
             <div class="swiper-pagination"></div>
         </div>
         <div class="slide-item-hover">
-            <?php foreach (get_list_popular_tour() as $tour) : ?>
-            <div class="tourList-slide-info-img-hover">
-                <img data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt=""
-                    class="info-img-hover-bg"><noscript><img
-                        src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt=""
-                        class="info-img-hover-bg" /></noscript>
-                <div class="info-img-hover-header">
-                    <p class="info-img-hover-header-title">
-                        <?= $tour->post_title  ?> </p>
-                    <div class="info-img-hover-header-price">
-                        <span>From</span>
-                        <span><?= min_price_tour($tour) ?> USD/Day</span>
-                    </div>
-                </div>
-                <div class="info-img-hover-sub">
-                    <div class="info-img-hover-sub-item">
-                        <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-12.svg" alt="">
-                        <span>Duration:</span>
-                        <span> <?= $tour->number_day ?> Days / <?= $tour->number_day - 1 ?> Nights </span>
-                    </div>
-                    <div class="info-img-hover-sub-item">
-                        <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="">
-                        <span>Tour level:</span>
-                        <span>&gt; <?= get_tour_level($tour) ?></span>
-                    </div>
-                </div>
-                <div class="info-img-hover-main">
-                    <div class="info-img-hover-main-highlight">
-                        <div>HIGHLIGHT</div>
-                        <?= get_tour_highlight($tour) ?>
-                    </div>
-                    <div class="info-img-hover-main-destination">
-                        <div>DESTINATIONS:</div>
-                        <ol>
-                            <?php foreach ($tour->tour_details as $dt) : ?>
-                            <li> <?= $dt['end_location'] ?? '' ?> </li>
-                            <?php endforeach; ?>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-            <?php endforeach; ?>
+           <?php echo do_shortcode("[let_ride_with_us_tour_hover]"); ?>
         </div>
     </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
-<script src="<?php echo get_theme_file_uri() . '/assets/js/blogDetail.js'; ?>"> </script>
+<script src="<?php echo get_theme_file_uri() . '/assets/js/blogDetail.js?v=1.3'; ?>"> </script>
+
+<script>
+    window.addEventListener("DOMContentLoaded", () => {
+        //  handle sticky
+        if(window.innerWidth < 768){
+            window.addEventListener("scroll",()=>{
+                const bannerHeight = document.querySelector(".child-page-banner").scrollHeight
+                const breadHeight = document.querySelector(".breadcrumb").scrollHeight
+                const blogTitle = document.querySelector(".blog-detail-title").scrollHeight
+                const tableCt = document.querySelector(".blog-detail-content-left")
+                if(window.scrollY > (bannerHeight + breadHeight + blogTitle)){
+                    tableCt.style.position = "fixed"
+                    tableCt.style.top = "0"
+                }else{
+                    tableCt.style.position = "relative"
+                }
+            })
+        }
+
+
+        // handle dropdown toc
+        const dropdownIC = document.querySelector(".table-content-title > img")
+        const dropdownTb = document.querySelector(".table-content-title")
+        const tablePrt = document.querySelector(".table-content")
+        const tableOfCotent = document.querySelector(".table-content-list")
+        const tbTitle = document.querySelector(".table-content-title")
+        dropdownTb.addEventListener("click",()=>{
+            if(tableOfCotent && dropdownIC){
+                dropdownIC.classList.toggle("active")
+                if(dropdownIC.classList.contains("active")){
+                    tableOfCotent.style.height = 0
+                    tableOfCotent.style.overflow = "hidden"
+                    tableOfCotent.style.padding = "0"
+                    tablePrt.style.padding = "0 4.27rem"
+                    tbTitle.style.paddingTop = "4rem"
+                }else{
+//                     tableOfCotent.style.height = tableOfCotent.scrollHeight + "px"
+                    tableOfCotent.style.height = '70rem'
+//                     tableOfCotent.style.overflow = "visible"
+                    tableOfCotent.style.overflow = "auto"
+                    tableOfCotent.style.background = "#fff"
+                    tablePrt.style.paddingBottom = "11.27rem"
+                    // tableOfCotent.style.padding = "4.27rem"
+                    tbTitle.style.padding = "4.27rem 0 4.27rem 0"
+                }
+            }
+        })
+		
+		
+// 		copy link
+		function copyLink() {
+		  // Get the text field
+		  var copyText = document.getElementById("copy");
+
+		  // Select the text field
+		  copyText.select();
+// 		  copyText.setSelectionRange(0, 99999); // For mobile devices
+
+		  // Copy the text inside the text field
+		  navigator.clipboard.writeText(copyText.value);
+
+		  // Alert the copied text
+		   alert("Copied the url: " + copyText.value);
+		}
+		
+		const copyLinkIcon = document.querySelector(".social-icon-item.copy-link")
+		if(copyLinkIcon){
+			copyLinkIcon.addEventListener('click',() => {
+				copyLink()
+			})
+		}
+		
+// 		share mobile
+	  if(window.innerWidth < 767){
+		  function sleep(delay) {
+        return new Promise((resolve) => {
+          setTimeout(resolve, delay);
+        });
+      }
+
+      function setShareButtonsEnabled(enabled) {
+        document.querySelector("#share").disabled = !enabled;
+      }
+
+      async function testWebShare() {
+        const url_input = document.querySelector("#copy");
+		console.log(url_input)
+        /** @type {HTMLInputElement} */
+        const url = url_input.disabled ? undefined : url_input.value;
+
+        setShareButtonsEnabled(false);
+        try {
+          await navigator.share({ url });
+        } catch (error) {
+          alert("Error sharing: " + error);
+        }
+        setShareButtonsEnabled(true);
+      }
+
+      async function testWebShareDelay() {
+        setShareButtonsEnabled(false);
+        await sleep(6000);
+        testWebShare();
+      }
+
+//       function onLoad() {
+        document
+          .querySelector("#share")
+          .addEventListener("click",testWebShare)
+        if (navigator.share === undefined) {
+          setShareButtonsEnabled(false);
+          if (window.location.protocol === "http:") {
+            // navigator.share() is only available in secure contexts.
+            window.location.replace(
+              window.location.href.replace(/^http:/, "https:")
+            );
+          } else {
+            alert(
+              "Error: You need to use a browser that supports this draft " +
+                "proposal."
+            );
+          }
+        }
+	  }
+//       }
+    })
+</script>
 
 <?php get_footer() ?>

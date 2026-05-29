@@ -6,8 +6,8 @@
  * 
  * Displays the Home Template of the tourList-category-title section-title.
  */
-wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css');
-wp_enqueue_style('term', get_theme_file_uri() . '/assets/css/term.css');
+wp_enqueue_style('global', get_stylesheet_directory_uri() . '/assets/css/global.css', array(), '1.0.13', 'all');
+wp_enqueue_style('term', get_stylesheet_directory_uri() . '/assets/css/term.css', array(), '1.0.4', 'all');
 get_header();
 ?>
 
@@ -46,7 +46,7 @@ get_header();
 	<div class="term-conditions-item">
 		<div class="term-conditions-item-title">
 			<img src="<?php echo esc_url($content['icon_image']); ?>" alt="">
-			<h3><?php echo $content["heading"]; ?></h3>
+			<h2><?php echo $content["heading"]; ?></h2>
 		</div>
 		<div class="term-conditions-item-content">
 			<div class="term-conditions-item-content-column1">

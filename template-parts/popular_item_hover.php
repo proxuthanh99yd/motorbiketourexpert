@@ -13,18 +13,18 @@
     </div>
     <div class="info-img-hover-sub">
         <div class="info-img-hover-sub-item">
-            <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-12.svg" alt="">
+            <img src="/wp-content/uploads/2024/05/Group-12.svg" alt="">
             <span>Duration:</span>
             <span> <?php if (get_field('duration')) {
                         echo esc_html(get_field('duration'));
                     } ?> </span>
         </div>
         <div class="info-img-hover-sub-item">
-            <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="">
+            <img src="/wp-content/uploads/2024/05/ROAD-1.svg" alt="">
             <span> Tour Level:&nbsp; </span>
             <?php $level = wp_get_object_terms($post->ID, 'tour_level', array('fields' => 'names')); ?>
             <span>
-                <?php echo ($level[0]) ?>
+                <?php if($level){echo ($level[0]);}else{echo("Chill Level Tours");} ?>
             </span>
         </div>
     </div>

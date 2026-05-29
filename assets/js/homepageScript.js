@@ -39,6 +39,10 @@ const searchTourSelect = document.querySelectorAll('.banner-search-tour-input-la
 searchTourSelect.forEach((item, index) => {
     selectArr[index] = false
     item.addEventListener('click', () => {
+        searchTourSelect.forEach((list)=>{
+            list.style.visibility = 'hidden'
+            list.style.opacity = '0'
+        })
         if(!selectArr[index]){
             searchTourUl[index].style.visibility = 'visible'
             searchTourUl[index].style.opacity = '1'
@@ -274,7 +278,9 @@ var aDestinationSwiper = new Swiper(".amazingDestinationSwiper", {
   });
 
   const availableJoinItem = document.querySelectorAll(".available-join-time-item")
-  availableJoinItem[10].classList.add("active")
+  if (availableJoinItem[10]) {
+    availableJoinItem[10].classList.add("active")
+  }
 
   document.querySelector(".about-mte-description-button-mb").addEventListener('click', () => {
     document.querySelector(".about-mte-description").style.height = 'fit-content'

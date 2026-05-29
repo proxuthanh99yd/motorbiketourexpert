@@ -1,6 +1,4 @@
-  const bikeDetailPopup = document.querySelectorAll('.item-hover-details')
   const bikeInfo = document.querySelectorAll('.bike-info')
-  const bikePopup = document.querySelector('.bike-popup')
 
   bikeInfo.forEach((item, index) => {
     var bikeThumbSwiper = new Swiper(item.querySelector('.bikeThumbSwiper'), {
@@ -29,39 +27,54 @@
     });
   })
 
-  const bikePopupFunction = (index) => {
+  const bikePopupFunction = (bikePopup, bikeInfoItems, index) => {
+    if (!bikePopup || !bikeInfoItems[index]) {
+      return
+    }
+
     bikePopup.classList.add('active')
-    bikeInfo[index].classList.add('active')
+    bikeInfoItems[index].classList.add('active')
   }
 
-  bikeDetailPopup.forEach((item, index) => {
-    item.addEventListener('click', () => {
-      bikePopupFunction(index)
+  document.querySelectorAll('.tour-prices-bikes-table-list').forEach((priceTable) => {
+    const bikePopup = priceTable.querySelector('.bike-popup')
+    const bikeInfoItems = bikePopup ? bikePopup.querySelectorAll('.bike-info') : []
+
+    priceTable.querySelectorAll('.item-hover-details').forEach((item, index) => {
+      item.addEventListener('click', () => {
+        bikePopupFunction(bikePopup, bikeInfoItems, index)
+      })
+    })
+
+    priceTable.querySelectorAll('.item-top-name button').forEach((item, index) => {
+      item.addEventListener('click', () => {
+        bikePopupFunction(bikePopup, bikeInfoItems, index)
+      })
     })
   })
 
-  const popUpCloseFuntion = () => {
+  const popUpCloseFuntion = (bikePopup) => {
+    if (!bikePopup) {
+      return
+    }
+
     bikePopup.classList.remove('active')
-    bikeInfo.forEach((itm, indx) => {
+    bikePopup.querySelectorAll('.bike-info').forEach((itm, indx) => {
       itm.classList.remove('active')
     })
   }
 
-  const bikePopupOverlay = document.querySelector('.bike-popup-overlay')
-  bikePopupOverlay.addEventListener('click', () => {
-    popUpCloseFuntion()
-  })
+  document.querySelectorAll('.bike-popup').forEach((bikePopup) => {
+    const bikePopupOverlay = bikePopup.querySelector('.bike-popup-overlay')
+    if (bikePopupOverlay) {
+      bikePopupOverlay.addEventListener('click', () => {
+        popUpCloseFuntion(bikePopup)
+      })
+    }
 
-  const popUpBtnClose = document.querySelectorAll('.bike-popup-close')
-  popUpBtnClose.forEach((item, index) => {
-    item.addEventListener('click', () => {
-      popUpCloseFuntion()
-    })
-  })
-
-  const topName = document.querySelectorAll('.item-top-name button')
-  topName.forEach((item, index) => {
-    item.addEventListener('click', () => {
-      bikePopupFunction(index)
+    bikePopup.querySelectorAll('.bike-popup-close').forEach((item, index) => {
+      item.addEventListener('click', () => {
+        popUpCloseFuntion(bikePopup)
+      })
     })
   })

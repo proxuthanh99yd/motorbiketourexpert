@@ -15,6 +15,6 @@
                 <path d="M4.16675 10H15.8334M15.8334 10L10.8334 5M15.8334 10L10.8334 15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
         </a>
-        <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/sign-road.svg" alt="">
+        <img src="/wp-content/uploads/2024/05/sign-road.svg" alt="">
     </div>
 </div>

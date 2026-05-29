@@ -174,13 +174,13 @@
 .galleryDestinationSwiper .swiper-button-next {
   top: auto;
   bottom: 0;
-  right: 45%;
+  right: 45% !important;
   z-index: 12;
 }
 .galleryDestinationSwiper .swiper-button-prev {
   top: auto;
   bottom: 0;
-  left: 45%;
+  left: 45% !important;
   z-index: 12;
 }
 .galleryDestinationSwiper .swiper-pagination {
@@ -240,6 +240,12 @@
   .gallery-top {
     flex-direction: column;
   }
+	.galleryDestinationSwiper .swiper-button-next{
+		right: 38% !important;
+	}
+	.galleryDestinationSwiper .swiper-button-prev{
+		left: 38% !important;
+	}
   .galley-top-left {
     flex-wrap: wrap;
   }
@@ -349,7 +355,7 @@
   }
   .galleryDestinationSwiper .swiper-pagination {
     font-size: 3.2rem;
-    bottom: 0;
+/*     bottom: 0; */
   }
   .let-ride-with-us .section-title {
     padding: 0 4.27rem;

@@ -1,6 +1,6 @@
 gsap.registerPlugin(ScrollTrigger);
 
-const contentHeading = document.querySelectorAll('.destinations-detail-content-right-detail h2')
+const contentHeading = document.querySelectorAll('.destinations-detail-content-right-detail h3')
 const tableContentPc = document.querySelector('.table-content.desktop .table-content-list')
 const tableContentMb = document.querySelector('.table-content.mobile .table-content-list')
 contentHeading.forEach((item, index) => {
@@ -95,7 +95,8 @@ contentHeading.forEach((item, index) => {
 
   const tourItemBtn = document.querySelectorAll('.tour-item-btn>div')
   const tourItemHover = document.querySelectorAll('.tourList-slide-info-img-hover')
-  const popularTourSlide = document.querySelectorAll('.all-tours-item')
+//   const popularTourSlide = document.querySelectorAll('.all-tours-item')
+  const popularTourSlide = document.querySelectorAll('.tourWithDestinationSwiper .swiper-slide')
 
   function myViewFunction(x) {
     if (x.matches) { // If media query matches

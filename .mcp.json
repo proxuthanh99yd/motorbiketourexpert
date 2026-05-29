@@ -1,0 +1,18 @@
+{
+    "mcpServers": {
+        "figma": {
+            "type": "http",
+            "url": "http://127.0.0.1:3845/mcp"
+        },
+        "wordpress": {
+            "command": "npx",
+            "args": ["-y", "@automattic/mcp-wordpress-remote@latest"],
+            "env": {
+                "WP_API_URL": "http://motorbiketourexpert.local/wp-json/mcp/mcp-adapter-default-server",
+                "WP_API_USERNAME": "ad_okhub",
+                "WP_API_PASSWORD": "d2Wv obxI YeB4 gQ9J 32XG NzfI",
+                "OAUTH_ENABLED": "false"
+            }
+        }
+    }
+}

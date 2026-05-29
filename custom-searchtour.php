@@ -87,6 +87,25 @@ function do_filter_tours()
         );
     }
 
+    if ($tax == "price") {
+        $args = array(
+            'post_type' => 'tour-guide', 
+            'meta_key' => 'tour_price', 
+            'orderby' => 'meta_value_num', 
+            'order' => $order, 
+            'page'           => $page,
+            'posts_per_page' => $posts_per_page,
+            'offset'         => $page == '' && $page == 1 ? 0 : ($page - 1) * $posts_per_page,
+            'meta_query' => array(
+                array(
+                    'key' => 'tour_price', 
+                    'type' => 'NUMERIC', 
+                    'compare' => 'EXISTS' 
+                )
+            )
+        );
+    }
+
     $qry = new WP_Query($args);
 
     ob_start();
@@ -131,7 +150,7 @@ function do_filter_tours()
                             <?php $postId =  get_the_ID(); ?>
                             <?php $level = wp_get_object_terms($postId, 'tour_level', array('fields' => 'names')); ?>
                             <span>
-                                <?php echo ($level[0]) ?>
+                                <?php if($level){echo ($level[0]);}else{echo("Chill Level Tours");} ?>
                             </span>
                         </div>
                     </div>
@@ -155,7 +174,7 @@ function do_filter_tours()
                         </svg>
                     </div>
                 </div>
-                <div class="tourList-slide-info-img-hover">
+                <div class="tourList-slide-info-img-hover" style="background: linear-gradient(180deg,rgba(0,0,0,0.7) 0%,rgba(0,0,0,0.70) 100%), url(<?php the_post_thumbnail_url() ?>); background-position: center; background-size: cover; background-repeat: no-repeat;">
                     <img data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg" /></noscript>
                     <div class="info-img-hover-header">
                         <p class="info-img-hover-header-title">
@@ -163,19 +182,31 @@ function do_filter_tours()
                         </p>
                         <div class="info-img-hover-header-price">
                             <span>From</span>
-                            <span><?= min_price_tour($tour) ? min_price_tour($tour) : '1000' ?> USD/Day</span>
+                            <?php
+                                $rows = get_field('tour_price');
+                                ?>
+                            <span><?php if ($rows) {echo $rows;
+                                                                } else {
+                                                                    echo "1000";
+                                                                } ?></span>
                         </div>
                     </div>
                     <div class="info-img-hover-sub">
                         <div class="info-img-hover-sub-item">
                             <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-12.svg" alt="">
                             <span>Duration:</span>
-                            <span> <?= $tour->number_day ?> Days / <?= $tour->number_day - 1 ?> Nights </span>
+                            <span> <?php if (get_field('duration')) {
+                                        echo esc_html(get_field('duration'));
+                                    } ?></span>
                         </div>
                         <div class="info-img-hover-sub-item">
                             <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="">
-                            <span>Tour level:</span>
-                            <span> <?= get_tour_level($tour) ?></span>
+                            <span> Tour Level: </span>
+                            <?php $postId =  get_the_ID(); ?>
+                            <?php $level = wp_get_object_terms($postId, 'tour_level', array('fields' => 'names')); ?>
+                            <span>
+                                <?php if($level){echo ($level[0]);}else{echo("Chill Level Tours");} ?>
+                            </span>
                         </div>
                     </div>
                     <div class="info-img-hover-main">
@@ -204,9 +235,13 @@ function do_filter_tours()
                         <div class="info-img-hover-main-destination">
                             <div>DESTINATIONS:</div>
                             <ol>
-                                <?php foreach ($tour->tour_details as $dt) : ?>
-                                    <li> <?= $dt['end_location'] ?? '' ?> </li>
-                                <?php endforeach; ?>
+                                <?php
+                                $rows = get_field('destination');
+                                if ($rows) {
+                                    foreach ($rows as $row) { ?>
+                                        <li><?php echo ($row['title']); ?> </li>
+                                <?php   }
+                                } ?>
                             </ol>
                         </div>
                     </div>
@@ -214,7 +249,10 @@ function do_filter_tours()
             </div>
 
         <?php endwhile;
-
+         echo '<div class="loader">';
+        echo '<div class="loading">';
+        echo '</div>';
+        echo '</div>';
         /**
          * Pagination
          */
@@ -227,7 +265,8 @@ function do_filter_tours()
     else :
         $response = [
             'status'  => 201,
-            'message' => __('Không có bài viết nào được tìm thấy', 'cm')
+            'message' => '<div style="height: 5rem">Không có bài viết nào được tìm thấy</div>' . '<div class="loader"><div class="loading"></div></div>'
+
         ];
 
     endif;
@@ -286,16 +325,38 @@ function filterContent()
         'message' => 'Something is wrong, please try again later ...',
         'content' => false,
         'titleBanner' => false,
+        'description' => false,
         'title' => false,
         'found'   => 0
     ];
 
     $our_tour = isset($_POST['params']['ourTour']) && $_POST['params']['ourTour'] ? $_POST['params']['ourTour'] : '';
     $term = get_term_by('name', $our_tour, 'our-tour');
-    $title = get_field('title', 'our-tour_' . $term->term_id);
-    $content = get_field('content', 'our-tour_' . $term->term_id);
+    $titles = get_field('title', 'our-tour_' . $term->term_id);
+    $contents = get_field('content', 'our-tour_' . $term->term_id);
+    
+    if($term->description != ""){
+        $contentBanner = $term->description;
+    }else{
+        $contentBanner = "Honda's motorcycle lineup encompasses a wide range of options, from sleek and nimble scooters to powerful and stylish sport bikes. Explore the open road with confidence on a Honda motorcycle";
+    }
+    
+    if($titles != ""){
+        $title = $titles;
+    }else{
+        $title = "VIETNAM MOTORBIKE TOURS";
+    }
+    
+    if($contents != ""){
+        $content = $contents;
+    }else{
+        $content = "As our lives revolve increasingly around material possessions, people are recognizing the significance of their overall well-being. This realization has led to a surge in the popularity of motorcycle tours in Vietnam among international travelers. These Vietnam motorbike tours offer efficient and convenient travel options, becoming a hot trend for motorcycle riders all over the world.
+                One of the remarkable advantages of these tours is the opportunity to immerse oneself in the natural wonders of Vietnam, fostering stress reduction and potentially transforming one’s perspective on life. Moreover, our local tour guides can take you on hidden paths, unveiling the enchanting secrets and allure of Vietnam. Embark on any of our motorcycle tours, and you will witness firsthand the astounding beauty of Vietnam. Join us, the Vietnam Motorbike Tour Expert, for an unforgettable adventure!";
+    }
+    
     $response['title'] = $title;
     $response['titleBanner'] = $term->name;
+    $response['description'] = $contentBanner;
     $response['content'] = $content;
     die(json_encode($response));
 }

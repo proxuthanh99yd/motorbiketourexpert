@@ -1,40 +1,40 @@
 document.addEventListener("DOMContentLoaded", () => {
-//   const topDestinationSlide = document.querySelectorAll(".topDestinationSwiper .swiper-slide");
-//   topDestinationSlide.forEach((item, index) => {
-//     item.querySelectorAll(".tour-info-thumbs>div").forEach((itm, indx) => {
-//       itm.addEventListener("click", () => {
-//         itm.classList.add("active");
-//         item.querySelector(".top-destinations-item-picture img").src =
-//           itm.querySelector("img").src;
-//         for (
-//           let i = 0;
-//           i < item.querySelectorAll(".tour-info-thumbs>div").length;
-//           i++
-//         ) {
-//           if (i != indx) {
-//             item
-//               .querySelectorAll(".tour-info-thumbs>div")
-//               [i].classList.remove("active");
-//           }
-//         }
-//       });
-//     });
-//   });
+  const topDestinationSlide = document.querySelectorAll(".topDestinationSwiper .swiper-slide");
+  topDestinationSlide.forEach((item, index) => {
+    item.querySelectorAll(".tour-info-thumbs>div").forEach((itm, indx) => {
+      itm.addEventListener("click", () => {
+        itm.classList.add("active");
+        item.querySelector(".top-destinations-item-picture img").src =
+          itm.querySelector("img").src;
+        for (
+          let i = 0;
+          i < item.querySelectorAll(".tour-info-thumbs>div").length;
+          i++
+        ) {
+          if (i != indx) {
+            item
+              .querySelectorAll(".tour-info-thumbs>div")
+              [i].classList.remove("active");
+          }
+        }
+      });
+    });
+  });
 
   // handle change map
   const imgMapChange = document.querySelector(".map-content > img");
   const listSpanMap = document.querySelectorAll(".map-content > a")
   const listMap = [
-    "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blSapa.svg",
-    "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blHaGiang.svg",
-    "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blCaoBang.svg",
-    "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blHaNoiC.svg",
-    "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blHue.svg",
-    "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blHoiAn.svg",
-    "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blTayNguyen.svg",
-    "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blHCM.svg",
-    "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blMekong.svg",
-    "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Property-1Group-1000004112-1.svg",
+    "/wp-content/uploads/2024/01/blSapa.svg",
+    "/wp-content/uploads/2024/01/blHaGiang.svg",
+    "/wp-content/uploads/2024/01/blCaoBang.svg",
+    "/wp-content/uploads/2024/01/blHaNoiC.svg",
+    "/wp-content/uploads/2024/01/blHue.svg",
+    "/wp-content/uploads/2024/01/blHoiAn.svg",
+    "/wp-content/uploads/2024/01/blTayNguyen.svg",
+    "/wp-content/uploads/2024/01/blHCM.svg",
+    "/wp-content/uploads/2024/01/blMekong.svg",
+    "/wp-content/uploads/2024/01/Property-1Group-1000004112-1.svg",
   ];
 
   const mapHover = document.querySelectorAll(".map-content > a");
@@ -186,23 +186,23 @@ document.addEventListener("click", (event) => {
 });
 
 // =========================================================================================================================================
-let topDestinationSwiper = new Swiper("#content-amazing", {
-	  pagination: {
-		el: ".swiper-pagination",
-		type: "progressbar",
-	  },
-	  breakpoints: {
-		0: {
-		  slidesPerView: 2,
-		  spaceBetween: 16,
-		},
-		768: {
-		  slidesPerView: 3,
-		  spaceBetween: 0,
-		  allowTouchMove: false,
-		},
-	  },
-	});
+// let topDestinationSwiper = new Swiper("#content-amazing", {
+// 	  pagination: {
+// 		el: ".swiper-pagination",
+// 		type: "progressbar",
+// 	  },
+// 	  breakpoints: {
+// 		0: {
+// 		  slidesPerView: 2,
+// 		  spaceBetween: 16,
+// 		},
+// 		768: {
+// 		  slidesPerView: 3,
+// 		  spaceBetween: 0,
+// 		  allowTouchMove: false,
+// 		},
+// 	  },
+// 	});
 
 
 

@@ -78,12 +78,20 @@
     color: #3D3D3D;
     text-decoration-line: underline;
 }
-.term-conditions-item-title h3{
+.term-conditions-item-title h2{
     color:#1A1A1A;
     font-size: 1.5rem;
     font-style: normal;
     font-weight: 800;
     line-height: 120%; /* 7.68rem */
+}
+
+@media screen and (min-width: 768px){
+	.term-conditions-item{
+		position: sticky;
+		top: 6rem;
+		background: #fff;
+	}
 }
 
 @media only screen and (max-width: 767px){
@@ -118,7 +126,7 @@
         width: 6.4rem;
         margin-right: 3.2rem;
     }
-    .term-conditions-item-title h3{
+    .term-conditions-item-title h2{
         font-size: 5.33333rem;
         letter-spacing: 0.01333rem;
     }
@@ -143,6 +151,7 @@
         margin-top: 3.2rem;
     }
 }
+
 
 @media screen and (min-width: 768px) and (max-width: 1023px){
 	.bread-crumb-text,

@@ -1990,4 +1990,32 @@
                 popupDis.style.transform = 'translateY(100%)';
             }
         })
+		
+		
+// 		fixed
+		document.addEventListener("DOMContentLoaded", function() {
+  const actions = document.querySelector(".book-tour-infomation-check");
+console.log(actions)
+  if (actions) {
+    let initialOffsetTop = actions.offsetTop;
+
+    window.addEventListener("scroll", function() {
+      let currentWindowWidth = window.innerWidth;
+      let currentScrollY = window.scrollY;
+
+      if (currentWindowWidth < 769 && currentScrollY >= initialOffsetTop) {
+        actions.classList.add("fixed-actions");
+      } else {
+        actions.classList.remove("fixed-actions");
+      }
+    });
+
+    window.addEventListener("resize", function() {
+      initialOffsetTop = actions.offsetTop;
+    });
+  } else {
+    console.error("Element with id 'tourDetailActions' not found");
+  }
+});
+		
     </script>

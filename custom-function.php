@@ -2,7 +2,7 @@
 // add js
 function devjs()
 {
-    wp_enqueue_script('devjs', get_stylesheet_directory_uri() . '/assets/js/dev.js', array(), '1.0.1', true);
+//     wp_enqueue_script('devjs', get_stylesheet_directory_uri() . '/assets/js/dev.js', array(), '1.0.4', true);
 }
 add_action('wp_enqueue_scripts', 'devjs');
 
@@ -74,9 +74,15 @@ function vb_filter_posts()
         echo '<div class="maybe-ydk-list">';
         while ($qry->have_posts()) : $qry->the_post(); ?>
 
-            <div class="maybe-ydk-item">
+<div class="maybe-ydk-item">
                 <a class="overlay-blogItem" href="<?php the_permalink() ?>"></a>
-                <img src="<?php the_post_thumbnail_url() ?>">
+					<?php 
+                        $alt_text = get_post_meta(get_post_thumbnail_id(), '_wp_attachment_image_alt', true);
+                        if (empty($alt_text)) {
+                            $alt_text = get_the_title(); // Sử dụng tiêu đề bài viết nếu không có alt text
+                        }
+                    ?>
+                <img src="<?php the_post_thumbnail_url() ?>" alt="<?php echo esc_attr($alt_text); ?>">
                 <div class="maybeYdk-category">
                     <div>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -85,16 +91,19 @@ function vb_filter_posts()
                         <?php echo get_the_date('j F Y'); ?>
                     </div>
                 </div>
-                <h3><a href="<?php the_permalink() ?>"><?php the_title(); ?></a></h3>
+                <p><a href="<?php the_permalink() ?>"><?php the_title(); ?></a></p>
                 <div class="maybe-ydk-item-hover">
                     <a href="<?php the_permalink() ?>">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                             <path d="M4.16675 10H15.8334M15.8334 10L10.8334 5M15.8334 10L10.8334 15" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg></a><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/sign-road.svg" alt="">
+                        </svg></a><img src="/wp-content/uploads/2024/05/sign-road.svg" alt="">
                 </div>
             </div>
     <?php endwhile;
-
+        echo '<div class="loader">';
+        echo '<div class="loading">';
+        echo '</div>';
+        echo '</div>';
         /**
          * Pagination
          */
@@ -110,7 +119,7 @@ function vb_filter_posts()
 
         $response = [
             'status'  => 201,
-            'message' => __('Không có bài viết nào được tìm thấy', 'cm')
+            'message' => __('There are no posts yet', 'cm')
         ];
 
         echo '</div>';
@@ -141,15 +150,22 @@ function vb_filter_posts_sc($atts)
             foreach ($terms as $term) {
             ?>
                 <div class="maybe-ydk-category-item">
-                    <a href="<?php echo get_term_link($term) ?>" data-filter="post-category" data-term="<?php echo $term->slug; ?>" data-page="1" class="item_category"><?php echo $term->name; ?></a>
+                    <a href="#" data-filter="post-category" data-term="<?php echo $term->slug; ?>" data-page="1" class="item_category"><h2>
+						<?php echo $term->name; ?>
+						</h2></a>
                 </div>
             <?php } ?>
             <div class="maybe-ydk-category-item">
-                <a data-term="all-terms" data-page="1" data-filter="post-category">View all</a>
+                <a class="all-term" data-term="all-terms" data-page="1" data-filter="post-category">View all</a>
             </div>
         </div>
 
-        <div id="blog-post"></div>
+        <div id="blog-post">
+                <?php echo do_shortcode("[allblog]"); ?>
+                <div class="loader">
+                    <div class="loading"></div>
+                </div>
+        </div>
     </div>
 
     <?php $result = ob_get_clean();
@@ -164,36 +180,37 @@ add_shortcode('ajax_filter_posts', 'vb_filter_posts_sc');
  */
 function vb_ajax_pager($query = null, $paged = 1)
 {
+    if (!$query) return;
 
-    if (!$query)
-        return;
-
+    $big = 999999999;
     $paginate = paginate_links([
-
-        'base'      => '%_%',
+        'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
         'type'      => 'array',
         'total'     => $query->max_num_pages,
-        'format'    => '#page=%#%',
+        'format'    => '?paged=%#%',
         'current'   => max(1, $paged),
-        'prev_text' => '<svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none"> <path d="M5.47544 0.285767L0.525391 5.00005L5.47544 9.71434" stroke="#9E1F63" stroke-width="0.600003"/> </svg>',
-        'next_text' => '<svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
-  <path d="M0.527344 9.71434L5.47739 5.00005L0.527344 0.285767" stroke="#9E1F63" stroke-width="0.600003"/>
-</svg>',
-        'mid_size' => 1,
-        'end_size' => 1
+        'prev_text' => '<svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M5.47544 0.285767L0.525391 5.00005L5.47544 9.71434" stroke="#9E1F63" stroke-width="0.600003"/></svg>',
+        'next_text' => '<svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none"><path d="M0.527344 9.71434L5.47739 5.00005L0.527344 0.285767" stroke="#9E1F63" stroke-width="0.600003"/></svg>',
+        'mid_size'  => 1,
+        'end_size'  => 1
     ]);
 
     if ($query->max_num_pages > 1) : ?>
 
         <div class="text-center">
-            <ul class="page-numbers pagination nav-pagination links text-center">
-                <?php
-                foreach ($paginate as $page) :
-                ?>
-                    <li><?php echo $page; ?></li>
+            <ul id="number-pages" class="page-numbers pagination nav-pagination links text-center">
+                <?php foreach ($paginate as $page) : ?>
+                    <li><?php echo preg_replace_callback(
+                        '/<a\b[^>]*href=["\']?([^"\']+)["\']?[^>]*>(.*?)<\/a>/i',
+                        function ($matches) {
+                            $page_number = preg_replace('/\D/', '', $matches[1]); // Lấy số trang từ href
+                            return '<span data-page="' . $page_number . '">' . $matches[2] . '</span>';
+                        },
+                        $page
+                    ); ?></li>
                 <?php endforeach; ?>
             </ul>
         </div>
 
-<?php endif;
+    <?php endif;
 }

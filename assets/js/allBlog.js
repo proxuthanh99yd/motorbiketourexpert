@@ -22,17 +22,48 @@ var maybeYdkSwiper = new Swiper(".maybeYdkSwiper", {
   })
 
   const blogCategories = document.querySelectorAll('.maybe-ydk-category-item')
-  blogCategories[blogCategories.length-1].classList.add('active')
-  blogCategories.forEach((item, index) => {
-    item.addEventListener('click', () => {
-      item.classList.add('active')
+  function getUrlParameter(name) {
+	  // Create a new URLSearchParams object using the current page URL
+	  var params = new URLSearchParams(window.location.search);
+
+	  // Get the value of the specified parameter
+	  return params.get(name);
+	}
+
+// Get the 'term' parameter from the URL
+	const paramSlug = getUrlParameter('term');
+if(!paramSlug){
+  	blogCategories[blogCategories.length-1].classList.add('active')
+	blogCategories.forEach(function(category,index) {
+		category.addEventListener('click', () => {
+		  category.classList.add('active')
+		  for(let i=0; i<blogCategories.length; i++){
+			if(i!=index){
+			  blogCategories[i].classList.remove('active')
+			}
+		  }
+		})	
+	});
+}else{
+	blogCategories.forEach(function(category,index) {
+    const anchor = category.querySelector('a');
+    if (anchor) {
+      const dataSrc = anchor.getAttribute('data-term');
+      if (dataSrc === paramSlug) {
+        blogCategories[index].classList.add('active');
+      }
+    }
+	category.addEventListener('click', () => {
+      category.classList.add('active')
       for(let i=0; i<blogCategories.length; i++){
         if(i!=index){
           blogCategories[i].classList.remove('active')
         }
       }
-    })
-  })
+    })	
+  });
+}
+  
 
   var topDestinationSwiper = new Swiper(".topDestinationSwiper", {
     navigation: {
@@ -60,7 +91,7 @@ var maybeYdkSwiper = new Swiper(".maybeYdkSwiper", {
     item.querySelectorAll('.tour-info-thumbs>div').forEach((itm, indx) => {
         itm.addEventListener('click', () => {
             itm.classList.add('active')
-            item.querySelector('.top-destinations-item-picture img').src = itm.querySelector('img').src
+            item.querySelector('.amazing-destination-item-picture img').src = itm.querySelector('img').src
             for(let i=0; i<item.querySelectorAll('.tour-info-thumbs>div').length; i++){
               if(i!=indx){
                 item.querySelectorAll('.tour-info-thumbs>div')[i].classList.remove('active')
@@ -118,12 +149,17 @@ var maybeYdkSwiper = new Swiper(".maybeYdkSwiper", {
             item.addEventListener('mouseenter', () => {
                 tourItemHover[index].style.visibility = 'visible'
                 tourItemHover[index].style.opacity = '1'
-                popularTourSlide[index].style.zIndex = '2'
+                if(popularTourSlide[index]){
+				   popularTourSlide[index].style.zIndex = '2'
+				 }
             })
             item.addEventListener('mouseleave', () => {
                 tourItemHover[index].style.visibility = 'hidden'
                 tourItemHover[index].style.opacity = '0'
-                popularTourSlide[index].style.zIndex = '1'
+				if(popularTourSlide[index]){
+					popularTourSlide[index].style.zIndex = '1'
+				}
+                
             })
         })
     }

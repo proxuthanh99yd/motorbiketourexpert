@@ -11,6 +11,10 @@ contentHeading.forEach((item, index) => {
       trigger: item,
       start: "top top+=150",
       onEnter: (self) => {
+        const listTocItem = document.querySelector(".table-content-list")
+//         if(index -1 >= 0){
+//           listTocItem.style.transform = `translateY(${tableContentItem[index - 1].scrollHeight}px)`
+//         }
         tableContentItem[index].classList.add("active")
         for(let i=0; i<contentHeading.length; i++){
           if(i!=index){
@@ -98,12 +102,17 @@ contentHeading.forEach((item, index) => {
             item.addEventListener('mouseenter', () => {
                 tourItemHover[index].style.visibility = 'visible'
                 tourItemHover[index].style.opacity = '1'
-                popularTourSlide[index].style.zIndex = '2'
+                if(popularTourSlide[index]){
+					popularTourSlide[index].style.zIndex = '2'
+				}
             })
             item.addEventListener('mouseleave', () => {
                 tourItemHover[index].style.visibility = 'hidden'
                 tourItemHover[index].style.opacity = '0'
-                popularTourSlide[index].style.zIndex = '1'
+				if(popularTourSlide[index]){
+					popularTourSlide[index].style.zIndex = '1'
+				}
+                
             })
         })
     }

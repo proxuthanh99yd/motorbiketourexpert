@@ -5,12 +5,15 @@
 * 
 * Displays the Home Template of the tourList-category-title section-title.
 */
-wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css');
-wp_enqueue_style('tourGuide', get_theme_file_uri() . '/assets/css/tourGuide.css');
+// wp_enqueue_style('global', get_stylesheet_directory_uri() . '/assets/css/global.css', array(), '1.0.13', 'all');
+// wp_enqueue_style('tourGuide', get_theme_file_uri() . '/assets/css/tourGuide.css');
 get_header();
 ?>
 
 <style>
+	.tour-guide-description{
+		width: 100%;	
+	}
 	.amazingDestinationSwiper .position-btn-mb {
 		flex-shrink: 0;
 		width: 11.73333rem;
@@ -26,7 +29,21 @@ get_header();
 		right: 6.4rem;
 		bottom: 6.4rem;
 	}
+	.tour-guide-item{
+		display: flex;
+		flex-direction: column;
+		align-items:center;
+	}
+	.tour-guide-right-content p img {
+		width: 33rem;
+        height: 19rem;
+		object-fit: cover;
+	}
 	@media screen and (max-width: 767px){
+		.tour-guide-right-content p img{
+			width: 100%;
+			height: 50rem;
+		}
 		.info-img-hover-main .info-img-hover-main-highlight p {
 			font-size: 3.7333rem;
 			color: #262626;
@@ -38,6 +55,9 @@ get_header();
 		.tour-item-btn > button a svg{
 			display: none;
 		}
+		.tour-item-btn > button:nth-last-child(2){
+			background: #f96515;
+		}
 	}
 	@media screen and (min-width : 768px){
 		.vietnam-motor-slide > p > img {
@@ -45,7 +65,7 @@ get_header();
 			height: 18.30488rem;
 		}
 		.vietnam-motor-slide > p > img:first-child{
-			margin-right: 0.12rem;
+/* 			margin-right: 0.12rem; */
 		}
 	}
 	@media screen and (min-width : 768px) and (max-width: 1023px){
@@ -81,7 +101,7 @@ get_header();
 </div>
 <div class="breadcrumb">
 	<div class="box-container">
-		<span class="bread-crumb-text"><a href="/">Vietnam Motorbike Tour Expert</a></span>
+		<span class="bread-crumb-text"><a href="/">Vietnam Motorbike Tours</a></span>
 		<span class="bread-crumb-link">/ Tour guide</span>
 	</div>
 </div>
@@ -95,19 +115,29 @@ get_header();
 				<?php
 				$categories = get_terms([
 					'taxonomy' => 'our-tour',
-					'hide_empty' => false
+					'hide_empty' => false,
+					'meta_query' => array(
+						array(
+							'key'   => 'show_menu',
+							'value' => '1',
+							'compare' => '==',
+						)
+					),
 				]);
+
 				foreach ($categories as $cat) {
-				?>
-				<span>
-					<a href=""> 
-						<?php echo $cat->name;?>
-						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-							<path d="M6.66797 5.33366L9.33464 8.00033L6.66797 10.667" stroke="#262626" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
-						</svg>
-					</a> 
-				</span>
-				<?php } ?>
+			?>
+    <span>
+        <a href="/<?php echo htmlspecialchars($cat->slug, ENT_QUOTES, 'UTF-8'); ?>"> 
+            <?php echo htmlspecialchars($cat->name, ENT_QUOTES, 'UTF-8'); ?>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M6.66797 5.33366L9.33464 8.00033L6.66797 10.667" stroke="#262626" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a> 
+    </span>
+    <?php
+}
+?>
 			</div>
 		</div>
 		<div class="tour-guide-left-item">
@@ -122,11 +152,12 @@ get_header();
 					'posts_per_page' => 3,
 					'orderby' => 'date',
 					'order' => 'DESC',
-					'tax_query' => array(
+					'tax_query'      => array(
+						'relation' => 'AND', 
 						array(
-							'taxonomy' => 'tour_level',
-							'terms' => 'popular',
-							'field' => 'slug',
+							'taxonomy' => 'popular',
+							'terms'    => 'yes',
+							'field'    => 'slug',
 						)
 					),
 				);
@@ -145,7 +176,7 @@ get_header();
 					<div class="popular-tour-item-right">
 						<h3> <a href="<?php the_permalink() ?>"> <?php the_title() ?> </a> </h3>
 						<span>
-							<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1.svg" alt="">
+							<img loading="lazy" src="/wp-content/uploads/2024/05/Group-1.svg" alt="">
 							<?php echo esc_html(get_field('duration')); ?>
 						</span>
 					</div>
@@ -155,7 +186,7 @@ get_header();
 				endwhile;
 				wp_reset_postdata(); ?>
 				<?php else : ?>
-				<p><?php _e('Chưa có bài viết nào', 'flatsome'); ?></p>
+				<p><?php _e('There are no tours available', 'flatsome'); ?></p>
 				<?php endif;
 				?>
 			</div>
@@ -247,63 +278,7 @@ get_header();
 	<div class="swiper allToursPopularTOurSwiper">
 		<div class="swiper-pagination"></div>
 		<div class="swiper-wrapper">
-			<?php foreach (get_list_popular_tour() as $tour) : ?>
-			<div class="swiper-slide all-tours-item">
-				<div class="tourList-slide-info">
-					<div class="tourList-slide-info-img">
-						<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/Frame-12.png" alt="">
-					</div>
-					<div class="tour-item-price"> From <span> <?= min_price_tour($tour) ? min_price_tour($tour) : '1000' ?> USD/Day </span> </div>
-					<h3 class="tour-item-title"> <a href="/tour/<?= $tour->post_name; ?>"> <?= $tour->post_title ?> </a> </h3>
-					<div class="tour-info-list">
-						<div class="tour-info-detail-item">
-							<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1.svg">
-							<span> Duration: </span>
-							<span> <?= $tour->number_day ?> days / <?= $tour->number_day - 1 ?> nights </span>
-						</div>
-						<div class="tour-info-detail-item">
-							<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Component-147.svg">
-
-							<span> Destinations: </span>
-							<span>
-
-								<?=
-	get_short_destination($tour)
-								?>
-							</span>
-						</div>
-						<div class="tour-info-detail-item">
-							<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD.svg">
-							<span> Tour Level: </span>
-							<span> <?= get_tour_level($tour) ?> </span>
-						</div>
-					</div>
-
-				</div>
-				<div class="tour-item-btn">
-					<button class="book-tour-btn-g btn-global">
-						BOOK NOW &nbsp; <span>+</span>
-					</button>
-					<button class="details-btn btn-global">
-						<a href="/tour/<?= $tour->post_name; ?>">
-                                    Details &nbsp;
-				<svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-  <path d="M4.08398 8H13.4173M13.4173 8L9.41732 4M13.4173 8L9.41732 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-                                </a>
-					</button>
-
-					<div>
-						<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
-							<path d="M3.63845 12.5565C5.19545 14.1044 7.91084 16.2499 11.0002 16.2499C14.0895 16.2499 16.8043 14.1044 18.3614 12.5565C18.772 12.1482 18.978 11.9434 19.1088 11.5426C19.202 11.2566 19.202 10.7434 19.1088 10.4574C18.978 10.0566 18.772 9.85174 18.3613 9.44347C16.8043 7.89557 14.0895 5.75 11.0002 5.75C7.91084 5.75 5.19545 7.89557 3.63845 9.44347C3.2275 9.85202 3.022 10.0564 2.8912 10.4574C2.79791 10.7434 2.79791 11.2566 2.8912 11.5426C3.022 11.9436 3.22749 12.1479 3.63845 12.5565Z" stroke="#262626" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-							<path d="M9.25 11C9.25 11.9665 10.0335 12.75 11 12.75C11.9665 12.75 12.75 11.9665 12.75 11C12.75 10.0335 11.9665 9.25 11 9.25C10.0335 9.25 9.25 10.0335 9.25 11Z" stroke="#262626" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-						</svg>
-					</div>
-				</div>
-
-
-			</div>
-			<?php endforeach; ?>
+			<?php echo do_shortcode("[the_most_popular_tour]"); ?>
 		</div>
 		<div class="swiper-button-next btn-swiper-global">
 			<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -318,64 +293,7 @@ get_header();
 		
 	</div>
 	<div class="slide-item-hover">
-		<?php foreach (get_list_popular_tour() as $tour) : ?>
-		<div class="tourList-slide-info-img-hover">
-			<img loading="lazy" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg"><noscript><img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg" /></noscript>
-			<div class="info-img-hover-header">
-				<p class="info-img-hover-header-title">
-					<?= $tour->post_title  ?> </p>
-				<div class="info-img-hover-header-price">
-					<span>From</span>
-					<span><?= min_price_tour($tour) ? min_price_tour($tour) : '1000' ?> USD</span>
-				</div>
-			</div>
-			<div class="info-img-hover-sub">
-				<div class="info-img-hover-sub-item">
-					<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-12.svg" alt="">
-					<span>Duration:</span>
-					<span> <?= $tour->number_day ?> Days / <?= $tour->number_day - 1 ?> Nights </span>
-				</div>
-				<div class="info-img-hover-sub-item">
-					<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="">
-					<span>Tour level:</span>
-					<span>&gt; <?= get_tour_level($tour) ?></span>
-				</div>
-			</div>
-			<div class="info-img-hover-main">
-				<div class="info-img-hover-main-highlight">
-                            <div>HIGHLIGHT</div>
-                            <!--                             <?= get_tour_highlight($tour) ?> -->
-                            <?php
-                            $highlights = get_field('highlight');
-                            if ($highlights) {
-                                foreach ($highlights as $tour) {
-                            ?>
-                                    <p>
-                                        <?php echo ($tour['content']); ?>
-                                    </p>
-                                <?php }
-                            } else {
-                                ?>
-                                <p>- Off the beaten track</p>
-                                <p>- Motobike tour with local driver</p>
-                                <p>- Meeting more friend long life</p>
-                                <p>- Try Vietnam cuisine</p>
-                                <p>- Meditation/ swimming on waterfall</p>
-                                <p>- Family Dinner and more</p>
-                            <?php
-                            } ?>
-                        </div>
-				<div class="info-img-hover-main-destination">
-					<div>DESTINATIONS:</div>
-					<ol>
-						<?php foreach ($tour->tour_details as $dt) : ?>
-						<li> <?= $dt['end_location'] ?? '' ?> </li>
-						<?php endforeach; ?>
-					</ol>
-				</div>
-			</div>
-		</div>
-		<?php endforeach; ?>
+		<?php echo do_shortcode("[the_most_popular_tour_hover]"); ?>
 	</div>
 </div>
 <div class="amazing-destinations">
@@ -416,13 +334,22 @@ get_header();
 						</div>
 					</div>
 					<div class="amazing-destination-item-info-2">
+					    <?php
+						        $lng = get_field('lng');
+                                $lat = get_field('lat');
+                                $weater = get_weather_data($lat, $lng);
+                                $max_temp = $weater['temp_max']?? "0";
+                                $min_temp = $weater['temp_min']?? "0";
+                                
+                                $rain_max = $weater['rain'] ?? "0";
+						    ?>
 						<div>
-							<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/degree.svg">
-							<span>27-32 degree</span>
+							<img loading="lazy" src="/wp-content/uploads/2023/11/degree.svg">
+							<span><?php echo $max_temp ?>-<?php echo $min_temp ?> degree</span>
 						</div>   
 						<div>
-							<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/cloud-2.svg">
-							<span>65 - 80 mm</span>
+							<img loading="lazy" src="/wp-content/uploads/2023/11/cloud-2.svg">
+							<span><?php echo $rain_max ?> mm</span>
 						</div>  
 						<div class="position-btn-mb">
 							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 16 18" fill="none">
@@ -452,10 +379,11 @@ get_header();
 	</div>
 	<button class="btn-global">SEE MORE</button>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
-<script src="<?php echo get_theme_file_uri() . '/assets/js/tourGuide.js'; ?>"> </script>
+<script src="<?php echo get_theme_file_uri() . '/assets/js/tourGuide.js?v=1.0'; ?>"> </script>
+
 <?php
 get_footer();
 ?>

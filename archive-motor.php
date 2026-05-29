@@ -4,6 +4,11 @@ wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css');
 get_header();
 ?>
 <style>
+	@media screen and (min-width: 768px){
+		.ourMotobikeSwiper .swiper-slide{
+			width: 50%;
+		}
+	}
 	#ourbike{
 		position: relative;
 		width: 100%;
@@ -602,7 +607,7 @@ get_header();
 		display: inline-block;
 		width: 1.25rem;
 		height: 1.25rem;
-		background: url('https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/Circle_Check.svg');
+		background: url('/wp-content/uploads/2024/05/Circle_Check-1.svg');
 		background-repeat: no-repeat;
 		background-position: center center;
 		background-size: contain;
@@ -972,7 +977,7 @@ get_header();
 </div>
 <section id="slide-bikes">
 	<div class="title">
-		<span><a href="/">Vietnam Motorbike Tour Expert &nbsp; /</a></span>
+		<span><a href="/">Vietnam Motorbike Tours &nbsp; /</a></span>
 		<span>&nbsp; Our bikes</span>
 	</div>
 	<div class="our-other-models">
@@ -982,13 +987,13 @@ get_header();
 					<div class="our-motobike-slide-left">
 						<div class="our-motobike-slide-title">
 							<div class="item-image-our-motobike">
-								<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/ourmtblogo.svg">
+								<img src="/wp-content/uploads/2024/03/ourmtblogo.svg">
 							</div>
 							<h3>HONDA CRF 300L</h3>
 						</div>
 						<div class="our-motobike-slide-picture">
-							<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/image-22.png">
-							<img class="our-motobike-slide-picture-hover" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/omtkimg.jpg">
+							<img src="/wp-content/uploads/2024/01/image-22-1.png">
+							<img class="our-motobike-slide-picture-hover" src="/wp-content/uploads/2024/05/omtkimg.webp">
 						</div>
 					</div>
 					<div class="our-motobike-slide-right">
@@ -1038,13 +1043,13 @@ get_header();
 					<div class="our-motobike-slide-left">
 						<div class="our-motobike-slide-title">
 							<div class="item-image-our-motobike">
-								<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/ourmtblogo.svg">
+								<img src="/wp-content/uploads/2024/03/ourmtblogo.svg">
 							</div>
 							<h3>HONDA CRF 300L</h3>
 						</div>
 						<div class="our-motobike-slide-picture">
-							<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/image-22.png">
-							<img class="our-motobike-slide-picture-hover" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/omtkimg.jpg">
+							<img src="/wp-content/uploads/2024/01/image-22-1.png">
+							<img class="our-motobike-slide-picture-hover" src="/wp-content/uploads/2024/05/omtkimg.webp">
 						</div>
 					</div>
 					<div class="our-motobike-slide-right">
@@ -1094,13 +1099,13 @@ get_header();
 					<div class="our-motobike-slide-left">
 						<div class="our-motobike-slide-title">
 							<div class="item-image-our-motobike">
-								<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/ourmtblogo.svg">
+								<img src="/wp-content/uploads/2024/03/ourmtblogo.svg">
 							</div>
 							<h3>HONDA CRF 300L</h3>
 						</div>
 						<div class="our-motobike-slide-picture">
-							<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/image-22.png">
-							<img class="our-motobike-slide-picture-hover" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/omtkimg.jpg">
+							<img src="/wp-content/uploads/2024/01/image-22-1.png">
+							<img class="our-motobike-slide-picture-hover" src="/wp-content/uploads/2024/05/omtkimg.webp">
 						</div>
 					</div>
 					<div class="our-motobike-slide-right">
@@ -1150,13 +1155,13 @@ get_header();
 					<div class="our-motobike-slide-left">
 						<div class="our-motobike-slide-title">
 							<div class="item-image-our-motobike">
-								<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/ourmtblogo.svg">
+								<img src="/wp-content/uploads/2024/03/ourmtblogo.svg">
 							</div>
 							<h3>HONDA CRF 300L</h3>
 						</div>
 						<div class="our-motobike-slide-picture">
-							<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/omtkimg.jpg">
-							<img class="our-motobike-slide-picture-hover" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/image-22.png">
+							<img src="/wp-content/uploads/2024/05/omtkimg.webp">
+							<img class="our-motobike-slide-picture-hover" src="/wp-content/uploads/2024/01/image-22-1.png">
 						</div>
 					</div>
 					<div class="our-motobike-slide-right">
@@ -1226,7 +1231,7 @@ get_header();
 
 		<div class="list-bike">
 			<div class="bike-item">
-				<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/image-22.png" alt="bike">
+				<img src="/wp-content/uploads/2024/01/image-22-1.png" alt="bike">
 				<span class="name">HondaXR150L</span>
 				<div class="close-btn">
 					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -1250,7 +1255,7 @@ get_header();
 			</div>
 
 			<div class="bike-item">
-				<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/image-22.png" alt="bike">
+				<img src="/wp-content/uploads/2024/01/image-22-1.png" alt="bike">
 				<span class="name">HondaXR150L</span>
 				<div class="close-btn">
 					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -1274,7 +1279,7 @@ get_header();
 			</div>
 
 			<div class="bike-item">
-				<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/image-22.png" alt="bike">
+				<img src="/wp-content/uploads/2024/01/image-22-1.png" alt="bike">
 				<span class="name">HondaXR150L</span>
 				<div class="close-btn">
 					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -1302,7 +1307,7 @@ get_header();
 	<div class="popup-bike">
 		<div>
 			<div class="bike-item-popup">
-				<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/image-22.png" alt="bike">
+				<img src="/wp-content/uploads/2024/01/image-22-1.png" alt="bike">
 				<div class="name">HondaXR150L</div>
 				<div class="switch_item_box">
 					<div class="switch_icon">
@@ -1313,7 +1318,7 @@ get_header();
 				</div>
 			</div>
 			<div class="bike-item-popup">
-				<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/image-22.png" alt="bike">
+				<img src="/wp-content/uploads/2024/01/image-22-1.png" alt="bike">
 				<div class="name">HondaXR150L</div>
 				<div class="switch_item_box">
 					<div class="switch_icon">
@@ -1324,7 +1329,7 @@ get_header();
 				</div>
 			</div>
 			<div class="bike-item-popup">
-				<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/image-22.png" alt="bike">
+				<img src="/wp-content/uploads/2024/01/image-22-1.png" alt="bike">
 				<div class="name">HondaXR150L</div>
 				<div class="switch_item_box">
 					<div class="switch_icon">
@@ -1386,62 +1391,7 @@ get_header();
 	<div class="let-ride-with-us-slide">
 		<div class="swiper letRideSwiper swiper-initialized swiper-horizontal swiper-backface-hidden">
 			<div class="swiper-wrapper">
-				<?php foreach (get_list_popular_tour() as $tour) : ?>
-				<div class="swiper-slide all-tours-item">
-					<div class="tourList-slide-info">
-						<div class="tourList-slide-info-img">
-							<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/Frame-12.png" alt="">
-						</div>
-						<div class="tour-item-price"> From <span> <?= min_price_tour($tour) ?> USD/Day </span> </div>
-						<h3 class="tour-item-title"> <a href="/" target="_blank"> <?= $tour->post_title ?> </a> </h3>
-						<div class="tour-info-list">
-							<div class="tour-info-detail-item">
-								<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1.svg">
-								<span> Duration: </span>
-								<span> <?= $tour->number_day ?> days / <?= $tour->number_day - 1 ?> nights </span>
-							</div>
-							<div class="tour-info-detail-item">
-								<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Component-147.svg">
-
-								<span> Destinations: </span>
-								<span>
-
-									<?=
-	get_short_destination($tour)
-									?>
-								</span>
-							</div>
-							<div class="tour-info-detail-item">
-								<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD.svg">
-								<span> Tour Level: </span>
-								<span> <?= get_tour_level($tour) ?> </span>
-							</div>
-						</div>
-
-					</div>
-					<div class="tour-item-btn">
-						<button class="book-tour-btn-g btn-global">
-							<a href="/" target="_blank">
-								Book now
-							</a>
-						</button>
-						<button class="details-btn btn-global">
-							<a href="/" target="_blank">
-								Details
-							</a>
-						</button>
-
-						<div>
-							<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
-								<path d="M3.63845 12.5565C5.19545 14.1044 7.91084 16.2499 11.0002 16.2499C14.0895 16.2499 16.8043 14.1044 18.3614 12.5565C18.772 12.1482 18.978 11.9434 19.1088 11.5426C19.202 11.2566 19.202 10.7434 19.1088 10.4574C18.978 10.0566 18.772 9.85174 18.3613 9.44347C16.8043 7.89557 14.0895 5.75 11.0002 5.75C7.91084 5.75 5.19545 7.89557 3.63845 9.44347C3.2275 9.85202 3.022 10.0564 2.8912 10.4574C2.79791 10.7434 2.79791 11.2566 2.8912 11.5426C3.022 11.9436 3.22749 12.1479 3.63845 12.5565Z" stroke="#262626" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-								<path d="M9.25 11C9.25 11.9665 10.0335 12.75 11 12.75C11.9665 12.75 12.75 11.9665 12.75 11C12.75 10.0335 11.9665 9.25 11 9.25C10.0335 9.25 9.25 10.0335 9.25 11Z" stroke="#262626" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-							</svg>
-						</div>
-					</div>
-
-
-				</div>
-				<?php endforeach; ?>
+				<?php echo do_shortcode("[let_ride_with_us_tour]"); ?>
 			</div>
 			<div class="swiper-button-next btn-swiper-global" tabindex="0" role="button" aria-label="Next slide" aria-controls="swiper-wrapper-14bc9acf53d4a9110" aria-disabled="false">
 				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -1456,53 +1406,10 @@ get_header();
 			<div class="swiper-pagination"></div>
 			<span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
 		<div class="slide-item-hover">
-			<?php foreach (get_list_popular_tour() as $tour) : ?>
-			<div class="tourList-slide-info-img-hover">
-				<img data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/bg.jpg" alt="" class="info-img-hover-bg" /></noscript>
-				<div class="info-img-hover-header">
-					<p class="info-img-hover-header-title">
-						<?= $tour->post_title  ?> </p>
-					<div class="info-img-hover-header-price">
-						<span>From</span>
-						<span><?= min_price_tour($tour) ?> USD/Day</span>
-					</div>
-				</div>
-				<div class="info-img-hover-sub">
-					<div class="info-img-hover-sub-item">
-						<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-12.svg" alt="">
-						<span>Duration:</span>
-						<span> <?= $tour->number_day ?> Days / <?= $tour->number_day - 1 ?> Nights </span>
-					</div>
-					<div class="info-img-hover-sub-item">
-						<img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="">
-						<span>Tour level:</span>
-						<span>&gt; <?= get_tour_level($tour) ?></span>
-					</div>
-				</div>
-				<div class="info-img-hover-main">
-					<div class="info-img-hover-main-highlight">
-						<div>HIGHLIGHT</div>
-						<?= get_tour_highlight($tour) ?>
-					</div>
-					<div class="info-img-hover-main-destination">
-						<div>DESTINATIONS:</div>
-						<ol>
-							<?php foreach ($tour->tour_details as $dt) : ?>
-							<li> <?= $dt['end_location'] ?? '' ?> </li>
-							<?php endforeach; ?>
-						</ol>
-					</div>
-				</div>
-			</div>
-			<?php endforeach; ?>
+			<?php echo do_shortcode("[let_ride_with_us_tour_hover]"); ?>
 		</div>
 	</div>
 </div>
-
-
-
-
-
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 

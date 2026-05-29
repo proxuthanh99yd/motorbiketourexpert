@@ -59,7 +59,7 @@ var allTourPopularTourSwiper = new Swiper(".letRideSwiper", {
       slidesPerView: 1.2,
       spaceBetween: 16,
       pagination: {
-        el: ".swiper-pagination",
+        el: ".letRideSwiper .swiper-pagination",
         type: "progressbar",
       },
     },
@@ -228,3 +228,17 @@ collapseRv.addEventListener("click", () => {
 			  var firstScriptTag = document.getElementsByTagName('script')[0];
 			  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 	})
+
+// 	 handle see more & collapse cuối bài
+	
+	const btnSeeMoreBdt = document.querySelector(".bike-info-content-reviews button")
+	const contentReview = document.querySelector(".bike-info-content-reviews-text")
+	console.log(parseFloat(getComputedStyle(document.documentElement).fontSize) * 2.7)
+	if(btnSeeMoreBdt){
+		if(contentReview.scrollHeight > 3 * parseFloat(getComputedStyle(document.documentElement).fontSize)){
+			btnSeeMoreBdt.style.display = 'flex'
+		}else{
+			btnSeeMoreBdt.style.display = 'none'
+		}
+	}
+	

@@ -6,8 +6,9 @@
 * Displays the Home Template of the tourList-category-title section-title.
 */
 
-wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css');
-wp_enqueue_style('tourPrices', get_theme_file_uri() . '/assets/css/tourPrices.css');
+// wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css');
+// wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css', array(), '1.0.12');
+// wp_enqueue_style('tourPrices', get_theme_file_uri() . '/assets/css/tourPrices.css');
 get_header();
 ?>
 
@@ -16,30 +17,33 @@ get_header();
 	.bikes-specifications li::before{
 		display: flex;
 		flex-shrink: 0;
-		background-image:url(https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Circle_Check-1.svg);
+		background-image:url(/wp-content/uploads/2024/05/Circle_Check.svg);
 		background-repeat: no-repeat;
 		position: relative;
 		top: 10%;
 		margin-right: 0.1rem;
 	}
-	
+	.tour-prices-right-title{
+		width: 100%;
+		text-align: center;
+	}
 /* 	.tour-prices-bikes-table-title strong{
 		color : #262626;
 	} */
 	.tour-prices-left-item-title.our-tour{
-		background-image: url(https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/titleTourGuide-1.jpg);
+		background-image: url(/wp-content/uploads/2024/05/bg_our_tour.png);
 		background-repeat: no-repeat;
 		background-position: center;
     	background-size: cover;
 	}
 	.tour-prices-left-item-title.popular-tour{
-   		background-image: url(https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/ppt-1.jpg);
+   		background-image: url(/wp-content/uploads/2024/05/bg_pp_tour.jpg);
 		background-repeat: no-repeat;
 		background-position: center;
     	background-size: cover;
 	}
 	.tour-prices-left-item-title.top-destinations{
-		background-image: url(https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/topdes-1.jpg);
+		background-image: url(/wp-content/uploads/2024/05/bg_des.jpg);
 		background-repeat: no-repeat;
 		background-position: center;
     	background-size: cover;
@@ -51,12 +55,6 @@ get_header();
 		border-top: 0;
 		border-right: 0;
 	}
-/* 	@media screen and (min-width: 768px){
-		.tour-prices-info-item{
-			position: sticky;
-			top: 3rem;
-		}
-	} */
 	
 	@media screen and (max-width: 767px){
 		.bikes-specifications li::before {
@@ -165,11 +163,11 @@ get_header();
 		cursor: pointer;
 	}
 </style>
-
-<div class="child-page-banner banner-trigger">
-			<?php 
-				$banner = get_field('banner');
-			?>
+<?php 
+	$banner = get_field('banner');
+?>
+<div class="child-page-banner banner-trigger" style="background-image: url(<?php echo ($banner['background']); ?>)">
+			
             <div class="child-page-banner-overlay">
             </div>
             <div class="child-page-banner-container">
@@ -183,7 +181,7 @@ get_header();
         </div>
         <div class="breadcrumb">
             <div class="box-container">
-                <span class="bread-crumb-text"><a href="/">Vietnam Motorbike Tour Expert</a></span>
+                <span class="bread-crumb-text"><a href="/">Vietnam Motorbike Tours</a></span>
                 <span class="bread-crumb-link">/ Tour prices</span>
             </div>
         </div>
@@ -194,22 +192,32 @@ get_header();
                         <h3> OUR TOUR </h3>
                     </div>
                     <div class="tour-prices-left-item-text">
-						<?php
-                            $categories = get_terms([
-                                'taxonomy' => 'our-tour',
-                                'hide_empty' => false
-                            ]);
-                            foreach ($categories as $cat) {
-                        ?>
-                        <span>
-                            <a href=""> 
-                                <?php echo $cat->name;?>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                    <path d="M6.66797 5.33366L9.33464 8.00033L6.66797 10.667" stroke="#262626" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </a> 
-                        </span>
-                       <?php } ?>
+				<?php
+$categories = get_terms([
+    'taxonomy' => 'our-tour',
+    'hide_empty' => false,
+    'meta_query' => array(
+        array(
+            'key'   => 'show_menu',
+            'value' => '1',
+            'compare' => '==',
+        )
+    ),
+]);
+
+foreach ($categories as $cat) {
+    ?>
+    <span>
+        <a href="/<?php echo htmlspecialchars($cat->slug, ENT_QUOTES, 'UTF-8'); ?>"> 
+            <?php echo htmlspecialchars($cat->name, ENT_QUOTES, 'UTF-8'); ?>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M6.66797 5.33366L9.33464 8.00033L6.66797 10.667" stroke="#262626" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a> 
+    </span>
+    <?php
+}
+?>
                     </div>
                 </div>
                 
@@ -227,8 +235,8 @@ get_header();
 					'order' => 'DESC',
 					'tax_query' => array(
 						array(
-							'taxonomy' => 'tour_level',
-							'terms' => 'popular',
+							'taxonomy' => 'popular',
+							'terms' => 'yes',
 							'field' => 'slug',
 						)
 					),
@@ -248,7 +256,7 @@ get_header();
 					<div class="popular-tour-item-right">
 						<h3> <a href="<?php the_permalink() ?>"> <?php the_title() ?> </a> </h3>
 						<span>
-							<img loading="lazy" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-1.svg" alt="">
+							<img loading="lazy" src="/wp-content/uploads/2024/05/Group-1.svg" alt="">
 							<?php echo esc_html(get_field('duration')); ?>
 						</span>
 					</div>
@@ -258,7 +266,7 @@ get_header();
 				endwhile;
 				wp_reset_postdata(); ?>
 				<?php else : ?>
-				<p><?php _e('Chưa có bài viết nào', 'flatsome'); ?></p>
+				<p><?php _e('There are no tours available', 'flatsome'); ?></p>
 				<?php endif;
 				?>
 			</div>
@@ -330,10 +338,10 @@ get_header();
                                     (USD/day/rider)</span>
                             </div>
                             <div class="heading-table-bottom">
-                                <span>1 rider</span>
-                                <span>2 rider</span>
-                                <span>3 rider</span>
-                                <span>>3 rider</span>
+                                <span>Group of 1 rider</span>
+								<span>Group of 2 riders</span>
+								<span>Group of 3 riders</span>
+								<span>Group from 4 riders +</span>
                             </div>
                         </div>
 						<?php
@@ -380,15 +388,15 @@ get_header();
                                     <span>$<?php echo $price['one_rider']; ?>/Day</span>
                                 </div>
                                 <div class="group-size-detail">
-                                    <span> 2 rider </span>
+                                    <span> 2 riders </span>
                                     <span>$<?php echo $price['two_rider']; ?>/Day</span>
                                 </div>
                                 <div class="group-size-detail">
-                                    <span> 3 rider </span>
+                                    <span> 3 riders </span>
                                     <span>$<?php echo $price['three_rider']; ?>/Day</span>
                                 </div>
                                 <div class="group-size-detail">
-                                    <span> > 3 rider </span>
+                                    <span> From 4 riders </span>
                                     <span>$<?php echo $price['more_than_three_rider']; ?>/Day</span>
                                 </div>
                             </div>
@@ -398,7 +406,7 @@ get_header();
 							endwhile;
 							wp_reset_postdata(); ?>
 						<?php else : ?>
-						<p><?php _e('Chưa có bài viết nào', 'flatsome'); ?></p>
+						<p><?php _e('There are no posts yet.', 'flatsome'); ?></p>
 						<?php endif;
 						?>
                         <div class="bike-popup">
@@ -431,7 +439,7 @@ get_header();
 <!--                                         <iframe width="560" height="315" src="<?php echo get_field('link'); ?>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe> -->
 										<div class="youtube-video" data-video-id="<?php echo get_field('link'); ?>" data-src="https://www.youtube.com/embed/<?php echo get_field('link'); ?>?autoplay=1&loop=1&playlist=<?php echo get_field('link'); ?>">
 							  <!-- Placeholder content or thumbnail image -->
-							  <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Rectangle-34625053.png" alt="Video Thumbnail">
+							  <img src="https://i.ytimg.com/vi/<?php echo get_field('link'); ?>/maxresdefault.jpg" alt="Video Thumbnail">
 							                            <svg xmlns="http://www.w3.org/2000/svg" width="61" height="43" viewBox="0 0 61 43" fill="none">
                                 <rect x="19.4062" y="11.2148" width="21.5991" height="21.5991" fill="white"/>
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M50.844 42.4282H9.69809C4.42 42.4282 0.101562 38.0925 0.101562 32.7932V10.3352C0.101562 5.03594 4.42 0.700195 9.69809 0.700195H50.844C56.1221 0.700195 60.4405 5.03594 60.4405 10.3352V32.7932C60.4405 38.0925 56.1221 42.4282 50.844 42.4282ZM23.388 13.3537V31.1748L38.9864 22.1146L23.388 13.3537Z" fill="#E43535"/>
@@ -544,7 +552,7 @@ get_header();
 							endwhile;
 							wp_reset_postdata(); ?>
 						<?php else : ?>
-						<p><?php _e('Chưa có bài viết nào', 'flatsome'); ?></p>
+						<p><?php _e('There are no posts yet.', 'flatsome'); ?></p>
 						<?php endif;
 						?>
                            

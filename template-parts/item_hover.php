@@ -1,5 +1,57 @@
-<div class="tourList-slide-info-img-hover" style="background: linear-gradient(180deg,rgba(0,0,0,0.7) 0%,rgba(0,0,0,0.70) 100%), url(<?php the_post_thumbnail_url() ?>); background-position: center; background-size: cover; background-repeat: no-repeat;">
-    <!--     <img data-src="<?php the_post_thumbnail_url() ?>" alt="" class="info-img-hover-bg"> -->
+<?php
+$terms = $args['term'];
+
+if ($terms != null) {
+    $term = get_term_by('slug', $terms, 'tour_level');
+    $level = $term->name;
+} else {
+    $post_id = get_the_ID();
+    $term = wp_get_object_terms($post_id, 'tour_level', array('fields' => 'names'));
+    $level = implode(' - ', $term);
+}
+
+$is_tour_extensions = $args['is_tour_extensions'] ?? false;
+
+// global $month_slug;
+// global $monthParam;
+// global $yearParam;
+// global $year_slug;
+
+// if (isset($monthParam)) {
+//     $month_slug = $monthParam;
+// }
+
+// if (isset($yearParam)) {
+//     $year_slug = $yearParam;
+// }
+
+// $month_c = intval(str_replace("thang-", "", $month_slug));
+// $year_c = intval(str_replace("", "", $year_slug));
+
+// $dates = get_field('date_time');
+// $tours = [];
+
+// // Collect all tours that match the month and year, including slot_left
+// foreach ($dates as $date) {
+//     $dateString = $date['ngay_di'];
+//     $dateBackString = $date['ngay_ve'];
+//     $dateParts = explode("/", $dateString);
+//     $dateBackParts = explode("/", $dateBackString);
+//     $month = intval($dateParts[1]);
+//     $backTime = intval($dateBackParts[1]);
+//     $year = intval($dateParts[2]);
+
+//     if ($month_c == $month && $year_c == $year) {
+//         $tours[] = [
+//             'ngay_di' => $date['ngay_di'],
+//             'ngay_ve' => $date['ngay_ve'],
+//             'slot_left' => $date['slot_number'] // Ensure you have 'slot_left' in your repeater fields
+//         ];
+//     }
+// }
+?>
+<div class="tourList-slide-info-img-hover"
+    style="background: linear-gradient(180deg,rgba(0,0,0,0.7) 0%,rgba(0,0,0,0.70) 100%), url(<?php the_post_thumbnail_url() ?>); background-position: center; background-size: cover; background-repeat: no-repeat;">
     <div class="info-img-hover-header">
         <p class="info-img-hover-header-title">
             <?php the_title() ?>
@@ -9,23 +61,23 @@
             <span>$<?php echo esc_html(get_field('tour_price') ? get_field('tour_price') : '1000'); ?> USD</span>
         </div>
     </div>
-    <!--     <img data-lazyloaded="1" src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs="  alt=""> -->
     <div class="info-img-hover-sub">
         <div class="info-img-hover-sub-item">
-            <img data-lazyloaded="1" src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-12.svg" alt="icon"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/Group-12.svg" alt="icon" /></noscript>
+            <img src="/wp-content/uploads/2024/05/Group-12.svg" alt="icon">
             <span>Duration:&nbsp;</span>
             <span> <?php if (get_field('duration')) {
                         echo esc_html(get_field('duration'));
                     } ?> </span>
         </div>
+        <?php if (!$is_tour_extensions) : ?>
         <div class="info-img-hover-sub-item">
-            <img data-lazyloaded="1" src="data:image/gif;base64,R0lGODdhAQABAPAAAMPDwwAAACwAAAAAAQABAAACAkQBADs=" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="icon"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/12/ROAD-1.svg" alt="icon" /></noscript>
+            <img data-lazyloaded="1" src="/wp-content/uploads/2024/05/ROAD-1.svg" alt="icon">
             <span> Tour Level:&nbsp; </span>
-            <?php $level = wp_get_object_terms($post->ID, 'tour_level', array('fields' => 'names')); ?>
             <span>
-                <?php echo ($level[0]) ?>
+                <?php echo ($level); ?>
             </span>
         </div>
+        <?php endif; ?>
     </div>
     <div class="info-img-hover-main">
         <div class="info-img-hover-main-highlight">
@@ -33,20 +85,20 @@
             <?php
             $highlights = get_field('highlight');
             if ($highlights) {
-                foreach ($highlights as $tour) {
+                foreach ($highlights as $highlight) {
             ?>
-                    <p>
-                        <?php echo ($tour['content']); ?>
-                    </p>
-                <?php }
+            <p>
+                <?php echo ($highlight['content']); ?>
+            </p>
+            <?php }
             } else {
                 ?>
-                <p>- Off the beaten track</p>
-                <p>- Motobike tour with local driver</p>
-                <p>- Meeting more friend long life</p>
-                <p>- Try Vietnam cuisine</p>
-                <p>- Meditation/ swimming on waterfall</p>
-                <p>- Family Dinner and more</p>
+            <p>- Off the beaten track</p>
+            <p>- Motobike tour with local driver</p>
+            <p>- Meeting more friend long life</p>
+            <p>- Try Vietnam cuisine</p>
+            <p>- Meditation/ swimming on waterfall</p>
+            <p>- Family Dinner and more</p>
             <?php
             } ?>
         </div>
@@ -57,7 +109,7 @@
                 $rows = get_field('destination');
                 if ($rows) {
                     foreach ($rows as $row) { ?>
-                        <li><?php echo ($row['title']); ?> </li>
+                <li><?php echo ($row['title']); ?> </li>
                 <?php   }
                 } ?>
             </ol>

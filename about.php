@@ -5,7 +5,7 @@
 * 
 * Displays the Home Template of the tourList-category-title section-title.
 */
-wp_enqueue_style('global', get_theme_file_uri() . '/assets/css/global.css');
+wp_enqueue_style('global', get_stylesheet_directory_uri() . '/assets/css/global.css', array(), '1.0.13', 'all');
 get_header();
 ?>
 <style>
@@ -94,7 +94,7 @@ get_header();
 	}
 		.content-right > a:nth-child(2)::after, .content-right > a:nth-child(3)::after, .content-right > a:nth-child(5)::after, .content-right > a:nth-child(7)::after, .content-right > a:nth-child(8)::after, .content-right > a:nth-child(10)::after {
 		content: "";
-		background: url(https://motorbiketourexpert.com/demo/wp-content/uploads/2024/01/Arrow_Left_MD.svg);
+		background: url(/wp-content/uploads/2024/01/Arrow_Left_MD.svg);
 		width: 0.75rem;
 		height: 0.75rem;
 		background-size: cover;
@@ -104,7 +104,7 @@ get_header();
 	.content-right > a:nth-child(4)::before, .content-right > a:nth-child(6)::before, .content-right > a:nth-child(9)::before, .content-right > a:nth-child(11)::before{
 		content: "";
 		rotate: 180deg;
-		background: url(https://motorbiketourexpert.com/demo/wp-content/uploads/2024/01/Arrow_Left_MD.svg);
+		background: url(/wp-content/uploads/2024/05/Arrow_Left_MD.svg);
 		width: 0.75rem;
 		height: 0.75rem;
 		background-size: cover;
@@ -139,7 +139,7 @@ get_header();
 	}
 	@media only screen and (max-width: 767px) {
 		.content-about-us > .content-item{
-			position: relative;
+			position: sticky;
 		}
 		#about-us .content-right > a{
 			font-size: 2.21813rem;
@@ -188,6 +188,10 @@ get_header();
     text-transform: uppercase;
     position: relative;
     z-index: 3;
+	background-image: url(/wp-content/uploads/2024/01/bg_title_heading.png);
+	background-repeat: repeat;
+    background-position: center center;
+    -webkit-text-fill-color: transparent;
 }
 #about-us .banner .banner-content > p{
     width: 28.4375rem;
@@ -385,7 +389,7 @@ get_header();
 #about-us .content-right > span:nth-child(8)::after, 
 #about-us .content-right > span:nth-child(10)::after {
     content: "";
-    background: url(https://motorbiketourexpert.com/demo/wp-content/uploads/2024/01/Arrow_Left_MD.svg);
+    background: url(/wp-content/uploads/2024/05/Arrow_Left_MD.svg);
     width: 1rem;
     height: 1rem;
     background-size: cover;
@@ -398,7 +402,7 @@ get_header();
 #about-us .content-right > span:nth-child(11)::before {
     content: "";
     rotate: 180deg;
-    background: url(https://motorbiketourexpert.com/demo/wp-content/uploads/2024/01/Arrow_Left_MD.svg);
+    background: url(/wp-content/uploads/2024/05/Arrow_Left_MD.svg);
     width: 1rem;
     height: 1rem;
     background-size: cover;
@@ -592,7 +596,7 @@ section.vision-mission > div:first-child > div {
     padding: 1rem;
     transition: all 0.4s;
 }
-section.vision-mission .content-vision{
+section.vision-mission .content-mission{
     opacity: 0;
     visibility: hidden;
 }
@@ -646,7 +650,7 @@ section.vision-mission > .image > div span {
 section.vision-mission > .image > div span:first-child{
     background: #FFF;
     color: #262626;
-    border-bottom: none;
+/*     border-bottom: none; */
 }
 
 section.tripadvisor_legal .tripadvisor_legal-item:first-child{
@@ -726,7 +730,7 @@ section.tripadvisor_legal .image-back > img:nth-child(2) {
 section.tripadvisor_legal .image-back > img:nth-child(2){
 	margin-left: -2%
 }
-section.tripadvisor_legal .image-back > img:nth-child(3){
+section.tripadvisor_legal .image-back > a:nth-child(3){
     display: none;
 }
 section.tripadvisor_legal .image-back > a:last-child{
@@ -786,6 +790,9 @@ section.tripadvisor_legal .image-back > a:last-child > img {
 /* =============================Responsive================================= */
 
 @media screen and (max-width: 767px) {
+	.image-back-cloud{
+		display: none
+	}
     #about-us .aboutTextInfinite .swiper-slide{
         font-size: 6.448rem;
         padding: 5.53rem 0;
@@ -914,8 +921,9 @@ section.tripadvisor_legal .image-back > a:last-child > img {
     }
     .content-about-us > .content-item{
         border: none;
-        position: relative;
+/*         position: relative; */
         margin-bottom: 10.67rem;
+		background: #fff;
     }
 
     .content-about-us > .content-item > .title > span{
@@ -928,7 +936,7 @@ section.tripadvisor_legal .image-back > a:last-child > img {
         content: "";
         position: absolute;
         left: 0;
-        background: url("https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/line1-1.svg");
+        background: url("/wp-content/uploads/2024/05/Line-502.svg");
         background-size: cover;
         background-repeat: no-repeat;
         background-position: center;
@@ -1105,7 +1113,7 @@ section.tripadvisor_legal .image-back > a:last-child > img {
     section.tripadvisor_legal .image-back{
         align-items: end;
     }
-    section.tripadvisor_legal .image-back > img:nth-child(3){
+    section.tripadvisor_legal .image-back > a:nth-child(3){
         display: block;
         position: absolute;
         z-index: 8;
@@ -1183,7 +1191,7 @@ section.tripadvisor_legal .image-back > a:last-child > img {
                 <section class="about-us_map">
                     <div class="content-left">
                         <div class="title">
-                            <span><a href="/">Vietnam Motorbike Tour Expert &nbsp; /</a></span>
+                            <span><a href="/">Vietnam Motorbike Tours &nbsp; /</a></span>
                             <span>&nbsp; About us</span>
                         </div>
                         <span> <?php echo($description['sub_title']);?></span>
@@ -1194,7 +1202,7 @@ section.tripadvisor_legal .image-back > a:last-child > img {
                         <div class="video-about-us">
 							<div class="youtube-video" data-video-id="<?php echo($description['link_video']);?>" data-src="https://www.youtube.com/embed/<?php echo($description['link_video']);?>?autoplay=1&loop=1&playlist=<?php echo($description['link_video']);?>">
 							  <!-- Placeholder content or thumbnail image -->
-							  <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Rectangle-34625053.png" alt="Video Thumbnail">
+							  <img src="https://i.ytimg.com/vi/<?php echo($description['link_video']);?>/maxresdefault.jpg" alt="Video Thumbnail">
 							                            <svg xmlns="http://www.w3.org/2000/svg" width="61" height="43" viewBox="0 0 61 43" fill="none">
                                 <rect x="19.4062" y="11.2148" width="21.5991" height="21.5991" fill="white"/>
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M50.844 42.4282H9.69809C4.42 42.4282 0.101562 38.0925 0.101562 32.7932V10.3352C0.101562 5.03594 4.42 0.700195 9.69809 0.700195H50.844C56.1221 0.700195 60.4405 5.03594 60.4405 10.3352V32.7932C60.4405 38.0925 56.1221 42.4282 50.844 42.4282ZM23.388 13.3537V31.1748L38.9864 22.1146L23.388 13.3537Z" fill="#E43535"/>
@@ -1203,24 +1211,28 @@ section.tripadvisor_legal .image-back > a:last-child > img {
                         </div>
                     </div>
                     <div class="content-right">
-                        <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2024/01/Property-1Group-1000004112.svg">
-						<a href="/sapa-trekking/">SaPa</a>
-						<a href="/ha-giang-motorbike-tours/">Ha Giang</a>
-						<a href="/cao-bang-motorbike-tours/">Cao Bang</a>
-						<a href="/hanoi-day-trips/">Ha Noi Capital</a>
-						<a href="/10-things-to-do-in-hue/">Hue</a>
-						<a href="/hoi-an-motorbike-tours/">Hoi An</a>
-						<a href="/motorcycle-gear/">Central Highland <br> (Tay Nguyen)</a>
-						<a href="/things-to-do-in-ho-chi-minh/">Ho Chi Minh City</a>
-						<a href="/good-and-bad-things-in-vietnam">Mekong Delta</a>
-						<a href="/day-trips-from-ho-chi-minh-city">Ho Chi Minh trail</a>
+                        <img src="/wp-content/uploads/2024/01/Property-1Group-1000004112.svg">
+						<a href="/amazing-destination/sapa-motorbike-tours-and-more/">SaPa</a>
+						<a href="/amazing-destination/why-ha-giang-loop-tour-is-a-must-do/">Ha Giang</a>
+						<a href="/amazing-destination/cao-bang-motorbike-northeast-vietnam/">Cao Bang</a>
+						<a href="/amazing-destination/hanoi-motorbike-ride/">Ha Noi Capital</a>
+						<a href="/amazing-destination/hue-ancient-capital-of-vietnam/">Hue</a>
+						<a href="/amazing-destination/hoi-an-vietnam/">Hoi An</a>
+						<a href="/amazing-destination/central-highlands-vietnam-offroad-motorcycle-ride-vietnam/">Central Highland <br> (Tay Nguyen)</a>
+						<a href="/amazing-destination/the-ho-chi-minh-trail-motorbike-ride-from-north-to-south-vietnam/">Ho Chi Minh City</a>
+						<a href="/amazing-destination/mekong-delta-south-vietnam-peaceful-land-with-rich-history-culture/">Mekong Delta</a>
+						<a href="/amazing-destination/the-ho-chi-minh-trail-motorbike-ride-from-north-to-south-vietnam/">Ho Chi Minh trail</a>
 						<span>Hoang Sa islands <br> (Vietnam)</span>
 						<span>Truong Sa islands <br> (Vietnam)</span>
                     </div>
                     <div class="video-about-us">
 							<div class="youtube-video" data-video-id="<?php echo($description['link_video']);?>" data-src="https://www.youtube.com/embed/<?php echo($description['link_video']);?>?autoplay=1&loop=1&playlist=<?php echo($description['link_video']);?>">
 							  <!-- Placeholder content or thumbnail image -->
-							  <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Rectangle-34625053.png" alt="Video Thumbnail">
+							  <img src="https://i.ytimg.com/vi/<?php echo($description['link_video']);?>/maxresdefault.jpg" alt="Video Thumbnail">
+								<svg xmlns="http://www.w3.org/2000/svg" width="61" height="43" viewBox="0 0 61 43" fill="none">
+                                <rect x="19.4062" y="11.2148" width="21.5991" height="21.5991" fill="white"/>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M50.844 42.4282H9.69809C4.42 42.4282 0.101562 38.0925 0.101562 32.7932V10.3352C0.101562 5.03594 4.42 0.700195 9.69809 0.700195H50.844C56.1221 0.700195 60.4405 5.03594 60.4405 10.3352V32.7932C60.4405 38.0925 56.1221 42.4282 50.844 42.4282ZM23.388 13.3537V31.1748L38.9864 22.1146L23.388 13.3537Z" fill="#E43535"/>
+                            </svg>
 							</div>
                         </div>
                 </section>
@@ -1288,8 +1300,8 @@ section.tripadvisor_legal .image-back > a:last-child > img {
                     </div>
 
                     <div class="image">
-                        <img src="<?php echo esc_url($mission_vision['image']); ?>" alt="image">
-						<img src="<?php echo esc_url($mission_vision['image_vision']); ?>" alt="image">
+                        <img class="img-vision" src="<?php echo esc_url($mission_vision['image']); ?>" alt="image">
+						<img class="img-mission" src="<?php echo esc_url($mission_vision['image_vision']); ?>" alt="image">
                         <div>
                             <span><?php echo $mission_vision["title_vision"] ?></span>
                             <span><?php echo $mission_vision["title_mission"] ?></span>
@@ -1309,13 +1321,13 @@ section.tripadvisor_legal .image-back > a:last-child > img {
                             </svg>
                             <h3><?php echo $legal_tripadvisor["title1"] ?></h3>
                             <a href="https://www.tripadvisor.com.vn/Attraction_Review-g293924-d5566628-Reviews-Vietnam_Motorbike_Tour_Expert-Hanoi.html" target="_blank" rel="nofollow" class="img">
-                                <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/tripadvisor.png" alt="img">
+                                <img src="/wp-content/uploads/2024/05/image-1815.jpg" alt="img">
                             </a>
                         </div>
                         <div><?php echo $legal_tripadvisor["description1"] ?></div>
                     </div>
                     <a href="https://www.tripadvisor.com.vn/Attraction_Review-g293924-d5566628-Reviews-Vietnam_Motorbike_Tour_Expert-Hanoi.html" target="_blank" rel="nofollow" class="img_trip_mb">
-                        <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/tripadvisor.png" alt="img">
+                        <img src="/wp-content/uploads/2024/05/image-1815.jpg" alt="img">
                     </a>
 
                     <div class="tripadvisor_legal-item">
@@ -1330,14 +1342,15 @@ section.tripadvisor_legal .image-back > a:last-child > img {
                     </div>
 
                     <div class="image-back">
-                        <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/imgBack2.png" alt="image">
-                        <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/imgBack_About-us.png" alt="image">
-                        <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/imgback_mb.svg" alt="image">
-<!-- 						<img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Rectangle-34625029.png" alt="image"> -->
+                        <img src="/wp-content/uploads/2024/05/91-1.jpg" alt="image">
+                        <img class="img2" src="/wp-content/uploads/2024/05/90-2.jpg" alt="image">
+                        <a href="/">
+							<img src="/wp-content/uploads/2024/05/Frame-1000005552-1.svg" alt="image">
+						</a>
 						<div class="image-back-cloud">
 						</div>
 						<a href="/">
-                            <img src="https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/iconBack_about.svg" alt="">
+                            <img src="/wp-content/uploads/2024/05/Frame-1000005552.svg" alt="">
                         </a>
                     </div>
                 </section>
@@ -1354,6 +1367,8 @@ section.tripadvisor_legal .image-back > a:last-child > img {
 
 
         <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
         <script>
 			
 			// 			handle back to home
@@ -1361,9 +1376,9 @@ section.tripadvisor_legal .image-back > a:last-child > img {
 			let imgDefaultPc = document.querySelector("section.tripadvisor_legal .image-back > a:last-child > img")
 			window.addEventListener("mouseover",(e)=>{
 				if(e.target == imgDefaultPc){
-					imgDefaultPc.src = "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/imgback_mb.svg"
+					imgDefaultPc.src = "/wp-content/uploads/2024/05/Frame-1000005552-1.svg"
 				}else{
-					imgDefaultPc.src = "https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/iconBack_about-1.svg"
+					imgDefaultPc.src = "/wp-content/uploads/2024/05/Frame-1000005552.svg"
 				}
 			})
 	
@@ -1401,16 +1416,16 @@ section.tripadvisor_legal .image-back > a:last-child > img {
 			const imgMapChange = document.querySelector("#about-us .content-right > img");
 			const mapHoverContainer = document.querySelector("#about-us .content-right");
 			const listMap = [
-					"https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blSapa.svg",
-					"https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blHaGiang.svg",
-					"https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blCaoBang.svg",
-					"https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blHaNoiC.svg",
-					"https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blHue.svg",
-					"https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blHoiAn.svg",
-					"https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blTayNguyen.svg",
-					"https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blHCM.svg",
-					"https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/blMekong.svg",
-					"https://motorbike.okhub-tech.com/wp-content/uploads/2024/01/Property-1Group-1000004112-1.svg"
+					"/wp-content/uploads/2024/01/blSapa.svg",
+					"/wp-content/uploads/2024/01/blHaGiang.svg",
+					"/wp-content/uploads/2024/01/blCaoBang.svg",
+					"/wp-content/uploads/2024/01/blHaNoiC.svg",
+					"/wp-content/uploads/2024/01/blHue.svg",
+					"/wp-content/uploads/2024/01/blHoiAn.svg",
+					"/wp-content/uploads/2024/01/blTayNguyen.svg",
+					"/wp-content/uploads/2024/01/blHCM.svg",
+					"/wp-content/uploads/2024/01/blMekong.svg",
+					"/wp-content/uploads/2024/01/Property-1Group-1000004112-1.svg"
 				]
 
 			const handleMapChange = (index) => {
@@ -1418,7 +1433,7 @@ section.tripadvisor_legal .image-back > a:last-child > img {
 			};
 
 			const handleDefaultMap = () => {
-				imgMapChange.src = "https://motorbiketourexpert.com/demo/wp-content/uploads/2024/01/Property-1Group-1000004112.svg";
+				imgMapChange.src = "/wp-content/uploads/2024/05/Property-1Group-1000004112.svg";
 			};
 
 			const mapHover = document.querySelectorAll("#about-us .content-right > a");
@@ -1441,8 +1456,6 @@ section.tripadvisor_legal .image-back > a:last-child > img {
 				}
 			});
 
-			// Add a mouseout event listener if needed
-			// mapHoverContainer.addEventListener("mouseout", handleDefaultMap);
 		});
 
             
@@ -1456,8 +1469,8 @@ section.tripadvisor_legal .image-back > a:last-child > img {
             const content_vision = document.querySelector("section.vision-mission .content-vision")
             const content_mission = document.querySelector("section.vision-mission .content-mission")
             const box_content = document.querySelector("section.vision-mission > div:first-child")
-			const img_mission = document.querySelector("section.vision-mission > .image > img:nth-child(2)")
-			const img_vision = document.querySelector("section.vision-mission > .image > img:nth-child(1)")
+			const img_mission = document.querySelector("section.vision-mission > .image > img.img-vision")
+			const img_vision = document.querySelector("section.vision-mission > .image > img.img-mission")
             box_content.style.height = content_mission.offsetHeight + "px"
             vision.addEventListener("click",() => {
                 content_mission.style.opacity = '0'

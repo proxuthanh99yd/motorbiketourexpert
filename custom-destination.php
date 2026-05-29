@@ -28,14 +28,13 @@ function vb_filter_destination()
     $args = array(
         'post_type'      => 'amazing-destination',
         'post_status'    => 'publish',
-        'page'           => $page,
+        'paged'          => $page,
         'posts_per_page' => $posts_per_page,
-        'offset'         => $page == '' && $page == 1 ? 0 : ($page - 1) * $posts_per_page,
+        'offset'         => ($page - 1) * $posts_per_page,
         'tax_query'      => array('relation' => 'AND'),
-        'order' => $order,
+        'order'          => $order,
+        'orderby'        => 'modified',
     );
-
-    // Include orderby and order if $order is not empty
 
     if (!empty($discover)) {
         $args['tax_query'][] = array(
@@ -69,25 +68,24 @@ function vb_filter_destination()
 
     if ($qry->have_posts()) :
         echo '<div class="swiper-wrapper">';
-        while ($qry->have_posts()) : $qry->the_post(); ?>
-            <?php
+        while ($qry->have_posts()) : $qry->the_post();
             $lng = get_field('lng');
             $lat = get_field('lat');
-            $weater = get_weather_data($lat, $lng);
-            $max_temp = $weater['temp_max'];
-            $min_temp = $weater['temp_min'];
-            $rain_max = $weater['rain'] ?? "0";
+            $weather = get_weather_data($lat, $lng);
+            $max_temp = $weather['temp_max'] ?? "0";
+            $min_temp = $weather['temp_min'] ?? "0";
+            $rain_max = $weather['rain'] ?? "0";
             ?>
             <div class="swiper-slide">
                 <div class="top-destinations-item-picture">
                     <a href="<?php the_permalink() ?>">
-						<img data-lazyloaded="1" src="<?php the_post_thumbnail_url() ?>" alt="" class="top-destinations-item-main-picture entered litespeed-loaded" data-ll-status="loaded">
-					</a>
+                        <img data-lazyloaded="1" src="<?php the_post_thumbnail_url() ?>" alt="" class="top-destinations-item-main-picture entered litespeed-loaded" data-ll-status="loaded">
+                    </a>
                 </div>
                 <a href="<?php the_permalink() ?>" class="top-destinations-item-overlay"></a>
                 <div>
                     <div class="top-destinations-item-info">
-                        <p> <a href="<?php the_permalink() ?>" > <?php the_title() ?> </a> </p>
+                        <p><a href="<?php the_permalink() ?>"><?php the_title() ?></a></p>
                         <div class="top-destinations-item-info-destination">
                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none">
                                 <path d="M2.91666 5.78833C2.91666 8.61856 5.3926 10.959 6.48852 11.8564C6.64536 11.9848 6.72472 12.0498 6.84174 12.0827C6.93285 12.1084 7.06695 12.1084 7.15807 12.0827C7.27531 12.0497 7.35411 11.9854 7.51155 11.8565C8.60746 10.9591 11.0833 8.61882 11.0833 5.78859C11.0833 4.71752 10.6531 3.6902 9.88732 2.93284C9.12155 2.17548 8.083 1.75 7.00004 1.75C5.91707 1.75 4.87841 2.17554 4.11264 2.9329C3.34686 3.69026 2.91666 4.71726 2.91666 5.78833Z" stroke="#262626" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -99,7 +97,7 @@ function vb_filter_destination()
                     <div class="top-destinations-item-info-2">
                         <div>
                             <img data-lazyloaded="1" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/degree.svg" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/degree.svg" data-ll-status="loaded" class="entered litespeed-loaded"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/degree.svg"></noscript>
-                            <span><?php echo $max_temp; ?> - <?php echo $min_temp; ?> degree</span>
+                            <span><?php echo $min_temp; ?> - <?php echo $max_temp; ?> degree</span>
                         </div>
                         <div>
                             <img data-lazyloaded="1" src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/cloud-2.svg" data-src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/cloud-2.svg" data-ll-status="loaded" class="entered litespeed-loaded"><noscript><img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2023/11/cloud-2.svg"></noscript>
@@ -119,12 +117,14 @@ function vb_filter_destination()
                     $item = get_field('gallery');
                     if ($item) {
                         foreach ($item as $image) {
-                    ?>
+                            ?>
                             <div>
                                 <img loading="lazy" data-lazyloaded="1" src="<?php echo $image; ?>" width="700" height="467" class="entered litespeed-loaded" alt="" decoding="async" data-sizes="(max-width: 700px) 100vw, 700px" data-ll-status="loaded" sizes="(max-width: 700px) 100vw, 700px">
                             </div>
-                    <?php }
-                    } ?>
+                    <?php
+                        }
+                    }
+                    ?>
                 </div>
                 <div class="top-destinations-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -132,7 +132,12 @@ function vb_filter_destination()
                     </svg>
                 </div>
             </div>
-    <?php endwhile;
+        <?php
+        endwhile;
+		echo '<div class="loader">';
+        echo '<div class="loading">';
+        echo '</div>';
+        echo '</div>'; // Close swiper-wrapper
 
         /**
          * Pagination
@@ -144,22 +149,20 @@ function vb_filter_destination()
             'found' => $qry->found_posts
         ];
 
+		else :
+			$response = [
+				'status'  => 201,
+				'message' => '<div class="swiper-wrapper"><div class="loader"><div class="loading"></div></div><p>' . __('There are no posts yet', 'flatsome') . '</p></div>'
+			];
+		endif;
 
-    else :
 
-        $response = [
-            'status'  => 201,
-            'message' => __('Không có bài viết nào được tìm thấy', 'cm')
-        ];
-
-        echo '</div>';
-
-    endif;
 
     $response['content'] = ob_get_clean();
 
     die(json_encode($response));
 }
+
 add_action('wp_ajax_do_filter_destination', 'vb_filter_destination');
 add_action('wp_ajax_nopriv_do_filter_destination', 'vb_filter_destination');
 
@@ -180,8 +183,8 @@ function vb_filter_destination_sc($atts)
                     <path d="M8.00323 8.6955L4.88183 5.72614C4.72339 5.57527 4.52961 5.5 4.30052 5.5C4.07144 5.5 3.87776 5.57529 3.71934 5.72614L3.23758 6.18431C3.07921 6.33495 3 6.51932 3 6.73718C3 6.95504 3.07921 7.13932 3.23758 7.29019L7.4187 11.2739C7.57714 11.4246 7.77089 11.5 8.00001 11.5C8.22913 11.5 8.42273 11.4246 8.58123 11.2739L12.7624 7.29021C12.9208 7.13934 13 6.95508 13 6.7372C13 6.51932 12.9208 6.33497 12.7624 6.18433L12.2807 5.72616C12.1223 5.57529 11.9297 5.50002 11.7026 5.50002C11.4757 5.50002 11.2809 5.57531 11.1182 5.72616L8.00323 8.6955Z" fill="#C5C5C5" />
                 </svg>
                 <ul>
-                    <li data-sort="DESC">Relevance</li>
-                    <li data-sort="ASC">Most viewed</li>
+                    <li data-sort="DESC">Newest</li>
+                    <li data-sort="ASC">Oldest</li>
                 </ul>
             </div>
         </div>
@@ -265,17 +268,17 @@ function vb_filter_destination_sc($atts)
                 </div>
             </div>
             <div class="map-content content-right">
-                <img src="https://motorbiketourexpert.com/demo/wp-content/uploads/2024/01/Property-1Group-1000004112.svg">
-                <a href="/sapa-trekking/">SaPa</a>
-               	<a href="/ha-giang-motorbike-tours/">Ha Giang</a>
-                <a href="/cao-bang-motorbike-tours/">Cao Bang</a>
-                <a href="/hanoi-day-trips/">Ha Noi Capital</a>
-                <a href="/10-things-to-do-in-hue/">Hue</a>
-                <a href="/hoi-an-motorbike-tours/">Hoi An</a>
-                <a href="/motorcycle-gear/">Central Highland <br> (Tay Nguyen)</a>
-                <a href="/things-to-do-in-ho-chi-minh/">Ho Chi Minh City</a>
-                <a href="/good-and-bad-things-in-vietnam">Mekong Delta</a>
-                <a href="/day-trips-from-ho-chi-minh-city">Ho Chi Minh trail</a>
+                <img src="/wp-content/uploads/2024/01/Property-1Group-1000004112.svg">
+                <a href="/amazing-destination/sapa-motorbike-tours-and-more/">SaPa</a>
+               	<a href="/amazing-destination/why-ha-giang-loop-tour-is-a-must-do/">Ha Giang</a>
+                <a href="/amazing-destination/cao-bang-motorbike-northeast-vietnam/">Cao Bang</a>
+                <a href="/amazing-destination/hanoi-motorbike-ride/">Ha Noi Capital</a>
+                <a href="/amazing-destination/hue-ancient-capital-of-vietnam/">Hue</a>
+                <a href="/amazing-destination/hoi-an-vietnam/">Hoi An</a>
+                <a href="/amazing-destination/central-highlands-vietnam-offroad-motorcycle-ride-vietnam/">Central Highland <br> (Tay Nguyen)</a>
+                <a href="/amazing-destination/the-ho-chi-minh-trail-motorbike-ride-from-north-to-south-vietnam/">Ho Chi Minh City</a>
+                <a href="/amazing-destination/mekong-delta-south-vietnam-peaceful-land-with-rich-history-culture/">Mekong Delta</a>
+                <a href="/amazing-destination/the-ho-chi-minh-trail-motorbike-ride-from-north-to-south-vietnam/">Ho Chi Minh trail</a>
                 <span>Hoang Sa islands <br> (Vietnam)</span>
                 <span>Truong Sa islands <br> (Vietnam)</span>
             </div>
@@ -285,7 +288,10 @@ function vb_filter_destination_sc($atts)
         <div class="destinations-container-right">
             <div class="top-destinations">
                 <div id="content-amazing" class="swiper topDestinationSwiper">
-
+                    <?php echo do_shortcode("[allDestination]"); ?>
+                    <div class="loader">
+                        <div class="loading"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -306,13 +312,12 @@ function vb_ajax_pager_destination($query = null, $paged = 1)
 
     if (!$query)
         return;
-
+	$big = 999999999;
     $paginate = paginate_links([
-
-        'base'      => '%_%',
+		'base'      => '%_%',
         'type'      => 'array',
         'total'     => $query->max_num_pages,
-        'format'    => '#page=%#%',
+		'format' => '?paged=%#%',
         'current'   => max(1, $paged),
         'prev_text' => '<svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none"> <path d="M5.47544 0.285767L0.525391 5.00005L5.47544 9.71434" stroke="#9E1F63" stroke-width="0.600003"/> </svg>',
         'next_text' => '<svg xmlns="http://www.w3.org/2000/svg" width="6" height="10" viewBox="0 0 6 10" fill="none">
@@ -322,6 +327,7 @@ function vb_ajax_pager_destination($query = null, $paged = 1)
         'end_size' => 1
     ]);
 
+	
     if ($query->max_num_pages > 1) : ?>
 
         <div class="text-center">
